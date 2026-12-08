@@ -31,7 +31,7 @@ def prepare(destination):
     if destination==ROOT or ROOT.is_relative_to(destination):raise ValueError('Choose a dedicated output folder.')
     verify_worker();verify_runtime();destination.mkdir(parents=True,exist_ok=True)
     for name in ['index.html','persona-worker.js']:shutil.copy2(ROOT/name,destination/name)
-    for name in ['assets','portraits/supplied','runtime']:shutil.copytree(ROOT/name,destination/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.*','__pycache__'))
+    for name in ['assets','portraits/supplied','runtime']:shutil.copytree(ROOT/name,destination/name,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.*','__pycache__','*.part'))
     print('Verified matching page/worker, bundled model and runtime. Static site ready:',destination)
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',default='public');args=parser.parse_args();prepare(args.output)
