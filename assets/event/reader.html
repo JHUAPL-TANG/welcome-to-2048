@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131034">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Future World publications</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="reader-header"><div><p>TANG / FUTURE WORLD SPRINT</p><h1 id="documentTitle">Opening publication…</h1></div><button type="button" id="closeReader" aria-label="Close publication tab">Close ×</button></header>
+  <nav class="reader-controls" aria-label="Publication controls">
+    <button type="button" id="previousPage" disabled>← Previous</button>
+    <label>Page <select id="pageSelect" aria-label="Choose page" disabled></select><span id="pageCount"></span></label>
+    <button type="button" id="nextPage" disabled>Next →</button>
+    <div class="zoom-controls"><button type="button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="fitPage">Fit width</button></div>
+    <a id="downloadPdf" hidden download>Download PDF</a>
+  </nav>
+  <p id="readerStatus" role="status" aria-live="polite">Loading pages…</p>
+  <main id="readerMain"><figure id="pageFigure" hidden><img id="pageImage" alt="" decoding="async"><figcaption id="pageCaption"></figcaption></figure><details id="pageText" hidden><summary>Read this page as text</summary><div></div></details></main>
+</body>
+</html>
