@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#131034">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'">
+  <title>Future World publications</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="reader.css">
+  <script type="module" src="reader.js"></script>
+</head>
+<body>
+  <header class="reader-header"><h1 id="documentTitle">Opening publication…</h1><button type="button" id="closeReader">Back to covers ↑</button></header>
+  <nav class="reader-controls" aria-label="Publication controls">
+    <button type="button" id="previousPage" disabled aria-label="Previous page">←</button>
+    <label>Page <select id="pageSelect" aria-label="Choose page" disabled></select><span id="pageCount"></span></label>
+    <button type="button" id="nextPage" disabled aria-label="Next page">→</button>
+    <button type="button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomValue">100%</span><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="fitPage">Fit page</button><button type="button" id="fitWidth">Fit width</button>
+    <a id="downloadPdf" hidden download>Download PDF ↓</a>
+  </nav>
+  <p id="readerStatus" role="status" aria-live="polite">Loading PDF…</p>
+  <main id="readerMain" tabindex="0" aria-label="PDF page. Use the page and zoom controls to explore."><figure id="pageFigure" hidden><canvas id="pageCanvas" role="img" aria-label="Publication page"></canvas><figcaption id="pageCaption"></figcaption></figure></main>
+</body>
+</html>
