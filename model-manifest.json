@@ -26,32 +26,67 @@
     "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
     "parts": [
       {
-        "path": "runtime/models/smollm2-360m/model-00.part",
-        "size": 50331648,
-        "sha256": "2c57741609775c107155dd27aa9d1af3ab77fd7732517c907068b74a0eab6bf8"
+        "path": "runtime/models/smollm2-360m/model-00.bin",
+        "size": 20971520,
+        "sha256": "a48682d2c8556738b93030181ce38e93fcef4783bf2ceca2da485c831fc7954f"
       },
       {
-        "path": "runtime/models/smollm2-360m/model-01.part",
-        "size": 50331648,
-        "sha256": "7ec2e68ba6d4e8b4fef1f4654957d2be71c80dea8fa0fdec92c6f1759fc8d72b"
+        "path": "runtime/models/smollm2-360m/model-01.bin",
+        "size": 20971520,
+        "sha256": "fa8d78bc011fac8e3a5d2f2b717c8019eeb41743a4699f8c56fa9ef32d68e07a"
       },
       {
-        "path": "runtime/models/smollm2-360m/model-02.part",
-        "size": 50331648,
-        "sha256": "743d45dcb2b6e31e67095bfe973f9fa50eec11a16a9ccf22c35d67014be29fce"
+        "path": "runtime/models/smollm2-360m/model-02.bin",
+        "size": 20971520,
+        "sha256": "c2839d89d98f5316fccebb45c7caaaa41c83af4834a61470781e7da7ccc7bf0d"
       },
       {
-        "path": "runtime/models/smollm2-360m/model-03.part",
-        "size": 50331648,
-        "sha256": "7f4332cb11127e6733d10040601b7d41ca068f59405c66f31ab0c51cdf709094"
+        "path": "runtime/models/smollm2-360m/model-03.bin",
+        "size": 20971520,
+        "sha256": "f2ce5e1d491b5bd1d3628a4a13ead9af8890d0132614a1e9d71fe63e0137eba9"
       },
       {
-        "path": "runtime/models/smollm2-360m/model-04.part",
-        "size": 50331648,
-        "sha256": "90231b6d49361ac6577895f80c14686a0b35b4314e5b6d5dbaca9164ffac089c"
+        "path": "runtime/models/smollm2-360m/model-04.bin",
+        "size": 20971520,
+        "sha256": "64e61b5aeda9894efdeeaec2b3b4e432945c0006724eebe7368e13848f801614"
       },
       {
-        "path": "runtime/models/smollm2-360m/model-05.part",
+        "path": "runtime/models/smollm2-360m/model-05.bin",
+        "size": 20971520,
+        "sha256": "ac4ec11b32430c7410a92f758ce32943914ef55c1cc5bf2e0ae80c96d33d1b1f"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-06.bin",
+        "size": 20971520,
+        "sha256": "0e67222d5a912ba438e70ff2901eebaa1a2478f4bba3391342adb7290ac7aa07"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-07.bin",
+        "size": 20971520,
+        "sha256": "7715ff28ab8a68a941a3816d5a22c4f1d8ed74a56a9e88566c35c5c81793b3b7"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-08.bin",
+        "size": 20971520,
+        "sha256": "ae715c9e5679412fb91211f5a06ea3d085ec894bce1fc308fc350846fb6c6ffe"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-09.bin",
+        "size": 20971520,
+        "sha256": "e45bf154db26f7cd03f099aa3ce22bba4b8ee55dbaac20516befee89ccb5be98"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-10.bin",
+        "size": 20971520,
+        "sha256": "f7a25934dcfbc70529446782659b0e078364f540e348ec7c77c4ce39272596b4"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-11.bin",
+        "size": 20971520,
+        "sha256": "b5f0ee0525abd445a5468eb1a0a5ce3cd946f81d22577d3dad245a37339025cd"
+      },
+      {
+        "path": "runtime/models/smollm2-360m/model-12.bin",
         "size": 18932640,
         "sha256": "fdf1d60fa8b56c74c61c0a3875815946b98042da3e9d6a746a3bdee8b0a5115c"
       }
@@ -80,7 +115,7 @@
     }
   ],
   "notes": [
-    "Model is byte-split for GitLab file limits; Blob concatenation restores the original GGUF.",
+    "The original GGUF is byte-split into ordinary .bin files of at most 20 MiB for browser uploads. No Git LFS download is required. Blob concatenation restores the original model with the same SHA-256.",
     "Vendor code is unchanged. CacheManager receives an inert RAM-only backend; loadModel consumes a Blob.",
     "AI-generated conversation is imaginative, can be wrong, and is not canonical source text."
   ]
