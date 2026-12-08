@@ -58,7 +58,7 @@ async function load({forceCPU=false,assets=null}={}){
     const attemptStarted=performance.now(),backend=gpu?'WebGPU':'CPU WASM';
     const update=(begin=false)=>progress('Model files loaded. Starting conversation in '+(gpu?'graphics mode':compatibility?'CPU compatibility mode':'CPU mode')+' ('+Math.floor((performance.now()-attemptStarted)/1000)+'s).','initialize',{backend,compatibility,begin});
     update(true);const heartbeat=setInterval(()=>update(),5000);
-    const initialize=()=>model.loadModel([new Blob(chunks)],{n_ctx:4096,n_batch:256,n_ubatch:128,n_threads:1,n_gpu_layers:gpu?999:0,warmup:false,seed:2048,cache_idle_slots:false,n_parallel:1});
+    const initialize=()=>model.loadModel([new Blob(chunks)],{n_ctx:2048,n_batch:256,n_ubatch:128,n_threads:1,n_gpu_layers:gpu?999:0,warmup:false,seed:2048,cache_idle_slots:false,n_parallel:1});
     try{
       // The page controller restarts a stalled/failed graphics worker in CPU mode.
       // Restarting also contains a hung nested runtime instead of awaiting its exit forever.
@@ -70,7 +70,7 @@ async function load({forceCPU=false,assets=null}={}){
 async function generate(data,current){
   if(current!==revision)return;
   const world=data.characterId==='world';
-  const maxTokens=(world?[300,420]:[40,140,220]).includes(data.maxTokens)?data.maxTokens:(world?300:140);
+  const maxTokens=(world?[64,96,140,300,420]:[40,64,96,140,220]).includes(data.maxTokens)?data.maxTokens:64;
   abort=new AbortController();const started=performance.now();let text='';
   try{
     self.postMessage({type:'query-start',id:data.id});
@@ -78,9 +78,13 @@ async function generate(data,current){
       if(current!==revision){abort.abort();return;}
       const token=chunk.choices?.[0]?.delta?.content||'';text+=token;
       if(token&&text.length<20)self.postMessage({type:'thinking',id:data.id});
+      // Finish a concise answer at a sentence boundary instead of spending the
+      // remaining token budget on another paragraph on a slow kiosk CPU.
+      const sentences=text.match(/[.!?](?=\s|$)/g)||[],words=text.trim().split(/\s+/).length;
+      if(/[.!?][\"'’”]?\s*$/.test(text)&&((sentences.length>=2&&words>=8)||words>=30))abort.abort();
     }});
     if(current===revision)self.postMessage({type:'result',id:data.id,text,durationMs:Math.round(performance.now()-started)});
-  }catch(error){if(current===revision)self.postMessage({type:'request-error',id:data.id,message:error.message||'The reply could not finish.'});}
+  }catch(error){if(current===revision){if(abort?.signal.aborted&&text.trim())self.postMessage({type:'result',id:data.id,text,durationMs:Math.round(performance.now()-started)});else self.postMessage({type:'request-error',id:data.id,message:error.message||'The reply could not finish.'});}}
   finally{abort=null;}
 }
 async function dispose(){
