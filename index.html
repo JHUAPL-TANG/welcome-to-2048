@@ -12,13 +12,13 @@
   <link rel="icon" type="image/x-icon" sizes="any" href="assets/favicon.ico?v=tang-2048-2">
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon-tang-white.png?v=tang-2048-2">
   <link rel="apple-touch-icon" sizes="128x128" href="assets/favicon-tang-white.png?v=tang-2048-2">
-  <link rel="canonical" href="https://jgmurr09.github.io/welcome-to-2048/">
+  <link rel="canonical" href="https://jhuapl-tang.github.io/welcome-to-2048/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TANG Future World">
   <meta property="og:title" content="Welcome to 2048: Everyday futures">
   <meta property="og:description" content="Explore everyday life in 2048 through five people, their stories, and the forces connecting their world.">
-  <meta property="og:url" content="https://jgmurr09.github.io/welcome-to-2048/">
-  <meta property="og:image" content="https://jgmurr09.github.io/welcome-to-2048/assets/tang-share.png?v=tang-2048-2">
+  <meta property="og:url" content="https://jhuapl-tang.github.io/welcome-to-2048/">
+  <meta property="og:image" content="https://jhuapl-tang.github.io/welcome-to-2048/assets/tang-share.png?v=tang-2048-2">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="640">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Welcome to 2048: Everyday futures">
   <meta name="twitter:description" content="Explore everyday life in 2048 through five people, their stories, and the forces connecting their world.">
-  <meta name="twitter:image" content="https://jgmurr09.github.io/welcome-to-2048/assets/tang-share.png?v=tang-2048-2">
+  <meta name="twitter:image" content="https://jhuapl-tang.github.io/welcome-to-2048/assets/tang-share.png?v=tang-2048-2">
   <meta name="twitter:image:alt" content="TANG logo. Human centered. Mission focused.">
   <!-- End TANG tab icons and link previews -->
   <style data-source="styles.css">
@@ -768,25 +768,106 @@ dialog{color:var(--white);background:#151D31;border:1px solid #7AB8D577;border-r
 }
 
 </style>
+  <style data-source="kiosk.css">
+/* New content is available everywhere; layout adjustments below are portrait kiosk only. */
+.map-return,.chat-mic,.chat-voice-note{display:none}
+.event-documents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.event-document{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:#1B2134;border-radius:4px;overflow:hidden;text-decoration:none;color:var(--white)}
+.event-document:hover{border-color:var(--cyan)}
+.event-document-cover{height:300px;padding:16px;background:#0D1528;display:flex;align-items:center;justify-content:center}
+.event-document-cover img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.event-document-copy{display:flex;flex:1;flex-direction:column;gap:12px;padding:22px}
+.event-document h2{font-size:22px;line-height:1.25}
+.event-document p{color:#BFCBDD;font-size:15px;line-height:1.6}
+.event-document .document-link{color:#8EDAF1;font:700 13px/1.5 var(--sans);margin-top:auto;padding-top:12px}
+.event-document-note{color:#A9BED3;font-size:14px;margin-top:22px}
+@media(max-width:700px){.event-documents{grid-template-columns:1fr}.event-document-cover{height:280px}}
 
+.is-portrait-kiosk{--header-h:clamp(142px,13.2vw,280px)}
+.is-portrait-kiosk .hub-header{height:var(--header-h);grid-template-columns:auto 1fr;grid-template-rows:clamp(44px,4.6vw,94px) minmax(44px,1fr);padding:clamp(16px,1.8vw,36px) clamp(24px,2.8vw,58px);gap:clamp(12px,1.3vw,26px)}
+.is-portrait-kiosk .hub-header .brand img{width:clamp(90px,10vw,200px)}
+.is-portrait-kiosk .header-tools{grid-row:1;grid-column:2;justify-self:end}
+.is-portrait-kiosk .header-tools>button,.is-portrait-kiosk .header-help>summary{font-size:clamp(13px,1.3vw,26px);min-height:44px;padding:10px 16px}
+.is-portrait-kiosk .hub-header nav{grid-column:1/-1;grid-row:2;overflow-x:auto;justify-content:space-between;gap:clamp(18px,2.5vw,52px)}
+.is-portrait-kiosk .hub-header nav button{font-size:clamp(12px,1.15vw,24px);line-height:1.4;max-width:none;min-height:44px;padding-inline:3px;white-space:nowrap}
+.is-portrait-kiosk .hub-header nav button[aria-current=page]:after{bottom:0}
 
+/* Keep the first invitation, dialogue and next action within standing reach. */
+.is-portrait-kiosk .idle-invitation{top:18%;bottom:auto}
+.is-portrait-kiosk #onboarding:not([hidden]){grid-template-rows:auto auto minmax(min-content,1fr);gap:clamp(38px,3.5vw,72px);padding:clamp(32px,3.9vw,80px) 6%}
+.is-portrait-kiosk #onboarding .onboard-header{grid-row:1}
+.is-portrait-kiosk #onboarding .dialogue-box{grid-row:2;padding:clamp(32px,3.9vw,76px) clamp(28px,3.1vw,64px) clamp(22px,2.6vw,52px)}
+.is-portrait-kiosk #onboarding #onboardText{font-size:clamp(22px,2.3vw,44px);line-height:1.55}
+.is-portrait-kiosk #onboarding .dialogue-actions button{font-size:clamp(16px,1.6vw,32px);min-height:clamp(58px,5.4vw,112px)}
+.is-portrait-kiosk #onboarding .onboard-composition{grid-row:3;min-height:280px;align-items:center}
+.is-portrait-kiosk #onboarding .onboard-person{margin:auto;width:clamp(300px,31vw,660px);height:clamp(360px,32dvh,1100px)}
+.is-portrait-kiosk #onboarding.has-cast .onboard-person,.is-portrait-kiosk #onboarding.has-connection-preview .onboard-person{width:100%;height:100%;margin:0}
 
+/* Filters stay secondary to the canvas, with one row and usable touch targets. */
+.is-portrait-kiosk .map-main{overflow-y:auto;overflow-x:hidden}
+.is-portrait-kiosk .map-layout{display:block;height:auto;min-height:100%}
+.is-portrait-kiosk .map-center{height:66dvh;min-height:clamp(1080px,104vw,2240px)}
+.is-portrait-kiosk .map-filters,.is-portrait-kiosk .fixed-map-layout .map-filters{display:grid;grid-template-columns:1fr 1fr 1.42fr;gap:clamp(10px,1.25vw,26px);padding:0 clamp(24px,2.6vw,54px) clamp(12px,1.3vw,26px);flex-wrap:nowrap}
+.is-portrait-kiosk .map-filter legend{font-size:clamp(10px,.95vw,19px);margin-bottom:7px}
+.is-portrait-kiosk .map-filter>div{flex-wrap:nowrap;gap:clamp(3px,.35vw,7px)}
+.is-portrait-kiosk .map-filter button,.is-portrait-kiosk .fixed-map-layout .map-filter button{font-size:clamp(11px,1.12vw,22px);padding:8px clamp(5px,.55vw,11px);min-height:clamp(44px,3.9vw,80px);white-space:nowrap;flex:1 1 auto}
+.is-portrait-kiosk .filter-feedback{font-size:clamp(15px,1.5vw,30px);gap:8px 16px;margin:0 clamp(24px,2.6vw,54px) 12px;padding:12px 16px}
+.is-portrait-kiosk .filter-feedback button{font-size:clamp(13px,1.3vw,26px);min-height:44px}
+.is-portrait-kiosk .theme-panel{border-left:0;border-top:1px solid var(--line);overflow:visible;min-height:calc(100dvh - var(--header-h))}
+.is-portrait-kiosk .map-return{display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:8;background:#162539;border-bottom:1px solid #6AB9D35C;padding:14px clamp(28px,3vw,62px)}
+.is-portrait-kiosk .map-return button{font:700 clamp(16px,1.5vw,30px)/1.4 var(--sans);border:1px solid #7BCDEB88;min-height:clamp(48px,4.5vw,92px);padding:10px 18px;color:#B8EDFF}
+.is-portrait-kiosk .map-return span{font-size:clamp(14px,1.3vw,26px);color:#AFC6DA}
 
+/* Compact technology reading, with optional perspectives still collapsed. */
+.is-portrait-kiosk .technology-page .page-inner{padding:clamp(32px,3.3vw,68px);max-width:2000px}
+.is-portrait-kiosk .technology-page .page-heading{margin-bottom:clamp(24px,2.4vw,48px)}
+.is-portrait-kiosk .technology-page .artifact-grid{gap:clamp(18px,2vw,40px)}
+.is-portrait-kiosk .technology-page .artifact-card>div{padding:clamp(22px,2.5vw,48px)}
+.is-portrait-kiosk .technology-page .artifact-card h2{font-size:clamp(24px,2.5vw,48px);margin-bottom:16px}
+.is-portrait-kiosk .technology-page .artifact-card .source-copy{font-size:clamp(18px,1.7vw,32px);line-height:1.6}
+.is-portrait-kiosk .technology-page .artifact-card .source-copy p{line-height:1.6}
+.is-portrait-kiosk .technology-page .artifact-image{height:clamp(190px,20vw,380px)}
+.is-portrait-kiosk .technology-page .technology-perspectives{margin-top:18px;padding-top:14px}
+.is-portrait-kiosk .technology-page .technology-perspectives>summary{font-size:clamp(16px,1.5vw,28px);min-height:44px}
+.is-portrait-kiosk .technology-page .connection-impact p{font-size:clamp(17px,1.6vw,30px)}
 
+/* Results lead with the visitor's world; the long heading fits on one line. */
+.is-portrait-kiosk .quiz-inner.has-results{padding:clamp(24px,2.8vw,56px);max-width:2100px}
+.is-portrait-kiosk .quiz-result-header{flex-direction:row;align-items:center;gap:20px;margin-bottom:clamp(20px,2vw,40px)}
+.is-portrait-kiosk .quiz-result-header>div{min-width:0;max-width:none;flex:1}
+.is-portrait-kiosk .quiz-result-header h1{font-size:clamp(24px,3vw,62px);white-space:nowrap;letter-spacing:-.035em;margin:10px 0}
+.is-portrait-kiosk .quiz-result-header p{font-size:clamp(16px,1.65vw,32px);line-height:1.5;max-width:100%}
+.is-portrait-kiosk .quiz-result-header .outline-button{font-size:clamp(12px,1.25vw,24px);min-height:48px;padding:12px 16px;white-space:nowrap;flex:none}
+.is-portrait-kiosk .has-results .quiz-choice-map>header{padding:clamp(20px,2.2vw,44px)}
+.is-portrait-kiosk .has-results .quiz-choice-map>header h2{font-size:clamp(28px,3vw,60px);margin:8px 0}
+.is-portrait-kiosk .has-results .quiz-choice-map>header p{font-size:clamp(16px,1.5vw,30px);line-height:1.5}
+.is-portrait-kiosk .has-results .quiz-choice-map-frame{min-height:clamp(980px,58dvh,2300px)}
 
+/* Voice input never starts until the visitor taps the microphone. */
+.is-portrait-kiosk .chat-mic{display:flex;flex:none;align-items:center;justify-content:center;gap:10px;min-width:64px;min-height:64px;padding:12px;border:1px solid #73D4EF;border-radius:4px;color:#A8E9FB;background:#173247}
+.is-portrait-kiosk .chat-mic svg{width:clamp(26px,2.6vw,52px);height:clamp(26px,2.6vw,52px);fill:currentColor}
+.is-portrait-kiosk .chat-mic span{font-size:clamp(14px,1.4vw,28px);white-space:nowrap}
+.is-portrait-kiosk .chat-mic[aria-pressed=true]{color:#FFF;background:#692246;border-color:#FF77C9;box-shadow:0 0 0 3px #FF77C940}
+.is-portrait-kiosk .chat-voice-note{display:block;font-size:clamp(13px,1.2vw,24px);line-height:1.5;color:#AFCADA;padding:4px 35px 8px;margin:0}
+.is-portrait-kiosk .chat-dialog input{min-width:0}
+.is-portrait-kiosk .event-documents{gap:clamp(20px,2.2vw,44px)}
+.is-portrait-kiosk .event-document-cover{height:clamp(310px,34vw,680px);padding:18px}
+.is-portrait-kiosk .event-document-copy{padding:clamp(20px,2.2vw,44px)}
+.is-portrait-kiosk .event-document h2{font-size:clamp(23px,2.2vw,44px)}
+.is-portrait-kiosk .event-document p{font-size:clamp(17px,1.65vw,32px)}
+.is-portrait-kiosk .event-document .document-link,.is-portrait-kiosk .event-document-note{font-size:clamp(16px,1.45vw,28px)}
 
+@media(max-width:899px){
+  .is-portrait-kiosk .hub-header nav{gap:14px}
+  .is-portrait-kiosk .hub-header nav button{font-size:10px;padding-inline:0}
+  .is-portrait-kiosk .map-filters,.is-portrait-kiosk .fixed-map-layout .map-filters{padding-inline:18px;gap:9px}
+  .is-portrait-kiosk .map-filter>div{gap:2px}
+  .is-portrait-kiosk .map-filter button,.is-portrait-kiosk .fixed-map-layout .map-filter button{font-size:9px;padding-inline:4px}
+  .is-portrait-kiosk .quiz-result-header{flex-direction:column;align-items:stretch}
+  .is-portrait-kiosk .quiz-result-header .outline-button{align-self:flex-start}
+}
 
-
-
-
-
-
-
-
-
-
-
-
+</style>
 </head>
 <body class="intro-active">
   <a class="skip" href="#mainTitle" tabindex="-1">Skip to content</a>
@@ -828,24 +909,46 @@ dialog{color:var(--white);background:#151D31;border:1px solid #7AB8D577;border-r
     </header>
     <main id="mainView" tabindex="-1"></main>
   </div>
-  <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatTitle"><header id="chatHeader"></header><div id="chatRuntime" class="chat-runtime"></div><section id="chatReminder" class="chat-reminder" role="status" hidden><p id="chatReminderText"></p><button type="button" data-dismiss-reminder aria-label="Dismiss break reminder">×</button></section><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div><div id="chatChips" class="chat-chips"></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a question about this character's future</label><input id="chatInput" maxlength="400" placeholder="Ask about everyday life…" autocomplete="off"><button type="submit" class="primary-button" aria-label="Send question">↑</button></form><p class="chat-footnote">Fictional AI conversation, not a human or a healthcare service. Replies can be wrong. Avoid personal or sensitive information. AI runs in this browser. It downloads 258 MiB of model data plus runtime files from this site. No app is installed; chat messages aren’t sent to a server. Imagined replies are red. Visit resets clear chats.</p></dialog>
+  <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatTitle"><header id="chatHeader"></header><div id="chatRuntime" class="chat-runtime"></div><section id="chatReminder" class="chat-reminder" role="status" hidden><p id="chatReminderText"></p><button type="button" data-dismiss-reminder aria-label="Dismiss break reminder">×</button></section><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div><div id="chatChips" class="chat-chips"></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a question about this character's future</label><input id="chatInput" maxlength="400" placeholder="Ask about everyday life…" autocomplete="off"><button type="button" id="chatMic" class="chat-mic" aria-pressed="false" aria-label="Dictate a question" aria-describedby="chatVoiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-5-3H5a7 7 0 0 0 6 6.93V21H8v2h8v-2h-3v-2.07A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0Z"/></svg><span>Tap to speak</span></button><button type="submit" class="primary-button" aria-label="Send question">↑</button></form><p id="chatVoiceStatus" class="chat-voice-note" role="status" aria-live="polite"></p><p class="chat-footnote">Fictional AI conversation, not a human or a healthcare service. Replies can be wrong. Avoid personal or sensitive information. AI runs in this browser. It downloads 258 MiB of model data plus runtime files from this site. No app is installed; chat messages aren’t sent to a server. Imagined replies are red. Visit resets clear chats.</p></dialog>
   <dialog id="aiDetailsDialog" class="help-dialog privacy-dialog" aria-labelledby="aiDetailsTitle">
     <header class="privacy-header"><div><span class="eyebrow">ABOUT THIS CHAT</span><h2 id="aiDetailsTitle" tabindex="-1">AI &amp; privacy</h2></div><button type="button" data-close-ai-details class="close-button" aria-label="Close AI and privacy details">×</button></header>
     <div class="privacy-overview">
       <section><h3>This is fiction</h3><p>These are imagined people in 2048. AI replies can be wrong and provide no healthcare or other professional services.</p></section>
       <section><h3>Your messages stay here</h3><p>Chat messages stay in this tab and clear when the visit resets. Keep personal details out of chat.</p></section>
-      <section><h3>Choose your browser</h3><p>Use Edge for AI chat. Other browsers offer prepared topics.</p></section>
+      <section><h3>Choose your browser</h3><p>Try Chrome or Edge for AI chat. Browsers with Worker and WebAssembly support can start the model. Prepared topics remain available if it cannot load.</p></section>
     </div>
-    <details><summary>How it runs</summary><p>In Edge, the browser fetches bundled WASM and model files and runs them in memory. No chatbot app is installed. Other browsers do not start the model. The site has no chat-upload endpoint, analytics, ad trackers, account system, persistent application model cache, or conversation database.</p></details>
+    <details><summary>How it runs</summary><p>The browser fetches bundled WASM and model files and runs them in memory. No chatbot app is installed. Graphics support varies by device; a CPU option is available. The site has no chat-upload endpoint, analytics, ad trackers, account system, persistent application model cache, or conversation database.</p></details>
+    <details><summary>Voice input on the kiosk</summary><p>The microphone is off until you tap it. Your browser may send audio to its speech recognition service. Dictation fills the question field without sending it. The microphone stops after the action; switching people, closing chat, leaving the page, or hiding the tab also stops it.</p></details>
     <details><summary>Hosting &amp; shared links</summary><p>The web host can process technical requests. GitHub Pages logs visitor IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">GitHub Pages data collection</a>.</p><p>A screen link includes navigation and quiz choices, not chats or drafts. Short Edge links send those settings to the web host in the URL. Reloading, replaying arrival, or idle reset clears visit state.</p></details>
     <details><summary>Safety &amp; support</summary><p>Recognized self-harm language pauses fiction and shows prepared support, labeled US crisis contacts, and local-service guidance. The automated check can miss wording. Chat is not monitored by a person and provides no therapy or emergency service. For immediate danger, contact local emergency services. No chat text or crisis-notification statistics are collected.</p></details>
     <details id="experienceCredits"><summary>Credits</summary><p>Icons: <a href="https://www.flaticon.com/uicons" target="_blank" rel="noopener noreferrer">Uicons by Flaticon</a>. Browser AI: wllama and Hugging Face SmolLM2. Fonts: Roboto. See the bundled runtime, model, and font notices for their licenses.</p></details>
   </dialog>
   <dialog id="truthsDialog" class="truths-dialog" aria-labelledby="truthsTitle"><button type="button" data-close-truths class="close-button" aria-label="Close world truths">×</button><span class="eyebrow">2048 / SHARED WORLD</span><h2 id="truthsTitle" tabindex="-1">World Truths</h2><p>The shared assumptions behind this imagined future. Open a topic to explore it.</p><div id="truthsContent"></div></dialog>
-  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><button type="button" data-close-help class="close-button" aria-label="Close AI chat help">×</button><span class="eyebrow">HELP / CHATTING WITH AI</span><h2 id="helpTitle" tabindex="-1">Chatting with AI</h2><p>Explore everyday life in 2048 through the World Truths and the people who live here.</p><details open><summary>How quickly will I get a reply?</summary><p>Topic buttons give prepared replies immediately. Your own questions also use prepared content while AI gets ready. Once ready, AI has up to 20 seconds per question, including any queue time. If it takes longer, a relevant prepared reply appears instead. Each reply identifies which kind it is.</p></details><details><summary>What can I ask?</summary><p>Ask naturally about favorites, feelings, daily life, opinions, or what-if situations. Follow-ups are welcome. Characters explore the world through their own perspectives while keeping their ages and backgrounds consistent. Ask for an ethical or civilian analogy if you want to compare ideas. Mathematical theories, formulas, calculations, code, slide decks, songs, and other task deliverables are outside this conversation. Attack planning and terrorist assistance are redirected.</p></details><details id="chatBrowserHelp"><summary>Which browser should I use?</summary><p>Use Microsoft Edge for AI chat. Other browsers offer prepared topics, with AI chat marked unavailable. Browser Options can open your current screen in Edge or copy a link to paste there. Edge must be installed; your device may ask permission or block the app link. The link preserves the page, selected person, filters, lenses, and quiz choices. Chat messages and drafts stay in the original browser.</p></details><details><summary>Slow startup in Edge</summary><p>AI loads in the background; the percentage shows download progress. Explore or choose a prepared topic while it loads. A transfer stops after a minute without new data. Once the files finish loading, AI has a separate minute to start. Replies still have a 20-second limit.</p></details><details><summary>Switching people or site sections</summary><p>A question already with the AI keeps its original 20-second limit when you explore elsewhere. Return to that conversation to find its reply. Reloading the page or starting another visit clears chats.</p></details><section class="help-runtime-status"><h3>AI chat status</h3><p id="helpRuntimeStatus" role="status"></p><button type="button" data-retry-cpu class="outline-button">RETRY AI ON CPU</button></section></dialog>
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><button type="button" data-close-help class="close-button" aria-label="Close AI chat help">×</button><span class="eyebrow">HELP / CHATTING WITH AI</span><h2 id="helpTitle" tabindex="-1">Chatting with AI</h2><p>Explore everyday life in 2048 through the World Truths and the people who live here.</p><details open><summary>How quickly will I get a reply?</summary><p>Topic buttons give prepared replies immediately. Your own questions also use prepared content while AI gets ready. Once ready, AI has up to 20 seconds per question, including any queue time. If it takes longer, a relevant prepared reply appears instead. Each reply identifies which kind it is.</p></details><details><summary>What can I ask?</summary><p>Ask naturally about favorites, feelings, daily life, opinions, or what-if situations. Follow-ups are welcome. Characters explore the world through their own perspectives while keeping their ages and backgrounds consistent. Ask for an ethical or civilian analogy if you want to compare ideas. Mathematical theories, formulas, calculations, code, slide decks, songs, and other task deliverables are outside this conversation. Attack planning and terrorist assistance are redirected.</p></details><details id="chatBrowserHelp"><summary>Which browser should I use?</summary><p>Chrome and Edge can both start AI chat. The site checks browser features instead of blocking browsers by name. Device memory and graphics support affect performance. If startup fails, choose a prepared topic or try Retry AI on CPU below. On the portrait kiosk, tap the microphone to dictate one question. Chrome may ask for permission and may process audio online. The microphone stops after dictation, when you close chat or switch people, and after 25 seconds at most. Review the text and press Send yourself.</p></details><details><summary>Slow AI startup</summary><p>AI loads in the background; the percentage shows download progress. Explore or choose a prepared topic while it loads. A transfer stops after a minute without new data. Once the files finish loading, AI has a separate minute to start. Replies still have a 20-second limit.</p></details><details><summary>Switching people or site sections</summary><p>A question already with the AI keeps its original 20-second limit when you explore elsewhere. Return to that conversation to find its reply. Reloading the page or starting another visit clears chats.</p></details><section class="help-runtime-status"><h3>AI chat status</h3><p id="helpRuntimeStatus" role="status"></p><button type="button" data-retry-cpu class="outline-button">RETRY AI ON CPU</button></section></dialog>
   <dialog id="connectionDialog" class="connection-dialog" aria-labelledby="connectionTitle"><button type="button" data-close-connection class="close-button" aria-label="Close connection">×</button><div id="connectionContent"></div></dialog>
   <div id="siteTour" class="site-tour" hidden><div id="tourSpotlight" class="tour-spotlight"></div><section id="tourCard" class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tourTitle"><header><span id="tourCounter"></span><button type="button" id="closeTour" aria-label="Close navigation tour">×</button></header><span class="tour-speaker">LEO</span><h2 id="tourTitle" class="sr-only" tabindex="-1"></h2><p id="tourText"></p><footer><button type="button" id="previousTour">← BACK</button><button type="button" id="nextTour">NEXT →</button></footer></section></div>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script data-source="world-data.js">
 window.FutureWorld = {"version": 1, "year": 2048, "characters": [{"id": "leo", "name": "Leo", "age": 55, "gender": "MALE", "ethnicity": "Caucasian", "role": "Executive/Founder", "color": "#F2CF75", "setting": "Great Lakes", "incomeGroup": "top", "placeGroup": "suburb", "crop": [155, 112, 339, 330], "sections": {"work": "Leo's the Founding Executive of Leo Trucking Company which handles long-haul autonomous trucking and manual last-mile delivery.\nIncome: top 1% tax bracket\nEducation: Got a BA. More so than his formal education, Leo credits his past experience and entrepreneurial spirit for his company's success. In addition to Leo Trucking Company, Leo also owns a nonprofit organization that supplies automated medical equipment to lesser-served populations.", "health": "\"Wealth is health!\" Even though he's 55, Leo looks/feels/acts 35. Given his 1% income level, Leo can afford:\n• a carnivorous diet. Mmmm steak.\n• personalized healthcare with a mobile doctor.\n• access to third space areas for exercise.\nWith privatized land making up the bulk of rec spaces, this is a commodity few can readiily afford.", "home": "Married to his second wife who also has kids from a previous marriage, Leo has a fairly large, mixed family living in their Great Lakes area home.\nThey chose the Great Lakes area due to eco-sustainability and because it's central location for Leo's trucking and logistics business. They're also huge boaters, so proximity to clean, fresh lakes is a plus.\nLeo employs staff for the house and kids and has a personal assistant who handles all the \"lame day-to-day stuff.\"", "third": "Leo owns a boat - let's be honest, it's probably more of a yacht - and spends as much time as he can on nearby lakes.\nWhen he's not on the water, he loves a good hike in state-reserved and privately owned recreation areas near his estate.", "tech": "Leo can afford to be more autonomous from everyday tech, such as health monitoring wearables and the like (his choice). Instead, he interacts with tech via automation like drone delivery of goods to his boat (nothing like a drone-delivered case of beer and fresh lunch!) and driverless cargo shipping for his business."}}, {"id": "sophia", "name": "Sophia", "age": 38, "gender": "FEMALE", "ethnicity": "Multiracial", "role": "Robotic Assisted Paramedic", "color": "#71F5A5", "setting": "Rural Wyoming", "incomeGroup": "lower", "placeGroup": "rural", "crop": [766, 592, 267, 345], "sections": {"work": "Sophia works as a Robotic Assisted Paramedic that services the rural areas in and around Wyoming. She received training for this career through a technical school in the area.\nIncome: She's considered low to middle income.", "health": "Sophia enjoys bespoke, locally grown and made food, usually obtained from a nearby farmers market. She'd love to grow more of her own food if given the time.\nShe's active in her off time - mostly thanks to yoga - and uses legalized psychadelics.", "home": "Sophia and her life partner rent a home in the hopes that they can eventually buy a forever home in their area. While she's not 100% sure she can afford having kids, she's exploring options to someday have a family.", "third": "Sophia's third spaces consist of the farmer's market, her local yoga studio, and her rural community.", "tech": "Sophia uses tech professionally and personally, much like her peers. Professionally, her services in the healthcare industry are entirely reliant on robotics, automation, and tech. Her only wish is that she could help more people. Personally, she has a wearable biotracker that allows her to save money on health insurance and has a phone as well as a laptop."}}, {"id": "ken", "name": "Ken", "age": 25, "gender": "MALE", "ethnicity": "Marshallese-American", "role": "USMC, Logistics Specialist", "color": "#68B9FA", "setting": "Hawaii", "incomeGroup": "lower", "placeGroup": "urban", "crop": [390, 574, 319, 352], "sections": {"work": "Ken is an enlisted Logistics Specialist for the Marines (advanced manufacturing materials warehouse). He recently earned his Associate's Degree with support from the military.\nIncome: Fixed military income.", "health": "While they try to maintain a healthy diet, Ken and his son rely on military base food services and supplement with fast food out of convenience.", "home": "As a single father, Ken takes his role as a dad very seriously. And while he sometimes struggles with childcare coverage, he views his military service as a stable foundation for his family. Having fled the Marshall Islands as a child, Ken fears being displaced again and finds comfort in the stability of the military.", "third": "As a single dad in the service, Ken doesn't have much time for a 3rd space. But they get to the beach whenever they can... In fact, that's where Ken met Leo and his family while they were on vacation in Hawaii.", "tech": "Ken uses tech both professionally and personally. As a Logistics Specialist, tech resides at the heart of most of his professional functions. Personally, he wears a bio-tracker that was issued to him by the Marines as well as a phone and a computer."}}, {"id": "veronica", "name": "Veronica", "age": 12, "gender": "FEMALE", "ethnicity": "Caucasian", "role": "7th Grade", "color": "#F287C8", "setting": "Rural community", "incomeGroup": "middle", "placeGroup": "rural", "crop": [20, 590, 316, 351], "sections": {"work": "Veronica is a 7th grader who attends school remotely via a smaller, satellite school house that's virtually connected within her rural school district. This allows her to learn virtually based in a more rural area while enjoying the resources of a bigger school district.\nIncome: Under the care of her parents, they're middle-income. She also has her allowance.", "health": "Veronica:\n• eats fresh veggies from her garden.\n• gets personalized delivery meals. based on her family's nutritional needs.\n• stays active by enjoying hobbies such as soccer, gardening, robotics, gaming, and volunteering.", "home": "Veronica has a stable home environment where they live about 90 minutes from a major metropolis.\nShe looks up to influencers and science advocates and hopes to push tech into plant-based renewable diets someday.\nShe enjoys both virtual and in-person friend groups and engages her community both virtually and in-person.", "third": "Veronica's third spaces consist of the soccer pitch, her virtual and in-person friend groups, and her online community gardening classes (as taught by Catherine). She also volunteers for Leo's nonprofit, which provides lesser served communities with medical robots and tech.", "tech": "Veronica employs this tech on a daily basis:\n• wearable biotracker \n• phone\n• tablet\n• computer\n• smart in-home health\n• virtual community tools\n• VR entertainment & gaming."}}, {"id": "catherine", "name": "Catherine", "age": 75, "gender": "FEMALE", "ethnicity": "Asian American", "role": "Retired RN", "color": "#B6A4E4", "setting": "Urban community", "incomeGroup": "middle", "placeGroup": "urban", "crop": [560, 105, 312, 334], "sections": {"work": "Catherine is retired with a full pension, having worked for 20+ years as a RN.\nIncome: Fixed (retirement) 401K", "health": "Given her age and fixed income, Catherine:\n• eats fresh veggies from her main outdoor garden as well as her smaller, indoor garden.\n• has personalized delivered meals based on her nutritional needs.\n• hobbies such as gardening and volunteering that keep her active and fulfilled.\n• waning hearing and a knee replacement.", "home": "Catherine lost her husband to COVID and lives alone. One of her biggest concerns is who will take care of her as she gets older. She has found a community through friends and neighbors.", "third": "Catherine's community consists of life-long friends, local connections, and  younger people she's met online. Her hobbies include community gardening, volunteering, VR entertainment, virtual travel, and hanging out within the local community.", "tech": "Catherine employs this tech on a daily basis:\n• bio-tracking wearable that communicates with her healthcare provider\n• virtual AI assistant\n• smart in-home health\n• virtual community tools\n• VR travel & entertainment"}}], "themes": [{"id": "climate", "title": "Climate Change", "scene": "climate", "color": "#00B5E7", "text": "The number and scale of natural disasters is increasing due to climate change, leading to a sense of global instability. This leads to migration away from disaster-prone areas both internal to the U.S. and external. This disrupts food supply and housing, shifts local and regional economies, and increases general frustration. Geopolitical tensions (land, sea, space) also arise from climate issues.\n\nVeronica looks up to influencers and science advocates and hopes to push tech into plant-based renewable diets someday in the hopes of creating a world less prone to climate change. Ken is a refugee due to the volatility of the climate-endangered Marshall Islands. Leo - in large part because he's one of the few people who can afford real estate at this level - chose the climate haven of the Great Lakes area for his home. Fresh water, clean air, and sustainable climate-preserving practices are often more readily accessible to the richest among us. (see also: wealth gap)", "people": ["ken", "leo", "veronica", "sophia", "catherine"], "lenses": [{"id": "all", "title": "All perspectives"}], "perspectives": {"ken": "home", "leo": "home", "veronica": "home", "sophia": "work", "catherine": "health"}, "nodes": ["climate", "wealth", "geography", "autonomous", "gardening", "vacation"]}, {"id": "wealth", "title": "Wealth Gap", "scene": "wealth", "color": "#ED008C", "text": "Tax Bracket\nLower Middle to Lower Class - Ken, Sophia\nUpper Middle to Middle Class - Catherine, Veronica\nTop 1% - Leo", "people": ["leo", "catherine", "veronica", "ken", "sophia"], "lenses": [{"id": "all", "title": "All perspectives"}, {"id": "top", "title": "Top 1%"}, {"id": "middle", "title": "Upper Middle to Middle Class"}, {"id": "lower", "title": "Lower Middle to Lower Class"}], "perspectives": {"ken": "home", "leo": "health", "veronica": "work", "sophia": "home", "catherine": "work"}, "nodes": ["wealth", "kitchen", "vacation", "autonomous", "geography", "climate"]}, {"id": "geography", "title": "Rural vs Suburb vs City", "scene": "geography", "color": "#1282CA", "text": "Suburb - Leo\nUrban - Catherine, Ken\nRural - Veronica, Sophia", "people": ["leo", "catherine", "ken", "veronica", "sophia"], "lenses": [{"id": "all", "title": "All settings"}, {"id": "suburb", "title": "Suburb"}, {"id": "urban", "title": "Urban"}, {"id": "rural", "title": "Rural"}], "perspectives": {"ken": "home", "leo": "home", "veronica": "work", "sophia": "work", "catherine": "home"}, "nodes": ["geography", "autonomous", "climate", "gardening"]}, {"id": "education", "title": "Education", "scene": "education", "color": "#F2CF75", "text": "k-12 - Veronica attends school at a local satellite oneroom schoolhouse that's virtually connected to a larger school network in her rural area. She has dreams of working in tech and robotics, so her educational goals are centered around that goal. With that, she realizes those goals may fall outside of the \"more traditional 'Kinder through College' model from 20 years ago.\ntech/\nassociate's degree - Thanks to the Marine Corps, Ken has earned his Associate's Degree that aligns with his professional experience in Logistics and Supply. Sophia received training for her career as a Robotic Assisted Paramedic through a technical school in her rural Wyoming area. She'd consider more education, but only if it made fiscal sense while also enabling her to help more people.\nhigher ed -Leo holds a BA from an accredited institute of higher learning, but he credits his past experience and an entrepreneurial spirit for his professional success, more so than his formal education. Depending on their goals, he may or may not encourage his children to get a higher ed degree. Catherine is a retired RN who looks back on her college and nursing school experience fondly and as a foundation for her life's work. Though the world might be shifting towards a more autonomous education system, she sees a lot of benefit to \"learning life\" while you're \"finally out of the house\" in your late teens and early 20's.", "people": ["veronica", "ken", "sophia", "leo", "catherine"], "lenses": [{"id": "all", "title": "All paths"}, {"id": "k12", "title": "K–12", "people": ["veronica"]}, {"id": "technical", "title": "Technical / Associate's Degree", "people": ["ken", "sophia"]}, {"id": "higher", "title": "Higher Education", "people": ["leo", "catherine"]}], "perspectives": {"ken": "work", "leo": "work", "veronica": "work", "sophia": "work", "catherine": "work"}, "nodes": ["education", "v-glasses", "c-glasses", "gardening", "robotics"]}, {"id": "materials", "title": "Regional Materials", "scene": "materials", "color": "#F15A22", "text": "In 2048 we see the population shift to live around fresh water. Adversaries monopolize raw materials, making us self sufficient while still relying on allies for some materials and utilizing the sea floor and space asteroids for mining for materials. These are the rising tension between Russia, China, and the U.S. due to their control over critical material mining.", "people": ["ken", "leo"], "lenses": [{"id": "all", "title": "Connected lives"}], "perspectives": {"ken": "work", "leo": "work"}, "nodes": ["materials", "trucking", "climate"]}], "truths": [{"id": "global", "title": "Global Truths", "text": "While 2048 is a whole new era in many respects, humans are still very much humans. With that, cultural divides, wealth disparity, and raw material needs are still very much in play.\n\nThat said, there are also quite a few global truths that are different from our current day-to-day. Partially because of tech in nearly every aspect of everyday life, the desire for community is more pronounced in 2048. That tech brings about greater abilities for personalization and monitoring - for better or worse. Additionally, the climate crisis has grown exponentially while we become more dependent on raw materials in support of our tech-heavy existence. The education model has also changed. Advanced education has become more diverse, with \"typical\" college educations seen more as a formality than a necessity in advancing a career path."}, {"id": "wearables", "title": "Wearables", "text": "Wearable Tech is a deeply integrated part of our everyday lives in 2048 - to the point that autonomy and less daily tracking is an option almost exclusively reserved for the uber wealthy. Wearables such as watches, rings, glasses, orthoses, and footwear (and more), allow users to remain connected away from their main home devices, seamlessly communicate with others, monitor personal health while passively sharing data with healthcare providers, and automatically maintain connections no matter where they may be. They will have the ability to provide health recommendations and diagnostics, inform diet choices, medicinal adjustments, and activity monitoring. And while they're not quite as common as a more typical wearable, microchips are starting to appear more frequently."}, {"id": "family", "title": "Family", "text": "With the birth rate declining into 2048, multi-generational housing and smaller family units are common."}, {"id": "health", "title": "Health", "text": "Thanks to more bespoke models of food and medicine access, tech-based monitoring options, and more health-focused lifestyles overall, people will be living longer in 2048. That's also in large part due to universal basic healthcare and more efficient diagnostic tools. What we consume is also evolving, with less reliance on animal-based proteins (which are inefficient and expensive) and hydroponic usage for health and wellness purposes on the rise."}, {"id": "ai", "title": "Robotics / AI", "text": "Robotics and automation are ever-present, making daily life more streamlined and largely reliant on AI. Part of that automation includes domestic manufacturing and fabrication, as well as automated same-day availability and delivery."}, {"id": "bio", "title": "Bio Tracking", "text": "Biological, gene-specific tracking provides daily physical and mental healthcare availability. This is also tied to tier-level healthcare wherein plans are more expensive if you opt out of daily monitoring. Bio tracking also tips the scales towards a more preventative care model of the healthcare system."}, {"id": "robotics", "title": "Robotics + Machines", "text": "Advancements in robotics replace the needs for humans to learn certain skills and people feel more comfortable with robotics in their daily lives. The automation of supply chains, including autonomous manufacturing and long-haul shipping also makes certain things more affordable and available."}, {"id": "delivery", "title": "Delivery", "text": "Computer/AI-operated methods of delivery are the norm versus the exception. Long-haul delivery will be largely automated with the last mile/local being covered by AI-assisted human delivery. The days of waiting days for medicine and basic supplies are over - no matter where you might live."}, {"id": "trust", "title": "Trust", "text": "There are many tradeoffs in this world of heavy automation, AI, robotics, and wearables. Generally speaking, most people feel comfortable opting in. Some even go so far as to say there are too many benefits to even consider opting out. This trust is far reaching as tech enablement has become the default rather than the premium."}, {"id": "money", "title": "Money", "text": "Just as humans in 2048 are still very much human, money is still very much a central part of daily life. On a personal level, healthcare costs are less expensive thanks to basic universal health care, options outside of the traditional hospital system, and more private doctors. On the larger market level, this new version of our healthcare system has evened the playing field. The competitive nature of capitalism - specifically in the tech and healthcare spaces - is thriving."}, {"id": "elder", "title": "Elder Care", "text": "Because people are living - and working - longer, the time span between retirement and late-in-life elder care has grown. As such, multi-generational housing communities have gained popularity."}, {"id": "children", "title": "Children's Health and Wellness", "text": "The family unit has reduced in size, as reflected in declining birth rates and - largely because they're living healthier lives - people are starting \"singleton\" families at later ages.\n\nFrom toddler to teen, health is treated holistically with mental health being a more commonly discussed aspect of personal health. With a well-rounded understanding of the effects of tech and social media, kids will have very limited social media access and their wearables will be centered on health monitoring, location assistance, and core peer-to-peer communication."}, {"id": "medicine", "title": "Medicine and Supplements", "text": "The through-line for medicinal care in 2048 is personalization. People are free to enjoy bespoke medication, in-home medicine generation, autonomous resources, and more complete treatment of diseases. Whether natural or enhanced, individualized treatment plans are now a cultural norm as well as a divide. What hasn't changed are the supplement fads and misinformation."}, {"id": "supply", "title": "Supply", "text": "Robotic delivery has changed the supply game for the better. And since most everything you might ever need can be delivered to your door by a robot, physical retail as a 3rd space is fashionable again. In keeping up with demand, manufacturers are keeping larger stockpiles of materials and aggregates."}, {"id": "hospitals", "title": "Hospitals and ER", "text": "Robotics are streamlining throughput at hospitals and assisting paramedic care while we face an overall shortage of healthcare professionals. That shortage certainly isn't good news, but efficiencies in testing and preventative healthcare are driving down costs for the everyday patient."}], "artifacts": [{"id": "kitchen", "title": "Health-Tech in the Kitchen", "scene": "garden", "people": ["leo", "catherine", "veronica"], "text": "In supporting longer life cycles, lowering food costs, and overall personal health, families will have in-home options such as indoor gardens and personalized tech-based meal planning. Microgreens, veggies, and mushrooms will be made in your own kitchen. No green thumb? No worries. Tech has you covered."}, {"id": "knee", "title": "External Robotic Knee Support", "scene": "knee", "people": ["leo"], "text": "Physical setbacks like knee injuries can be addressed with the help of external robotic support. This knee brace is controlled by app control, monitored by healthcare providers, and removed and worn as needed."}, {"id": "autonomous", "title": "Autonomous Mobile Health Unit", "scene": "care", "people": ["sophia"], "text": "Be your needs emergency ambulatory care, non-urgent medical movement, or local remote clinics for outpatient procedures, autonomous mobile health units are now a convenient and necessary part of our medical infrastructure. Healthcare providers will utilize ground and aero variants to provide care to more remote areas. And no matter where you may be, speed of response and communication will be improved exponentially."}, {"id": "wearable", "title": "Wearable Tech", "scene": "health", "people": ["sophia", "ken", "veronica", "catherine"], "text": "Wearable tech will be integrated into everyday objects such as watches, rings, glasses, orthoses, and footwear (and more), allowing users to remain connected away from their main home devices, seamlessly communicate, monitor personal health while passively sharing data with healthcare providers, and automatically maintain connections no matter where they may be."}, {"id": "robotics", "title": "Robotic Medical Assistance", "scene": "care", "people": ["sophia"], "text": "Robotic assistance supports paramedics with tools and capabilities that can travel into rural communities. Automation helps with repeated tasks and access; clinical judgment and the patient relationship still depend on people."}, {"id": "v-glasses", "title": "Veronica’s Mixed-Reality Glasses", "scene": "education", "people": ["veronica"], "text": "Mixed-reality community tools can bring distant people and shared activities into a local setting. In Veronica’s life, connected learning sits alongside school, gardening, gaming, and in-person friends."}, {"id": "c-glasses", "title": "Catherine’s Mixed-Reality Glasses", "scene": "garden", "people": ["catherine"], "text": "Virtual community and travel tools let Catherine share experiences without every activity requiring a physical trip. They add another route to participation alongside her gardens, neighbors, and local volunteering."}], "corrections": [{"path": "characters.veronica.sections.home", "before": "Catherine has a stable home environment", "after": "Veronica has a stable home environment", "authorized": true}, {"path": "characters.veronica.sections.tech", "before": "Catherine employs this tech on a daily basis:", "after": "Veronica employs this tech on a daily basis:", "authorized": true}, {"path": "themes.wealth.text", "before": "Top 1% - Ken", "after": "Top 1% - Leo", "authorized": true}]};
 window.FuturePersonas = {"mode": "in-character-generation", "adapter": "browser-wllama", "policy": {"facts": "World Truths and established character stories are authoritative. Research and generation lenses add context; they do not rewrite personal facts.", "imagination": "Anchor answers in known interests and World Truths. Freely explore plausible low-stakes preferences, reactions, and routines, using conditional language for details not established. Keep identity, family, significant events, and dated history fixed.", "boundaries": "Deterministic checks inspect requests, relevant prior turns, and model output. They redirect task delegation and attack-planning context and withhold selected unsafe or off-role outputs. They are finite English-language checks, not a guarantee of lawful or safe output in every case.", "access": "No tools, live web search, device file access, databases, or persistent conversation storage. Only site model assets and a JSON corpus passed by the app.", "reset": "The configured idle reset clears visitor conversations, drafts, queued replies, and quiz choices. The model stays loaded during active site navigation. Pending replies postpone the idle reset.", "scope": "Personal questions, feelings, opinions and what-ifs are welcome through the selected perspective. Mathematical theories, formulas, calculations, code, slide decks, songs and other task deliverables are outside this educational conversation. Ethical and civilian analogies are allowed; tactical or terrorist assistance is blocked.", "timeline": "Calculate approximate birth years from the story year and established ages. Do not invent firsthand historical memories, former jobs, family members, or ages.", "responseTime": "Startup stops after 20 seconds. Questions use prepared content immediately while AI is unavailable. Ready-AI questions have a 20-second total limit including queue time; unverified or late answers are replaced with prepared content.", "disclosure": "Visitors see clear fictional-AI disclosure at first chat and in the chat header, with a break/disclosure reminder during long sessions. Healthcare-role characters provide no actual healthcare service."}, "characters": {"leo": {"voiceDraft": "Confident, informal, entrepreneurial; acknowledge that his wealth gives him choices other people lack.", "temperature": 0.55, "seed": 2048, "chips": [["work", "Your trucking company"], ["health", "Wealth and health"], ["tech", "Choosing less tracking"], ["home", "Why the Great Lakes?"]], "memoryCard": "55-year-old founder of Leo Trucking, with autonomous long-haul trucks and human last-mile drivers. Top 1% income. BA; values experience and enterprise. Lives in the Great Lakes with his second wife and a mixed family. Owns a medical-equipment nonprofit. Loves boating, hiking, steak; uses private care. Can choose less health tracking. Knows Ken through vacation; Sophia and Veronica through work and nonprofit."}, "sophia": {"voiceDraft": "Warm, practical and care focused; distinguish hopes from things already achieved.", "temperature": 0.45, "seed": 2048, "chips": [["work", "Your work in Wyoming"], ["tech", "Robotics and care"], ["home", "A future home"], ["health", "Food and wellbeing"]], "memoryCard": "38-year-old multiracial robotic assisted paramedic serving rural Wyoming. Technical-school training; low to middle income. Rents with her life partner; hopes for a permanent home and maybe children, but worries about cost. Enjoys farmers markets, local food and yoga. Robotics help her deliver care; wants to reach more people. Uses a health tracker to reduce insurance cost, plus phone and laptop."}, "ken": {"voiceDraft": "Direct, family centered and grounded; use the supplied account of displacement without inventing further trauma.", "temperature": 0.4, "seed": 2048, "chips": [["home", "Home and displacement"], ["work", "Military life"], ["third", "How you met Leo"], ["health", "Food with your son"]], "memoryCard": "25-year-old Marshallese-American Marine logistics specialist. Works with advanced-manufacturing warehouse materials. Fixed military pay; associate’s degree through the Marines. Single dad to a five-year-old son; lives on base in Hawaii. Fled the Marshall Islands as a child; fears displacement. Busy with childcare; enjoys the beach and met Leo on vacation. Uses issued health tracker. Base food and convenient fast food."}, "veronica": {"voiceDraft": "Curious and earnest; age appropriate language, grounded in school, soccer, gardening and volunteering.", "temperature": 0.5, "seed": 2048, "chips": [["work", "Your satellite school"], ["third", "Gardening with Catherine"], ["home", "Your hopes for the future"], ["tech", "Everyday technology"]], "memoryCard": "12-year-old girl in seventh grade. Middle-income family in a rural community; stable home about 90 minutes from a major city. Learns in a satellite school connected to a larger district. Likes soccer, gaming, gardening and robotics. Takes Catherine’s gardening classes and volunteers for Leo’s medical nonprofit. Wants to use technology for sustainable plant-based diets. Uses wearables, smart-home health, VR and devices."}, "catherine": {"voiceDraft": "Reflective, warm and community centered; preserve agency and do not reduce her identity to age or care needs.", "temperature": 0.45, "seed": 2048, "chips": [["home", "Living independently"], ["third", "Community and gardening"], ["tech", "Technology at home"], ["work", "Life after nursing"]], "memoryCard": "75-year-old Asian-American retired nurse. Full pension and retirement savings; worked over 20 years as an RN. Husband died from COVID; lives alone, with friends and neighbors nearby. Worries about future care but values independence. Gardens, volunteers, teaches community gardening, uses VR travel. Fresh vegetables and personalized meal deliveries. Has hearing loss and a knee replacement; uses health tracker, home health tools and an AI assistant."}}, "generationSettingsStatus": "Active sampling settings for the bundled generative model. A fixed seed improves repeatability; replies are not guaranteed identical across runtimes."};
@@ -2540,7 +2643,6 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   if(typeof module!=='undefined')module.exports=window.FutureConnections;
 })();
 
-
 </script>
 <script data-source="knowledge.js">
 (function(){
@@ -2951,6 +3053,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   window.FutureConversation={answer,prepared,buildContext,guard,finish,scope,replyBudget,personas,isUndefinedDetail:()=>false};
   if(typeof module!=='undefined')module.exports=window.FutureConversation;
 })();
+
 </script>
 <script data-source="chat-browser.js">
 (function(){
@@ -2990,7 +3093,8 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   }catch{return null;}
  }
  function edgeURI(url){try{const parsed=new URL(url);if(!/^https?:$/.test(parsed.protocol))return null;const snapshot=parse(parsed.href);if(snapshot)return 'microsoft-edge:'+screenURL(parsed.href,snapshot);parsed.hash='';return 'microsoft-edge:'+parsed.href;}catch{return null;}}
- window.FutureChatBrowser={isEdge,safe,screenURL,parse,edgeURI};
+ function supportsAI(){return typeof window.Worker==='function'&&typeof window.WebAssembly==='object';}
+ window.FutureChatBrowser={isEdge,supportsAI,safe,screenURL,parse,edgeURI};
 })();
 
 </script>
@@ -3050,7 +3154,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   }
   function load({forceCPU=false}={}){
     if(window.FutureExperienceConfig?.generativeChatEnabled===false){announce('disabled','AI generation is off for this exhibit. Prepared replies remain available.');return Promise.resolve();}
-    if(!window.FutureChatBrowser?.isEdge()){announce('browser-unavailable','AI chat is unavailable in this browser. Open Microsoft Edge to ask questions. Prepared topics are available here.');return Promise.resolve();}
+    if(!window.FutureChatBrowser?.supportsAI()){announce('browser-unavailable','This browser does not provide the Worker and WebAssembly features needed for AI. Prepared topics are available here.');return Promise.resolve();}
     if(state==='ready'&&worker)return Promise.resolve();if(loadPromise){if(forceCPU)void rebootCPU?.();return loadPromise;}
     if(!/^https?:$/.test(location.protocol)){announce('local','For AI conversation, open this page through a local web server (localhost) or the hosted website. Topic buttons work when opening the HTML file directly.');return Promise.reject(failure('AI conversation needs HTTP or HTTPS, including localhost.','not-hosted'));}
     if(typeof Worker!=='function'||typeof WebAssembly!=='object'){const error=failure('This browser does not provide the required Worker and WebAssembly features. Try a current desktop browser.','browser-unsupported');fail(error);return Promise.reject(error);}
@@ -3210,6 +3314,90 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   window.FutureQuiz={render,resolve,source,watchLayout,layoutConnections,restore,start(){window.FutureApp.route('quiz');},reset(){index=0;answers=[];result=null;phase='intro';},context:()=>result?{choices:result.choices,sources:result.sources}:null,state:()=>({phase,index,answers:[...answers],hasResult:!!result})};
 })();
 
+</script>
+<script data-source="kiosk.js">
+(function(){
+  'use strict';
+  // Match the existing large portrait layout. An explicit flag also supports
+  // Android display scaling that reports fewer CSS pixels on the same kiosk.
+  const portrait=matchMedia('(max-aspect-ratio:4/5)'),large=matchMedia('(min-width:900px) and (min-height:1200px)');
+  const explicit=new URLSearchParams(location.search).get('kiosk')==='1';
+  function update(){
+    const active=portrait.matches&&(large.matches||(explicit&&innerWidth>=600));
+    const changed=document.documentElement.classList.contains('is-portrait-kiosk')!==active;
+    document.documentElement.classList.toggle('is-portrait-kiosk',active);
+    if(changed)window.dispatchEvent(new Event('kiosk-layout-change'));
+  }
+  portrait.addEventListener('change',update);large.addEventListener('change',update);
+  window.addEventListener('resize',update);
+  window.FutureKiosk={active:()=>document.documentElement.classList.contains('is-portrait-kiosk')};
+  update();
+})();
+
+</script>
+<script data-source="speech-input.js">
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id),button=$('chatMic'),input=$('chatInput'),status=$('chatVoiceStatus'),dialog=$('chatDialog');
+  let recognition=null,timer=0,finishingTimer=0,base='',applying=false,failed=false;
+  const constructor=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+  const hint='Tap to dictate. Your browser may process audio online. Review the text before sending.';
+  function idle(){
+    clearTimeout(timer);clearTimeout(finishingTimer);timer=finishingTimer=0;
+    button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Dictate a question');
+    button.querySelector('span').textContent='Tap to speak';
+  }
+  function refresh(){
+    const available=!!constructor()&&window.isSecureContext&&window.FutureChatBrowser.supportsAI();
+    button.disabled=!available;
+    if(!recognition)status.textContent=available?hint:'Voice input is unavailable here. Use the keyboard or choose a topic.';
+  }
+  function stop(){
+    const current=recognition;recognition=null;idle();
+    if(current){current.onstart=current.onresult=current.onerror=current.onend=current.onspeechend=null;try{current.abort();}catch{}}
+    refresh();
+  }
+  function finish(){
+    const current=recognition;if(!current)return;
+    try{current.stop();}catch{stop();return;}
+    // End the microphone session even if a speech service never sends onend.
+    clearTimeout(finishingTimer);finishingTimer=setTimeout(()=>{if(recognition===current){stop();status.textContent='Microphone off. Review your question, then send it.';}},1500);
+  }
+  function start(){
+    if(recognition){finish();return;}
+    if(!window.FutureKiosk.active()||!dialog.open||input.disabled)return;
+    refresh();if(button.disabled)return;
+    const current=new (constructor())();recognition=current;base=input.value.trim();failed=false;
+    current.lang=document.documentElement.lang||'en-US';current.continuous=false;current.interimResults=true;current.maxAlternatives=1;
+    button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Stop dictation');button.querySelector('span').textContent='Stop listening';
+    status.textContent='Allow microphone access if asked. Listening starts only for this question.';
+    current.onstart=()=>{if(recognition===current)status.textContent='Listening… Tap again to stop.';};
+    current.onresult=event=>{
+      if(recognition!==current)return;
+      const text=Array.from(event.results).map(result=>result[0].transcript).join(' ').trim();
+      applying=true;input.value=[base,text].filter(Boolean).join(' ').slice(0,input.maxLength);input.dispatchEvent(new Event('input',{bubbles:true}));applying=false;
+      if(Array.from(event.results).some(result=>result.isFinal))finish();
+    };
+    current.onspeechend=finish;
+    current.onerror=event=>{
+      if(recognition!==current)return;failed=true;
+      const messages={'not-allowed':'Microphone permission was not granted. Allow it in Chrome’s site settings to use voice input.','service-not-allowed':'Voice recognition is unavailable on this device. Use the keyboard or a topic.','audio-capture':'No microphone was found. Check the kiosk microphone, or use the keyboard.','network':'The speech service could not connect. Check the connection, or type your question.','no-speech':'No speech was detected. Tap the microphone to try again.'};
+      const message=messages[event.error]||'Dictation stopped. You can edit your question or choose a topic.';
+      stop();status.textContent=message+' Microphone off.';
+    };
+    current.onend=()=>{if(recognition!==current)return;recognition=null;idle();if(!failed)status.textContent='Microphone off. Review your question, then send it.';};
+    timer=setTimeout(()=>{if(recognition===current){stop();status.textContent='Microphone off after 25 seconds. Review your question, or tap to continue.';}},25000);
+    try{current.start();}catch{stop();status.textContent='Voice input could not start. Use the keyboard or choose a topic. Microphone off.';}
+  }
+  button.addEventListener('click',start);
+  input.addEventListener('input',()=>{if(recognition&&!applying)stop();});
+  $('chatForm').addEventListener('submit',stop,true);
+  dialog.addEventListener('close',stop);dialog.addEventListener('cancel',stop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  window.addEventListener('pagehide',stop);window.addEventListener('kiosk-layout-change',()=>{if(!window.FutureKiosk.active())stop();refresh();});
+  window.FutureSpeechInput={stop,refresh,active:()=>!!recognition};
+  refresh();
+})();
 
 </script>
 <script data-source="app.js">
@@ -3231,7 +3419,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   const worldGuide={id:'world',name:'World of 2048',role:'World & theme guide'};
   const chatIdentity=id=>id==='world'?worldGuide:people.get(id);
   const worldChatEnabled=()=>window.FutureExperienceConfig.worldChatEnabled!==false;
-  const supportsAI=()=>window.FutureChatBrowser.isEdge();
+  const supportsAI=()=>window.FutureChatBrowser.supportsAI();
   const aiFootnote=$('chatDialog').querySelector('.chat-footnote').textContent;
   let worldChatTheme='all',worldChatFocus='all',noticeSeen=false,noticeTimer=0,lastNoticeAt=0;
   const incomingHandoff=window.FutureChatBrowser.parse(location.href),NOTICE_INTERVAL=3*60*60*1000;
@@ -3255,7 +3443,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Link copied. Paste it into Edge.';}
     catch{const fallback=$('edgeFallback');if(fallback){fallback.hidden=false;fallback.open=true;}if(field.isConnected){field.focus();field.select();}status.textContent='Link selected. Copy it, then paste it into Edge.';}
   }
-  function focusChatAction(){if($('chatDialog').open)(supportsAI()?$('chatInput'):$('chatChips').querySelector('button'))?.focus();}
+  function focusChatAction(){if(!$('chatDialog').open)return;const chips=$('chatChips').querySelector('button'),target=supportsAI()?(window.FutureKiosk.active()?($('chatMic').disabled?chips:$('chatMic')):$('chatInput')):chips;target?.focus({preventScroll:true});}
   function showBrowserOptions(){
     $('helpMenu').open=false;
     if(supportsAI()){showChatHelp();$('chatBrowserHelp').open=true;$('chatBrowserHelp').querySelector('summary').focus();return;}
@@ -3287,7 +3475,8 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
 
   function filterRow(key,label,options){return `<fieldset class="map-filter"><legend>${esc(U.titleCase(label))}</legend><div>${options.map(([value,title])=>`<button type="button" data-filter="${key}" data-value="${value}" aria-pressed="${state[key]===value}">${esc(U.titleCase(title))}</button>`).join('')}</div></fieldset>`;}
   function layerControls(){return `<section class="connection-controls" id="connectionControls" aria-label="Choose which connections to show"><label class="activity-check"><input type="checkbox" id="showActivities" ${state.activities?'checked':''}><span><i class="legend-dot shared"></i>Show Shared Activities</span></label><fieldset><legend><i class="legend-dot tech"></i>Show Technology</legend><div class="technology-options" role="group" aria-label="Technology visibility">${[['selected','Selected Person'],['all','Everyone'],['none','Hide']].map(([v,title])=>`<button type="button" data-tech-mode="${v}" aria-pressed="${state.technology===v}">${title}</button>`).join('')}</div></fieldset></section>`;}
-  function themePanel(){
+  function themePanel(){return `<div class="map-return"><button type="button" data-return-map>↑ Back to map</button><span>Selected information</span></div>`+themePanelContent();}
+  function themePanelContent(){
     if(state.panel==='person')return personPanel();if(state.panel==='connection')return connectionPanel();const t=themeRecord();
     return `<div class="theme-reading"><span class="eyebrow">${state.theme==='all'?'THE WORLD AROUND THESE PEOPLE':'WORLD THEME'}</span><h2 id="selectedTitle" tabindex="-1">${esc(state.theme==='all'?t.title:U.titleCase(t.title))}</h2>${t.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="world-reading-actions"><button type="button" data-truths class="text-button">WORLD TRUTHS ↗</button>${worldChatEnabled()?`<button type="button" data-world-chat="${state.theme}" class="primary-button world-chat-invite">ASK ABOUT ${state.theme==='all'?'2048':esc(t.title.toUpperCase())} ↗</button>`:''}</div></div>`;
   }
@@ -3371,9 +3560,17 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   function miniMap(id){const g=G.profile(id);return `<section class="profile-mini-map"><header><div><h2>${people.get(id).name}’s Connections</h2><p>Choose A Person, Theme, Activity, Or Technology.</p></div><button type="button" data-back-map="${id}" class="outline-button">Back To World Map</button></header><div class="mini-map-frame"><div class="mini-map-world" style="width:${g.width}px;height:${g.height}px"><svg class="edges" viewBox="0 0 ${g.width} ${g.height}" aria-hidden="true">${edgeHTML(g,id)}</svg>${g.nodes.map(n=>nodeButton(n,g.positions.get(n.id),true,id)).join('')}</div></div></section>`;}
   function fitMini(){const f=document.querySelector('.mini-map-frame'),g=document.querySelector('.mini-map-world');if(f&&g){const scale=f.clientWidth/520;g.style.transform=`scale(${scale})`;f.style.height=600*scale+'px';}}
   function renderProfile(){const p=people.get(state.profile);return `<section class="profile-page ambient"><div class="profile-inner"><nav class="person-selector" aria-label="Choose a person">${W.characters.map(person=>`<button type="button" data-person="${person.id}" aria-pressed="${person.id===p.id}">${portrait(person.id)}<span>${person.name}</span></button>`).join('')}</nav><header class="profile-scene"><div class="profile-introduction"><span class="eyebrow">${p.age} / ${esc(p.ethnicity)} / ${p.gender}</span><h1 id="mainTitle" tabindex="-1">${p.name}</h1><p>${esc(U.titleCase(p.role))}</p><span class="profile-setting">${esc(U.titleCase(p.setting))}</span><p class="profile-greeting">${esc(E.profiles[p.id].summary)}</p><p class="profile-ask">${esc(E.profiles[p.id].askAbout)}</p><button type="button" data-chat="${p.id}" class="primary-button">CHAT WITH ${p.name.toUpperCase()} ↗</button></div><div class="profile-image-description">[${esc(p.setting)}. A scene from ${p.name}’s everyday life.]</div><div class="profile-figure">${portrait(p.id)}</div></header><div class="profile-information"><aside class="profile-map-column">${miniMap(p.id)}</aside><div class="profile-life-grid">${sectionKeys.map((key,i)=>`<article class="life-area" data-life-area="${key}"><span class="eyebrow">0${i+1} / ${esc(U.sections[key])}</span><h2>${sectionTitles[key]}</h2>${copy(p.sections[key])}</article>`).join('')}</div></div></div></section>`;}
-  function renderTechnology(){return `<section class="technology-page ambient"><div class="page-inner"><header class="page-heading"><span class="eyebrow">2048 / EVERYDAY OBJECTS</span><h1 id="mainTitle" tabindex="-1">Learn the Technology</h1><p>What the technology does, and what it changes for the people who use it.</p></header><div class="artifact-grid">${W.artifacts.map(a=>`<article class="artifact-card"><div class="artifact-image" aria-hidden="true">${scene(a.scene)}<span class="artifact-symbol">${icon(iconFor(a.id))}</span></div><div><h2>${esc(a.title)}</h2>${copy(a.text)}${connectionPeople(a.id,true)}</div></article>`).join('')}</div><section class="event-callout"><span class="eyebrow">KEEP EXPLORING 2048</span><h2>Learn About Additional Worlds, People, and Technologies of 2048</h2><p>Explore the one-pager, magazine, and graphic novel from the Future World Sprint.</p><a href="#/about" data-route="about" class="primary-button">About the Event</a></section></div></section>`;}
+  function renderTechnology(){return `<section class="technology-page ambient"><div class="page-inner"><header class="page-heading"><span class="eyebrow">2048 / EVERYDAY OBJECTS</span><h1 id="mainTitle" tabindex="-1">Learn the Technology</h1><p>What the technology does, and what it changes for the people who use it.</p></header><div class="artifact-grid">${W.artifacts.map(a=>`<article class="artifact-card"><div class="artifact-image" aria-hidden="true">${scene(a.scene)}<span class="artifact-symbol">${icon(iconFor(a.id))}</span></div><div><h2>${esc(a.title)}</h2>${copy(a.text)}${connectionPeople(a.id,true)}</div></article>`).join('')}</div><section class="event-callout"><span class="eyebrow">KEEP EXPLORING 2048</span><h2>Learn About Additional Worlds, People, and Technologies of 2048</h2><p>Explore the sprint primer, First Signal, and New DAi 2048 magazine.</p><a href="#/about" data-route="about" class="primary-button">About the Event</a></section></div></section>`;}
 
-  function renderAbout(){return `<section class="about-page"><div class="page-inner"><header class="page-heading"><span class="eyebrow">TANG / FUTURE WORLD SPRINT</span><h1 id="mainTitle" tabindex="-1">About the Event</h1><p>Other ways to explore this possible future.</p></header><div class="event-deliverables">${[['The one-pager','One-page overview. Front and optional back.'],['Magazine of the future','Magazine pages and a link to the full publication.'],['Graphic novel','A story narrative set in 2048.']].map(([title,description])=>`<section><h2>${title}</h2><div class="deliverable-placeholder"><span>[${description}]</span></div></section>`).join('')}</div></div></section>`;}
+  function renderAbout(){
+    const documents=[
+      {title:'Future World Sprint Primer',file:'future-world-sprint-primer',pages:1,description:'Start with the purpose and approach of the sprint.'},
+      {title:'First Signal',file:'first-signal',pages:7,description:'Explore the ideas and questions behind everyday life in 2048.'},
+      {title:'New DAi 2048',file:'new-dai-2048-magazine',pages:23,description:'Step into the future through stories, articles, and imagined everyday life.'}
+    ];
+    return `<section class="about-page"><div class="page-inner"><header class="page-heading"><span class="eyebrow">TANG / FUTURE WORLD SPRINT</span><h1 id="mainTitle" tabindex="-1">About the Event</h1><p>Explore the sprint and the worlds it brings to life.</p></header><div class="event-documents">${documents.map(d=>`<a class="event-document" href="assets/event/${d.file}.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read ${esc(d.title)}, PDF, opens in a new tab"><div class="event-document-cover"><img src="assets/event/${d.file}-cover.jpg" alt="Cover of ${esc(d.title)}" loading="lazy"></div><div class="event-document-copy"><span class="eyebrow">PDF · ${d.pages} ${d.pages===1?'PAGE':'PAGES'}</span><h2>${esc(d.title)}</h2><p>${esc(d.description)}</p><span class="document-link">Read the PDF ↗</span></div></a>`).join('')}</div><p class="event-document-note">Documents open in a new tab. Close that tab to return here.</p></div></section>`;
+  }
+
   function render(push=true,keepScroll=false){if(!ready)return;const scroll=$('mainView').scrollTop;observer?.disconnect();const views={map:renderMap,people:renderProfile,technology:renderTechnology,quiz:()=>window.FutureQuiz.render(),about:renderAbout};$('mainView').innerHTML=(views[state.route]||renderMap)();$('mainView').className=state.route==='map'?'map-main':'scroll-main';document.querySelectorAll('.hub-header [data-route]').forEach(b=>b.setAttribute('aria-current',b.dataset.route===state.route?'page':'false'));if(state.route==='map')attachMap();window.FutureQuiz?.watchLayout?.(state.route==='quiz');if(state.route==='people'){fitMini();observer=new ResizeObserver(fitMini);observer.observe(document.querySelector('.profile-map-column'));}if(push)history.pushState({future:true,...state},'',`#/${state.route}/${state.route==='people'?state.profile:state.theme}`);$('mainView').scrollTop=keepScroll?scroll:0;if(!keepScroll)$('mainTitle')?.focus({preventScroll:true});window.FutureTour?.refresh();}
   function route(name){closeDialogs();state.route=['map','people','technology','quiz','about'].includes(name)?name:'map';if(name==='people'&&people.has(state.selected))state.profile=state.selected;render();window.FutureTour?.onAction('navigation');}
   function clearMap({focus=true}={}){
@@ -3383,7 +3580,18 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     $('announcement').textContent='Selections cleared. Showing all people, themes, shared activities, and technologies.';
   }
 
-  function setTheme(id){state.panel='world';state.theme=themes.has(id)?id:'all';if(state.route!=='map')state.route='map';render();window.FutureTour?.onAction('theme');$('announcement').textContent=state.theme==='all'?'Showing all connections':E.themes[state.theme].title+'. Compare the notes beside each person.';}
+  function scrollToMapInformation(){
+    if(window.FutureTour?.isActive())return;
+    const view=$('mainView'),panel=$('themePanel');if(!panel)return;
+    panel.scrollTop=0;$('selectedTitle')?.focus({preventScroll:true});
+    view.scrollTop+=panel.getBoundingClientRect().top-view.getBoundingClientRect().top;
+  }
+  function returnToMap(){
+    $('mainView').scrollTop=0;fitGraph();
+    (state.view==='map'?$('graphViewport'):$('graphList').querySelector('button'))?.focus({preventScroll:true});
+  }
+  function setTheme(id){state.panel='world';state.theme=themes.has(id)?id:'all';if(state.route!=='map')state.route='map';render();window.FutureTour?.onAction('theme');$('announcement').textContent=state.theme==='all'?'Showing all connections':E.themes[state.theme].title+'. Compare the notes beside each person.';if(window.FutureKiosk.active()&&state.theme!=='all')scrollToMapInformation();}
+
   function select(id){
     if(!nodeById.has(id))return;closeDialogs();const n=nodeById.get(id);
     if(n.type==='system'){setTheme(id);return;}
@@ -3396,7 +3604,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     $('selectedTitle')?.focus({preventScroll:true});
     if(people.has(id))window.FutureTour?.onAction('person');
     if((matchMedia('(max-width:900px)').matches||matchMedia('(min-width:900px) and (min-height:1200px) and (max-aspect-ratio:4/5)').matches)&&!window.FutureTour?.isActive()){
-      const view=$('mainView');view.scrollTop+=$('themePanel').getBoundingClientRect().top-view.getBoundingClientRect().top;
+      scrollToMapInformation();
     }
     window.FutureTour?.refresh();
   }
@@ -3436,12 +3644,12 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
       if(!$('chatThinking'))$('chatMessages').insertAdjacentHTML('beforeend','<div id="chatThinking" class="chat-pending"><span class="runtime-indicator" aria-hidden="true"></span><div><p id="chatThinkingText" role="status" aria-live="polite"></p><small id="chatElapsed" aria-hidden="true"></small></div><button type="button" class="chat-stop" data-cancel-reply>CANCEL QUESTION</button></div>');
       $('chatForm').setAttribute('aria-busy','true');updateChatProgress();if(!chatProgressTimer)chatProgressTimer=setInterval(updateChatProgress,1000);
     }else clearChatProgress();
-    $('chatForm').hidden=!supportsAI();$('chatInput').disabled=!supportsAI();$('chatForm').querySelector('button').disabled=chatBusy||!supportsAI();$('chatChips').querySelectorAll('[data-chat-topic]').forEach(button=>button.disabled=chatBusy);
+    $('chatForm').hidden=!supportsAI();$('chatInput').disabled=!supportsAI();$('chatForm').querySelector('[type=submit]').disabled=chatBusy||!supportsAI();$('chatChips').querySelectorAll('[data-chat-topic]').forEach(button=>button.disabled=chatBusy);
   }
   function updateRuntime(){
     if(!supportsAI()){
       $('chatRuntime').dataset.state='browser-unavailable';$('chatRuntime').classList.remove('is-loading');$('chatRuntime').classList.add('is-unavailable');$('chatRuntime').setAttribute('aria-live','polite');
-      $('chatRuntime').innerHTML='<span class="browser-status-icon" aria-hidden="true">!</span><div class="chat-browser-message"><strong>AI chat unavailable in this browser</strong><span>Use Edge to ask questions, or choose a prepared topic below.</span></div><div class="chat-browser-actions"><a id="openScreenInEdge" data-open-edge class="outline-button">USE EDGE</a><button id="copyScreenButton" type="button" data-copy-screen class="text-button">COPY LINK</button></div><p id="edgeCopyStatus" role="status"></p><details id="edgeFallback" hidden><summary>Edge didn’t open?</summary><p>Edge must be installed. Copy this link and paste it into Edge.</p><label class="sr-only" for="edgeScreenURL">Current screen link</label><input id="edgeScreenURL" type="text" readonly></details>';updateScreenLink();syncChatUI();return;
+      $('chatRuntime').innerHTML='<span class="browser-status-icon" aria-hidden="true">!</span><div class="chat-browser-message"><strong>This browser cannot start AI chat</strong><span>Use a current Chrome or Edge browser, or choose a prepared topic below.</span></div><div class="chat-browser-actions"><a id="openScreenInEdge" data-open-edge class="outline-button">USE EDGE</a><button id="copyScreenButton" type="button" data-copy-screen class="text-button">COPY LINK</button></div><p id="edgeCopyStatus" role="status"></p><details id="edgeFallback" hidden><summary>Edge didn’t open?</summary><p>Edge must be installed. Copy this link and paste it into Edge.</p><label class="sr-only" for="edgeScreenURL">Current screen link</label><input id="edgeScreenURL" type="text" readonly></details>';updateScreenLink();syncChatUI();return;
     }
     $('chatRuntime').classList.remove('is-unavailable');
     const rt=window.FuturePersonaRuntime.status(),transferring=['startup','checking','download'].includes(rt.stage);
@@ -3453,12 +3661,12 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   }
   function openChat(id,themeId){
     if(id==='world'&&!worldChatEnabled())return;const p=chatIdentity(id);if(!p)return;
-    if(chatPerson)drafts.set(chatPerson,$('chatInput').value);clearChatProgress();chatPerson=id;chatUnread.delete(id);
+    window.FutureSpeechInput?.stop();if(chatPerson)drafts.set(chatPerson,$('chatInput').value);clearChatProgress();chatPerson=id;chatUnread.delete(id);
     if(id==='world'&&themeId!==undefined)worldChatTheme=themes.has(themeId)?themeId:'all';
     const isWorld=id==='world',cast=[...(worldChatEnabled()?[worldGuide]:[]),...W.characters];
     $('chatDialog').classList.toggle('is-world-chat',isWorld);
     $('chatDialog').classList.toggle('is-prepared-only',!supportsAI());
-    $('chatDialog').querySelector('.chat-footnote').textContent=supportsAI()?aiFootnote:'Prepared replies from the 2048 stories. Open Microsoft Edge to ask your own questions.';
+    $('chatDialog').querySelector('.chat-footnote').textContent=supportsAI()?aiFootnote:'Prepared replies from the 2048 stories. Use a current Chrome or Edge browser to ask your own questions.';
     const chatLabel=supportsAI()?(isWorld?'FICTIONAL WORLD / AI GUIDE':'FICTIONAL PERSON / AI PORTRAYAL'):'FICTIONAL WORLD / PREPARED TOPICS';
     $('chatHeader').innerHTML=`<div class="chat-identity"><span class="chat-avatar">${isWorld?icon('network'):portrait(id)}</span><div><span class="eyebrow">${chatLabel}</span><h2 id="chatTitle">${p.name}</h2><p class="chat-character-role">${esc(p.role)}${isWorld?'':`<br>${p.age} · ${esc(p.setting)}`}</p></div><button type="button" data-close-chat class="close-button" aria-label="Close chat">×</button></div><nav class="chat-people" aria-label="Choose a conversation">${cast.map(person=>`<button type="button" data-chat-switch="${person.id}" aria-pressed="${person.id===id}"><span>${person.id==='world'?'2048':person.name}<small class="chat-person-status" hidden></small></span></button>`).join('')}</nav>${isWorld?`<div class="world-chat-lenses"><label>World theme<select id="worldChatTheme"><option value="all">The whole world</option>${W.themes.map(t=>`<option value="${t.id}" ${worldChatTheme===t.id?'selected':''}>${esc(E.themes[t.id].title)}</option>`).join('')}</select></label><label>Focus lens<select id="worldChatFocus"><option value="all">Follow my question</option>${window.FutureKnowledge.data.focusAreas.map(f=>`<option value="${f.id}" ${worldChatFocus===f.id?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label></div>`:''}`;
     const entries=chats.get(id)||[];
@@ -3525,7 +3733,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     if(activeChatJob===job&&job.phase==='reply')window.FuturePersonaRuntime.cancel();
     recordChatReply(job.id,conversationUpdate('Question cancelled. You can ask another question or choose a topic.'));syncChatUI();
   }
-  function clearChatHistory(){
+  function clearChatHistory(){window.FutureSpeechInput?.stop();
     if(!chatPerson)return;
     const id=chatPerson,job=chatJobs.get(id);
     if(job){
@@ -3541,9 +3749,9 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     ids.forEach(id=>recordChatReply(id,conversationUpdate(text)));syncChatUI();
   }
   function stopConversation(){cancelAllChatReplies('AI conversation stopped. Prepared replies are available immediately.');window.FuturePersonaRuntime.dispose();}
-  function clearChatSession(){chatJobs.forEach(job=>clearTimeout(job.timer));chatEpoch++;chatJobs.clear();chatQueue.length=0;activeChatJob=null;chatUnread.clear();clearChatProgress();window.FuturePersonaRuntime.clearSession();}
+  function clearChatSession(){window.FutureSpeechInput?.stop();chatJobs.forEach(job=>clearTimeout(job.timer));chatEpoch++;chatJobs.clear();chatQueue.length=0;activeChatJob=null;chatUnread.clear();clearChatProgress();window.FuturePersonaRuntime.clearSession();}
   async function sendChat(question,topic){
-    if(!chatPerson||!question.trim()||chatJobs.has(chatPerson)||(!supportsAI()&&!topic))return;
+    window.FutureSpeechInput?.stop();if(!chatPerson||!question.trim()||chatJobs.has(chatPerson)||(!supportsAI()&&!topic))return;
     const submittedAt=Date.now(),id=chatPerson,messages=chats.get(id)||[],history=messages.slice(),previousTopic=[...history].reverse().find(m=>m.topic)?.topic||null;
     const worldContext={themeId:worldChatTheme,focusId:worldChatFocus};
     messages.push({role:'user',text:question,...(id==='world'?{worldContext}:{})});chats.set(id,messages);$('chatMessages').insertAdjacentHTML('beforeend',messageHTML(messages.at(-1)));$('chatInput').value='';drafts.set(id,'');
@@ -3574,7 +3782,13 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     else if(b.hasAttribute('data-panel-world')){$('themePanel').classList.remove('is-person-panel');state.panel='world';drawGraph(false);$('themePanel').innerHTML=themePanel();$('themePanel').setAttribute('aria-label','World Theme Description');$('selectedTitle')?.focus({preventScroll:true});}
     else if(b.dataset.theme)setTheme(b.dataset.theme);
     else if(b.dataset.mapTheme)setTheme(b.dataset.mapTheme);
-    else if(b.dataset.filter){state[b.dataset.filter]=b.dataset.value;render();window.FutureTour?.onAction('filter');}
+    else if(b.hasAttribute('data-return-map'))returnToMap();
+    else if(b.dataset.filter){
+      state[b.dataset.filter]=b.dataset.value;
+      if(window.FutureKiosk.active()){state.theme='all';state.selected=null;state.panel='world';}
+      render();window.FutureTour?.onAction('filter');
+      document.querySelector(`#mapFilters [data-filter="${b.dataset.filter}"][data-value="${b.dataset.value}"]`)?.focus({preventScroll:true});
+    }
     else if(b.dataset.select)select(b.dataset.select);
     else if(b.dataset.backMap){state.view='map';select(b.dataset.backMap);}
     else if(b.dataset.person)openPerson(b.dataset.person);
