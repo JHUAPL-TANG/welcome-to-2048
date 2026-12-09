@@ -2,17 +2,17 @@
   "schemaVersion": 2,
   "interface": {
     "name": "wllama",
-    "version": "3.8.1",
+    "version": "4.0.0",
     "source": "https://github.com/ngxson/wllama",
     "license": "MIT"
   },
   "runtime": {
-    "backend": "llama.cpp WASM",
-    "threads": 1,
-    "gpuLayers": "Automatic WebGPU when available; CPU WASM fallback",
-    "storage": "RAM only",
-    "access": "Bundled static site assets, no tools",
-    "compatibilityVersion": "3.8.1"
+    "backend": "llama.cpp WASM 4.0.0",
+    "threads": "Up to 4 when cross-origin isolated; single-thread fallback",
+    "gpuLayers": "Adapter + inference warm-up, then CPU fallback",
+    "storage": "Versioned local cache for public model files; chats stay in tab memory",
+    "access": "Bundled static assets only; no API or tools",
+    "compatibilityVersion": "4.0.0"
   },
   "model": {
     "name": "SmolLM2-360M-Instruct-Q4_K_M",
@@ -95,28 +95,22 @@
   "vendorFiles": [
     {
       "path": "runtime/wllama/esm/index.js",
-      "size": 382633,
-      "sha256": "e5506753e41a59c11f61f2c52422045be9fc76e32a7e47f037aaad5df4ec723e"
+      "size": 196172,
+      "sha256": "062c3fbaa266dea3ee991c699c176c21cf22e7199b0cac6481182b8708fc703b"
     },
     {
       "path": "runtime/wllama/esm/wasm/wllama.wasm",
-      "size": 8763949,
-      "sha256": "551f13439366eff11e057b1b91fe46a7fdac29d56d67372d4c5f19a549dfe70c"
-    },
-    {
-      "path": "runtime/wllama-compat/wasm/wllama.js",
-      "size": 171615,
-      "sha256": "2649eeb408988841c372e54805adfa25aed5d02f850c09add78c2f3ac0f3fce1"
+      "size": 10838652,
+      "sha256": "b012436a101ede8c877f2d26644c3181429d4fb8da4fd90c356110d86bfd74a6"
     },
     {
       "path": "runtime/wllama-compat/wasm/wllama.wasm",
-      "size": 16005007,
-      "sha256": "2db3f67d0bcc19cdf8f14f129e46cab691bff898954808f8a2dc4c586eb5bb68"
+      "size": 17641894,
+      "sha256": "6c5445f579a152c19ccad65aacebb57084d1db2f1b87ad473fa3acc0051ac72f"
     }
   ],
   "notes": [
-    "The original GGUF is byte-split into ordinary .bin files of at most 20 MiB for browser uploads. No Git LFS download is required. Blob concatenation restores the original model with the same SHA-256.",
-    "Vendor code is unchanged. CacheManager receives an inert RAM-only backend; loadModel consumes a Blob.",
-    "AI-generated conversation is imaginative, can be wrong, and is not canonical source text."
+    "Existing SmolLM2-360M model bytes are unchanged. All runtime builds are pinned to wllama 4.0.0.",
+    "Model parts are cached locally after SHA-256 validation. No chat messages are cached or sent to a server."
   ]
 }
