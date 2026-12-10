@@ -56,10 +56,10 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
     progress('Checking graphics acceleration…','adapter',{compatibility,threads,cacheHits});
     let gpu=false;if(!forceCPU&&enableGPU)try{gpu=!!(navigator.gpu&&await navigator.gpu.requestAdapter());}catch{}
     const backend=gpu?'WebGPU':'CPU WASM',t=performance.now();
-    const update=()=>progress('Starting local AI in '+(gpu?'graphics mode':threads>1?threads+'-thread CPU mode':'single-thread CPU mode')+'…','initialize',{backend,threads,compatibility,cacheHits});
+    const update=()=>progress(stage==='warmup'?'Checking the first local reply…':'Starting local AI in '+(gpu?'graphics mode':threads>1?threads+'-thread CPU mode':'single-thread CPU mode')+'…',stage==='warmup'?'warmup':'initialize',{backend,threads,compatibility,cacheHits});
     update();const heartbeat=setInterval(update,1500);
     try{
-      await model.loadModel([new Blob(chunks)],{n_ctx:2048,n_threads:threads,n_gpu_layers:gpu?999:0,rpc_workers:0,n_batch:128,n_ubatch:128,n_parallel:1,warmup:false,cache_idle_slots:false,reasoning:false,seed:2048});
+      await model.loadModel([new Blob(chunks)],{n_ctx:3072,n_threads:threads,n_gpu_layers:gpu?999:0,rpc_workers:0,n_batch:128,n_ubatch:128,n_parallel:1,warmup:false,cache_idle_slots:false,reasoning:false,seed:2048});
       progress('Checking the model with a short local warm-up…','warmup',{backend,threads,compatibility,cacheHits});
       await model.createChatCompletion({messages:[{role:'user',content:'Hello.'}],max_tokens:1,temperature:0,seed:2048});
     }catch(error){if(gpu){self.postMessage({type:'retry-cpu'});return;}if(threads>1){self.postMessage({type:'retry-single'});return;}throw error;}
@@ -70,7 +70,7 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
 function completePrefix(text){const ends=[...text.matchAll(/[.!?]["'”’)\]]*(?=\s|$)/g)];const end=ends.at(-1);return end?text.slice(0,end.index+end[0].length).trim():'';}
 async function generate(data,current){
   if(current!==revision)return;
-  const maxTokens=Math.max(40,Math.min(300,Number(data.maxTokens)||140)),limitSentences=Math.max(1,Math.min(7,Number(data.maxSentences)||4)),limitWords=Math.max(30,Math.min(180,Number(data.maxWords)||100));
+  const maxTokens=Math.max(40,Math.min(360,Number(data.maxTokens)||140)),limitSentences=Math.max(1,Math.min(9,Number(data.maxSentences)||4)),limitWords=Math.max(20,Math.min(220,Number(data.maxWords)||100));
   abort=new AbortController();const started=performance.now();let text='',lastPreview='',firstMs=null,budgetStop=false;
   try{
     self.postMessage({type:'query-start',id:data.id});
@@ -81,7 +81,7 @@ async function generate(data,current){
       const prefix=completePrefix(text);
       if(prefix&&prefix!==lastPreview){lastPreview=prefix;self.postMessage({type:'partial',id:data.id,text:prefix});
         const sentences=(prefix.match(/[.!?]["'”’)\]]*(?=\s|$)/g)||[]).length,words=prefix.split(/\s+/).length;
-        if((sentences>=limitSentences&&words>=12)||words>=limitWords){budgetStop=true;abort.abort();}
+        if((sentences>=limitSentences&&words>=3)||words>=limitWords){budgetStop=true;abort.abort();}
       }
     }});
     if(current===revision)self.postMessage({type:'result',id:data.id,text:budgetStop?completePrefix(text):text,durationMs:Math.round(performance.now()-started),firstMs});
