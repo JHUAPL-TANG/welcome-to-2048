@@ -1,0 +1,12 @@
+[
+  {
+    "path": "index.html",
+    "bytes": 632607,
+    "sha256": "2450590cced4a4aa9b1d49b0bda5ee7574bb72346a16c67fd8a824e4b0ef784b"
+  },
+  {
+    "path": "assets/event/reader.css",
+    "bytes": 2512,
+    "sha256": "8abedfd5fe650ce50fe78f79e1f0f2d868681b06c3ba0d1ab0a50b0f20db910d"
+  }
+]
