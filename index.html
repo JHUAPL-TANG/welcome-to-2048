@@ -1010,6 +1010,109 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 .arrival-setup-status{position:absolute;z-index:8;bottom:5%;left:50%;transform:translateX(-50%);margin:0;padding:12px 18px;border:1px solid #00b5e780;background:#131034ed;color:#e7eef5;font:16px/1.5 var(--sans);white-space:nowrap}
 
 </style>
+  <style data-source="social.css">
+/* Shared-future prototypes. All portraits and colors come from the existing world. */
+#onboarding:not(.has-cast):not(.has-connection-preview) .onboard-composition{justify-content:center;align-items:flex-end}
+#onboarding:not(.has-cast):not(.has-connection-preview) .onboard-person{margin:0 auto;align-self:flex-end;transform:none;box-shadow:none}
+.is-portrait-kiosk #onboarding:not(.has-cast):not(.has-connection-preview) .onboard-person{margin:0 auto;align-self:flex-end;transform:none}
+.profile-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.profile-tools>div{display:flex;gap:10px}.profile-tools button{font:12px var(--mono);min-height:44px;padding:10px 16px}
+.profile-tools>.eyebrow{font-size:10px;letter-spacing:.1em}
+.chat-people{grid-template-columns:repeat(7,minmax(0,1fr))}
+.group-chat-dialog,.people-compare-dialog{inset:0;margin:auto;padding:0;width:min(1120px,calc(100% - 48px));height:min(960px,93dvh);max-width:none;max-height:93dvh;background:#141d30;color:var(--white);border:1px solid #56859b;border-radius:8px;overflow:hidden}
+.group-chat-dialog[open],.people-compare-dialog[open]{display:flex;flex-direction:column}
+.group-chat-dialog::backdrop,.people-compare-dialog::backdrop{background:#070b20b8;backdrop-filter:blur(7px)}
+#groupChatHeader,.compare-header{padding:22px 28px 18px;flex:none;border-bottom:1px solid var(--line)}
+.group-title-row,.compare-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.group-title-row h2,.compare-header h2{margin:4px 0 6px;font:700 34px/1.15 var(--mono)}
+.group-title-row p,.compare-header p{margin:0;color:#b0c5d8;font-size:15px;line-height:1.5}
+.group-chat-dialog .eyebrow,.people-compare-dialog .eyebrow{font-size:9px;letter-spacing:.12em;line-height:1.5}
+.group-conversation-nav{margin-top:17px}.group-conversation-nav button{font-size:11px;min-height:42px}
+.group-participants{padding:13px 28px 12px;border-bottom:1px solid var(--line);flex:none}
+#groupMembers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:7px}
+#groupMembers button{display:flex;align-items:center;gap:8px;min-height:49px;min-width:0;background:#18253a;border:1px solid #43506a;border-radius:4px;padding:5px 9px;font:12px var(--mono);color:#bac7d8;text-align:left}
+#groupMembers button[aria-pressed=true]{border-color:var(--voice-color);color:var(--voice-color);background:#1c293b}
+#groupMembers .portrait-art{display:block;width:34px;height:37px;flex:none}
+#groupMembers .portrait-art img{width:100%;height:100%;object-fit:contain}
+#groupMembers i{margin-left:auto;font:14px var(--mono);font-style:normal}#groupMembers button[aria-pressed=false]{opacity:.55}
+.group-model-status{display:flex;align-items:center;gap:8px;min-height:36px;padding:8px 28px;border-bottom:1px solid var(--line);font:11px/1.5 var(--mono);color:#9fb9cb;flex:none}
+.group-model-status>button{margin-left:auto;border:1px solid #4c6380;border-radius:3px;padding:5px 9px;font:10px var(--mono);color:#bcdded;white-space:nowrap}
+.group-messages{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:22px 28px;scrollbar-width:thin;overscroll-behavior:contain}
+.group-welcome{max-width:500px;margin:35px auto;text-align:center;color:#a9c3d5}.group-welcome h3{font:700 27px/1.35 var(--mono);margin:15px 0;color:var(--white)}.group-welcome p{font-size:16px;line-height:1.6}.group-welcome .group-welcome-note{font-size:13px;color:#94aabc}
+.group-message{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;max-width:88%}
+.group-message-avatar{width:48px;height:50px;flex:none;padding:0;border:0;border-radius:50%;background:transparent}
+.group-message-avatar .portrait-art{width:100%;height:100%;display:block}.group-message-avatar img{width:100%;height:100%;object-fit:contain}
+.group-message-body{min-width:0;max-width:100%}.group-message-body>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:0 0 6px;padding:0 2px;min-height:14px}
+.group-message-body strong{font:700 13px var(--mono);color:var(--voice-color,#a9e9f7)}
+.group-message-body time{font:10px var(--mono);color:#8ea6bb}.group-reply-type{font:8px var(--mono);color:#adc2d4;border:1px solid #47576d;border-radius:3px;padding:2px 5px;letter-spacing:.03em}
+.group-bubble{padding:12px 16px;border:1px solid #384d65;border-left:2px solid var(--voice-color,#63c7e4);border-radius:0 10px 10px 10px;background:#1b2a3d;color:#e0eaf3;font:16px/1.55 var(--sans);overflow-wrap:anywhere;white-space:normal}
+.group-message.from-visitor{margin-left:auto;justify-content:flex-end;max-width:78%}.from-visitor .group-message-body>header{justify-content:flex-end}.from-visitor .group-bubble{background:#15384b;border:1px solid #34738b;border-radius:10px 0 10px 10px}
+.group-typing{display:flex;align-items:center;gap:10px;color:#9ab6cc;font:12px var(--mono);padding-bottom:6px}.group-typing .portrait-art{width:34px;height:38px;display:block}.group-typing img{width:100%;height:100%;object-fit:contain}
+.group-system .chat-message{margin:0 0 16px}.group-system .chat-message p{font-size:15px}
+.group-compose{flex:none;padding:12px 28px 15px;border-top:1px solid var(--line);background:#141d30}
+.group-prompt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:11px}#groupPrompts{display:flex;flex-wrap:wrap;gap:7px}
+#groupPrompts button,#groupClear{padding:7px 10px;border:1px solid #385168;border-radius:3px;color:#adcbd9;font:10px/1.4 var(--mono);min-height:35px}
+#groupClear{flex:none}#groupClear:disabled{opacity:.4}
+#groupForm{display:flex;align-items:flex-end;gap:10px}
+#groupInput{flex:1;min-width:0;min-height:52px;resize:none;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;background:#0f1b2c;border:1px solid #52758e;border-radius:4px;padding:13px 14px;font:16px/1.5 var(--sans);color:var(--white);scrollbar-width:thin}
+#groupInput:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}#groupSend{min-width:50px;min-height:52px;padding:11px;font-size:23px}
+.group-compose-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px;color:#9fb5c8;font:10px/1.4 var(--sans)}.group-footnote{font:9px/1.5 var(--mono);color:#8fa5bb;margin:12px 0 0}
+.people-compare-dialog{width:min(1200px,calc(100% - 48px));height:min(940px,93dvh)}
+.compare-choices{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;align-items:end;padding:17px 28px 14px;flex:none}
+.compare-choices label{display:flex;flex-direction:column;gap:6px;color:#adc2d5;font:10px var(--mono)}
+.compare-choices select{width:100%;min-width:0;min-height:43px;border:1px solid #4d667f;border-radius:3px;background:#17263a;color:var(--white);font:14px var(--mono);padding:8px 12px;color-scheme:dark}.compare-choices button{padding:7px;min-height:43px;font-size:22px}
+#compareTopics{display:flex;gap:6px;padding:0 28px 14px;flex:none;border-bottom:1px solid var(--line)}
+#compareTopics button{flex:1;min-width:0;padding:9px 6px;border:1px solid #40536b;border-radius:3px;font:11px/1.4 var(--mono);min-height:40px;color:#a7bfd1}#compareTopics button[aria-pressed=true]{color:#b6edff;border-color:var(--cyan);background:#00b5e712}
+.compare-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 28px 20px}
+.people-comparison{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font:14px/1.55 var(--sans)}
+.people-comparison thead th{position:sticky;top:0;z-index:1;background:#141d30;padding:20px 18px 18px;border-bottom:2px solid var(--compare-color,#42546b);vertical-align:middle;text-align:left;width:40%}
+.people-comparison thead th:first-child{width:20%;padding:0;border-bottom:1px solid #42546b}
+.compare-person{display:flex;gap:14px;align-items:center}.compare-person>.portrait-art{display:block;width:83px;height:90px;flex:none}.compare-person img{width:100%;height:100%;object-fit:contain}.compare-person>div{min-width:0}.compare-person strong{font:700 25px/1.2 var(--mono);display:block;color:var(--compare-color)}.compare-person span{display:block;color:#b4c9d9;font:11px/1.5 var(--mono);margin-top:5px}.compare-person small{display:block;font:11px/1.4 var(--sans);margin-top:5px;color:#98b1c8}
+.people-comparison tbody th,.people-comparison td{padding:15px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #35465d;overflow-wrap:anywhere}
+.people-comparison tbody th{font:11px/1.55 var(--mono);color:#a8c1d4;letter-spacing:.02em;background:#172336}.people-comparison td{background:#1b293b;border-left:1px solid #35465d;color:#dbe7f1}.people-comparison td .source-copy{font-size:14px;line-height:1.65}.people-comparison td p{font-size:14px;line-height:1.65;margin:0 0 15px}.people-comparison td p:last-child{margin-bottom:0}
+.compare-connections{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 0 0}.compare-connections p{font:13px/1.6 var(--sans);color:#b5c9db;margin:7px 0 0}.compare-shared-themes{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.compare-shared-themes>span{display:flex;align-items:center;gap:6px;background:#392e2b;border:1px solid #a975493d;border-radius:3px;color:#e4b489;padding:6px 8px;font:10px var(--mono)}.compare-shared-themes .solid-icon{width:16px;height:16px}.compare-profiles{padding:13px 28px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--line);flex:none}.compare-profiles button{padding:9px 14px;font:11px var(--mono);min-height:42px}
+@media(min-width:1600px) and (min-aspect-ratio:1/1){.profile-tools button{font-size:15px}.profile-tools>.eyebrow{font-size:13px}}
+.is-portrait-kiosk .profile-tools{margin-bottom:clamp(18px,2vw,40px)}.is-portrait-kiosk .profile-tools button{font-size:clamp(14px,1.45vw,28px);min-height:clamp(54px,5vw,95px);padding:clamp(12px,1.3vw,25px) clamp(14px,1.6vw,34px)}.is-portrait-kiosk .profile-tools>.eyebrow{font-size:clamp(12px,1.1vw,22px)}
+.is-portrait-kiosk .group-chat-dialog,.is-portrait-kiosk .people-compare-dialog{width:calc(100% - 70px);height:85dvh;max-height:85dvh;margin:7dvh auto auto}
+.is-portrait-kiosk #groupChatHeader,.is-portrait-kiosk .compare-header{padding:clamp(24px,3vw,58px) clamp(25px,3vw,60px) clamp(18px,2vw,40px)}
+.is-portrait-kiosk .group-title-row h2,.is-portrait-kiosk .compare-header h2{font-size:clamp(38px,4vw,80px)}
+.is-portrait-kiosk .group-title-row p,.is-portrait-kiosk .compare-header p{font-size:clamp(18px,1.8vw,36px)}
+.is-portrait-kiosk .group-chat-dialog .eyebrow,.is-portrait-kiosk .people-compare-dialog .eyebrow{font-size:clamp(12px,1.2vw,24px)}
+.is-portrait-kiosk .group-chat-dialog .close-button,.is-portrait-kiosk .people-compare-dialog .close-button{width:clamp(52px,5.3vw,100px);height:clamp(52px,5.3vw,100px);font-size:clamp(35px,3.5vw,70px)}
+.is-portrait-kiosk .group-conversation-nav{gap:clamp(5px,.7vw,14px);margin-top:clamp(18px,2vw,38px)}.is-portrait-kiosk .chat-people button{font-size:clamp(13px,1.5vw,30px);min-height:clamp(50px,5.6vw,100px)}
+.is-portrait-kiosk .group-participants{padding:clamp(13px,1.5vw,30px) clamp(25px,3vw,60px)}.is-portrait-kiosk #groupMembers{gap:clamp(7px,.9vw,18px);margin-top:clamp(9px,1vw,20px)}.is-portrait-kiosk #groupMembers button{font-size:clamp(14px,1.5vw,30px);min-height:clamp(64px,6.5vw,125px);padding:clamp(6px,.9vw,18px);gap:clamp(5px,.7vw,14px)}.is-portrait-kiosk #groupMembers .portrait-art{width:clamp(35px,3.9vw,78px);height:clamp(39px,4.2vw,84px)}.is-portrait-kiosk #groupMembers i{font-size:clamp(16px,1.6vw,32px)}
+.is-portrait-kiosk .group-model-status{padding:clamp(12px,1.3vw,26px) clamp(25px,3vw,60px);font-size:clamp(13px,1.3vw,26px)}.is-portrait-kiosk .group-model-status>button{font-size:clamp(12px,1.2vw,24px);min-height:44px}
+.is-portrait-kiosk .group-messages{padding:clamp(22px,2.7vw,54px) clamp(25px,3vw,60px)}.is-portrait-kiosk .group-message{gap:clamp(12px,1.3vw,26px);margin-bottom:clamp(20px,2vw,40px);max-width:93%}.is-portrait-kiosk .group-message-avatar{width:clamp(55px,5.8vw,116px);height:clamp(59px,6.2vw,124px)}.is-portrait-kiosk .group-message-body strong{font-size:clamp(18px,1.8vw,36px)}.is-portrait-kiosk .group-message-body time{font-size:clamp(12px,1.2vw,24px)}.is-portrait-kiosk .group-reply-type{font-size:clamp(10px,1vw,20px)}.is-portrait-kiosk .group-bubble{font-size:clamp(20px,2.05vw,41px);padding:clamp(14px,1.5vw,30px) clamp(17px,1.8vw,36px);line-height:1.5}.is-portrait-kiosk .from-visitor{max-width:85%}
+.is-portrait-kiosk .group-compose{padding:clamp(15px,1.6vw,32px) clamp(25px,3vw,60px) clamp(18px,2vw,40px)}.is-portrait-kiosk #groupPrompts button,.is-portrait-kiosk #groupClear{font-size:clamp(12px,1.2vw,24px);padding:clamp(10px,1vw,20px);min-height:44px}.is-portrait-kiosk #groupInput{font-size:clamp(20px,2vw,40px);padding:clamp(15px,1.6vw,32px);min-height:75px}.is-portrait-kiosk #groupSend{min-height:75px;min-width:70px;font-size:clamp(28px,3vw,60px)}.is-portrait-kiosk .group-compose-meta{font-size:clamp(13px,1.2vw,24px)}.is-portrait-kiosk .group-footnote{font-size:clamp(11px,1.1vw,22px)}.is-portrait-kiosk .group-compose .chat-voice-note{padding:8px 0 0;font-size:clamp(12px,1.15vw,23px)}
+.is-portrait-kiosk .compare-choices{padding:clamp(20px,2.3vw,46px) clamp(25px,3vw,60px);grid-template-columns:1fr clamp(50px,5vw,100px) 1fr;gap:clamp(12px,1.5vw,30px)}.is-portrait-kiosk .compare-choices label{font-size:clamp(14px,1.4vw,28px);gap:10px}.is-portrait-kiosk .compare-choices select{min-height:clamp(54px,6vw,120px);font-size:clamp(20px,2.1vw,42px);padding:clamp(10px,1.5vw,30px)}.is-portrait-kiosk .compare-choices button{min-height:clamp(54px,6vw,120px);font-size:clamp(28px,3vw,60px)}
+.is-portrait-kiosk #compareTopics{gap:clamp(6px,.75vw,15px);padding:0 clamp(25px,3vw,60px) clamp(16px,1.8vw,36px)}.is-portrait-kiosk #compareTopics button{font-size:clamp(12px,1.25vw,25px);padding:clamp(9px,1.1vw,22px) 6px;min-height:clamp(50px,5vw,100px)}
+.is-portrait-kiosk .compare-scroll{padding:0 clamp(25px,3vw,60px) clamp(20px,2.2vw,44px)}.is-portrait-kiosk .people-comparison{font-size:clamp(18px,1.9vw,38px)}.is-portrait-kiosk .people-comparison thead th{padding:clamp(22px,2.5vw,50px) clamp(12px,1.4vw,28px)}.is-portrait-kiosk .people-comparison thead th:first-child{width:19%;padding:0}.is-portrait-kiosk .people-comparison thead th:not(:first-child){width:40.5%}.is-portrait-kiosk .compare-person{gap:clamp(10px,1.2vw,24px);flex-direction:column;align-items:flex-start}.is-portrait-kiosk .compare-person>.portrait-art{width:clamp(105px,11vw,220px);height:clamp(110px,12vw,240px)}.is-portrait-kiosk .compare-person strong{font-size:clamp(26px,2.8vw,56px)}.is-portrait-kiosk .compare-person span,.is-portrait-kiosk .compare-person small{font-size:clamp(14px,1.4vw,28px)}.is-portrait-kiosk .people-comparison tbody th,.is-portrait-kiosk .people-comparison td{padding:clamp(15px,1.8vw,36px) clamp(12px,1.4vw,28px)}.is-portrait-kiosk .people-comparison tbody th{font-size:clamp(13px,1.4vw,28px)}.is-portrait-kiosk .people-comparison td p,.is-portrait-kiosk .people-comparison td .source-copy{font-size:clamp(18px,1.9vw,38px)}.is-portrait-kiosk .compare-connections{padding-top:clamp(20px,2.3vw,46px)}.is-portrait-kiosk .compare-connections p{font-size:clamp(16px,1.6vw,32px)}.is-portrait-kiosk .compare-shared-themes>span{font-size:clamp(12px,1.2vw,24px);padding:clamp(7px,.8vw,16px)}.is-portrait-kiosk .compare-shared-themes .solid-icon{width:1.3em;height:1.3em}.is-portrait-kiosk .compare-profiles{padding:clamp(16px,1.8vw,36px) clamp(25px,3vw,60px)}.is-portrait-kiosk .compare-profiles button{font-size:clamp(16px,1.6vw,32px);min-height:clamp(54px,5.6vw,112px)}
+@media(max-width:700px){
+ .profile-tools{align-items:flex-start;flex-direction:column;margin-bottom:14px;gap:10px}.profile-tools>.eyebrow{font-size:8px}.profile-tools>div{width:100%}.profile-tools button{flex:1;font-size:11px;padding:9px}
+ .chat-people button{font-size:8px;padding:8px 2px;line-height:1.4;overflow-wrap:anywhere}
+ .group-chat-dialog,.people-compare-dialog{width:calc(100% - 14px);height:96dvh;max-height:96dvh;border-radius:5px}
+ #groupChatHeader,.compare-header{padding:15px 14px 13px}.group-title-row h2,.compare-header h2{font-size:25px}.group-title-row p,.compare-header p{font-size:12px}.group-chat-dialog .eyebrow,.people-compare-dialog .eyebrow{font-size:7px}.group-chat-dialog .close-button,.people-compare-dialog .close-button{width:36px;height:36px;font-size:26px;flex:none}
+ .group-conversation-nav{margin-top:12px;gap:3px}.group-conversation-nav button{font-size:8px;min-height:36px}
+ .group-participants{padding:10px 14px}#groupMembers{gap:5px;margin-top:6px}#groupMembers button{flex-direction:column;justify-content:center;gap:3px;font-size:9px;padding:5px 2px;position:relative;min-height:66px}#groupMembers .portrait-art{width:30px;height:32px}#groupMembers i{position:absolute;right:3px;top:3px;font-size:10px}
+ .group-model-status{padding:8px 14px;font-size:9px;gap:6px;min-height:30px}.group-model-status>button{font-size:8px;white-space:normal}
+ .group-messages{padding:16px 14px}.group-message{gap:7px;max-width:98%;margin-bottom:17px}.group-message-avatar{width:33px;height:36px}.group-message-body>header{gap:7px;margin-bottom:5px}.group-message-body strong{font-size:11px}.group-message-body time{font-size:8px}.group-reply-type{font-size:7px;padding:1px 3px}.group-bubble{font-size:14px;line-height:1.5;padding:10px 11px}.group-message.from-visitor{max-width:90%}
+ .group-compose{padding:10px 14px 12px}.group-prompt-row{gap:7px;margin-bottom:8px}#groupPrompts{gap:4px}#groupPrompts button,#groupClear{font-size:8px;min-height:30px;padding:6px}#groupInput{font-size:16px;padding:10px;min-height:48px}#groupForm{gap:7px}#groupSend{min-height:48px;min-width:40px;font-size:20px}.group-compose-meta{font-size:8px}.group-footnote{font-size:7px;margin-top:8px;line-height:1.5}
+ .group-welcome{margin:20px auto}.group-welcome h3{font-size:21px}.group-welcome p{font-size:13px}.group-welcome .group-welcome-note{font-size:11px}
+ .compare-choices{padding:13px 14px;gap:8px;grid-template-columns:1fr 38px 1fr}.compare-choices label{font-size:9px}.compare-choices select{font-size:13px;min-height:40px;padding:8px}.compare-choices button{font-size:20px;min-height:40px}
+ #compareTopics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 14px 12px}#compareTopics button{font-size:9px;min-height:34px;padding:7px 3px}
+ .compare-scroll{padding:0 14px 15px}.people-comparison{font-size:12px;line-height:1.5}.people-comparison thead th:first-child{width:20%}.people-comparison thead th:not(:first-child){width:40%;padding:13px 8px}.compare-person{flex-direction:column;align-items:flex-start;gap:8px}.compare-person>.portrait-art{width:65px;height:69px}.compare-person strong{font-size:16px;overflow-wrap:anywhere}.compare-person span,.compare-person small{font-size:9px}.people-comparison tbody th,.people-comparison td{padding:12px 8px}.people-comparison tbody th{font-size:9px;line-height:1.6;hyphens:auto}.people-comparison td p,.people-comparison td .source-copy{font-size:12px;line-height:1.6}
+ .compare-connections{grid-template-columns:1fr;gap:16px;padding-top:17px}.compare-connections p{font-size:12px}.compare-shared-themes>span{font-size:9px;padding:5px 7px}.compare-profiles{padding:10px 14px;gap:8px}.compare-profiles button{font-size:9px;padding:8px;min-height:40px;flex:1}
+}
+@media(max-height:620px) and (min-aspect-ratio:1/1){.group-chat-dialog{height:96dvh;max-height:96dvh}#groupChatHeader{padding:12px 22px 10px}.group-title-row h2{font-size:24px}.group-title-row .eyebrow,.group-title-row p{display:none}.group-conversation-nav{margin-top:9px}.group-participants{padding:8px 22px}.group-participants>.eyebrow{display:none}#groupMembers{margin-top:0}#groupMembers button{min-height:40px}#groupMembers .portrait-art{height:30px;width:28px}.group-compose{padding:8px 22px}.group-footnote{margin-top:6px;font-size:8px}}
+
+/* Keep each round compact enough to scan without a wall of conversation. */
+.group-title-row>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.group-title-row .eyebrow{flex-basis:100%}.group-title-row h2{margin:2px 0 4px}
+.group-message{max-width:100%;margin-bottom:14px}.group-bubble{padding:10px 14px;font-size:15px;line-height:1.5}
+.is-portrait-kiosk .group-message{max-width:100%;margin-bottom:clamp(16px,1.6vw,32px)}.is-portrait-kiosk .group-bubble{padding:clamp(12px,1.3vw,26px) clamp(17px,1.8vw,36px);line-height:1.45}
+@media(max-width:700px){.group-title-row>div{display:block}.group-message{margin-bottom:14px}.group-bubble{font-size:14px;padding:10px 11px}}
+.is-portrait-kiosk .group-message.from-visitor{max-width:85%}
+
+</style>
 </head>
 <body class="intro-active">
   <a class="skip" href="#mainTitle" tabindex="-1">Skip to content</a>
@@ -1052,6 +1155,26 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
     <main id="mainView" tabindex="-1"></main>
   </div>
   <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatTitle"><header id="chatHeader"></header><div id="chatRuntime" class="chat-runtime"></div><section id="chatReminder" class="chat-reminder" role="status" hidden><p id="chatReminderText"></p><button type="button" data-dismiss-reminder aria-label="Dismiss break reminder">×</button></section><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div><div id="chatChips" class="chat-chips"></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a question about this character's future</label><textarea id="chatInput" maxlength="1600" rows="1" placeholder="Ask about everyday life…" autocomplete="off" aria-describedby="chatInputHint chatInputCount" enterkeyhint="send"></textarea><button type="button" id="chatMic" class="chat-mic" aria-pressed="false" aria-label="Dictate a question" aria-describedby="chatVoiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-5-3H5a7 7 0 0 0 6 6.93V21H8v2h8v-2h-3v-2.07A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0Z"/></svg><span>Tap to speak</span></button><button type="submit" class="primary-button" aria-label="Send question">↑</button></form><div class="chat-compose-meta"><span id="chatInputHint">Enter to send · Shift+Enter for a new line</span><output id="chatInputCount" for="chatInput" aria-live="off">0 / 1600</output></div><p id="chatVoiceStatus" class="chat-voice-note" role="status" aria-live="polite"></p><p class="chat-footnote">Fictional AI conversation, not a human or a healthcare service. Replies can be wrong. Avoid personal or sensitive information. AI runs locally in this browser. Public model files may be cached on this device; chat messages stay in this tab and clear when the visit resets. Imagined replies are red. Visit resets clear chats.</p></dialog>
+  <dialog id="groupChatDialog" class="group-chat-dialog" aria-labelledby="groupChatTitle">
+    <header id="groupChatHeader"></header>
+    <div class="group-participants"><span class="eyebrow">IN THIS CHAT</span><div id="groupMembers" aria-label="Choose at least two participants"></div></div>
+    <div id="groupModelStatus" class="group-model-status" role="status" aria-live="polite"></div>
+    <div id="groupMessages" class="group-messages" role="log" aria-label="Group conversation" aria-live="polite" aria-relevant="additions text"></div>
+    <footer class="group-compose">
+      <div class="group-prompt-row"><div id="groupPrompts"></div><button type="button" id="groupClear" data-group-clear>Clear chat</button></div>
+      <form id="groupForm"><label class="sr-only" for="groupInput">Ask the group about life in 2048</label><textarea id="groupInput" rows="1" maxlength="1600" placeholder="Ask everyone about life in 2048…" autocomplete="off" aria-describedby="groupInputHint groupInputCount"></textarea><button type="button" id="groupMic" class="chat-mic" aria-pressed="false" aria-label="Dictate a question" aria-describedby="groupVoiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-5-3H5a7 7 0 0 0 6 6.93V21H8v2h8v-2h-3v-2.07A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0Z"/></svg><span>Tap to speak</span></button><button id="groupSend" type="submit" class="primary-button" aria-label="Send question to the group">↑</button></form>
+      <div class="group-compose-meta"><span id="groupInputHint">Enter to send · Shift+Enter for a new line</span><output id="groupInputCount" for="groupInput">0 / 1600</output></div>
+      <p id="groupVoiceStatus" class="chat-voice-note" role="status" aria-live="polite"></p>
+      <p class="group-footnote">Fictional people in an imagined 2048. AI replies can be wrong; prepared replies come from their stories. Messages stay in this tab and clear when the visit resets.</p>
+    </footer>
+  </dialog>
+  <dialog id="peopleCompareDialog" class="people-compare-dialog" aria-labelledby="peopleCompareTitle">
+    <header class="compare-header"><div><span class="eyebrow">SAME WORLD. DIFFERENT LIVES.</span><h2 id="peopleCompareTitle" tabindex="-1">Compare People</h2><p>See how life in 2048 changes from one person to another.</p></div><button type="button" class="close-button" data-compare-close aria-label="Close comparison">×</button></header>
+    <div class="compare-choices"><label>First person<select id="compareLeft"></select></label><button type="button" class="outline-button" data-compare-swap aria-label="Swap compared people">⇄</button><label>Second person<select id="compareRight"></select></label></div>
+    <nav id="compareTopics" aria-label="Compare an aspect of life"></nav>
+    <div id="compareScroll" class="compare-scroll"><div id="compareTable"></div><section id="compareConnections" class="compare-connections" aria-label="Their connections"></section></div>
+    <footer id="compareProfiles" class="compare-profiles"></footer><p id="compareAnnouncement" class="sr-only" role="status" aria-live="polite"></p>
+  </dialog>
   <dialog id="aiDetailsDialog" class="help-dialog privacy-dialog" aria-labelledby="aiDetailsTitle">
     <header class="privacy-header"><div><span class="eyebrow">ABOUT THIS CHAT</span><h2 id="aiDetailsTitle" tabindex="-1">AI &amp; privacy</h2></div><button type="button" data-close-ai-details class="close-button" aria-label="Close AI and privacy details">×</button></header>
     <div class="privacy-overview">
@@ -1247,6 +1370,54 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
 
 
 
@@ -3593,7 +3764,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   const p=value.page,c=value.chat||{},focus=['all',...window.FutureKnowledge.data.focusAreas.map(f=>f.id)];
   const selected=window.FutureConnections.byId.has(p.selected)?p.selected:null;
   const panel=p.panel==='connection'&&!selected?'world':choose(p.panel,['world','person','connection'],'world');
-  return {v:1,page:{route:p.route,theme:choose(p.theme,themeIds,'all'),setting:choose(p.setting,['all','suburb','urban','rural'],'all'),income:choose(p.income,['all','top','middle','lower'],'all'),education:choose(p.education,['all','school','technical','associate','college'],'all'),profile:choose(p.profile,personIds,'leo'),selected,panel,view:choose(p.view,['map','list'],'map'),activities:p.activities!==false,technology:choose(p.technology,['all','selected','none'],'all')},chat:{id:choose(c.id,['world',...personIds],'world'),theme:choose(c.theme,themeIds,'all'),focus:choose(c.focus,focus,'all')},quiz:{phase:choose(value.quiz?.phase,['intro','questions','result'],'intro'),index:Math.max(0,Math.min(5,Number.isInteger(value.quiz?.index)?value.quiz.index:0)),answers:window.FutureQuizData.questions.map((q,i)=>q.options.some(o=>o.id===value.quiz?.answers?.[i])?value.quiz.answers[i]:null)},scroll:{main:number(value.scroll?.main),panel:number(value.scroll?.panel)}};
+  return {v:1,page:{route:p.route,theme:choose(p.theme,themeIds,'all'),setting:choose(p.setting,['all','suburb','urban','rural'],'all'),income:choose(p.income,['all','top','middle','lower'],'all'),education:choose(p.education,['all','school','technical','associate','college'],'all'),profile:choose(p.profile,personIds,'leo'),selected,panel,view:choose(p.view,['map','list'],'map'),activities:p.activities!==false,technology:choose(p.technology,['all','selected','none'],'all')},chat:{id:choose(c.id,['world','group',...personIds],'world'),theme:choose(c.theme,themeIds,'all'),focus:choose(c.focus,focus,'all')},group:{members:[...new Set((Array.isArray(value.group?.members)?value.group.members:personIds).filter(id=>personIds.includes(id)))]},quiz:{phase:choose(value.quiz?.phase,['intro','questions','result'],'intro'),index:Math.max(0,Math.min(5,Number.isInteger(value.quiz?.index)?value.quiz.index:0)),answers:window.FutureQuizData.questions.map((q,i)=>q.options.some(o=>o.id===value.quiz?.answers?.[i])?value.quiz.answers[i]:null)},scroll:{main:number(value.scroll?.main),panel:number(value.scroll?.panel)}};
  }
  function screenURL(base,snapshot){
   const value=safe(snapshot),url=new URL(base);if(!value||!/^https?:$/.test(url.protocol))return null;
@@ -3602,6 +3773,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   const kiosk=url.searchParams.get('kiosk');url.search='';url.hash='';if(kiosk==='1')url.searchParams.set('kiosk','1');const q=url.searchParams,p=value.page,c=value.chat;
   q.set('chat',c.id);
   for(const [key,current,standard] of [['page',p.route,'map'],['theme',p.theme,'all'],['person',p.profile,'leo'],['selected',p.selected,null],['panel',p.panel,'world'],['view',p.view,'map'],['setting',p.setting,'all'],['income',p.income,'all'],['education',p.education,'all'],['technology',p.technology,'all'],['worldTheme',c.theme,'all'],['lens',c.focus,'all'],['quizStage',value.quiz.phase,'intro'],['quizStep',value.quiz.index,0],['scroll',value.scroll.main,0],['panelScroll',value.scroll.panel,0]])if(current!==standard)q.set(key,String(current));
+  if(c.id==='group'&&value.group.members.length>=2)q.set('members',value.group.members.join(','));
   if(!p.activities)q.set('activities','0');
   if(value.quiz.answers.some(Boolean))q.set('quiz',value.quiz.answers.map(a=>a||'').join(','));
   return url.href;
@@ -3611,8 +3783,8 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
    const url=new URL(base);if(!/^https?:$/.test(url.protocol)||url.href.length>20000)return null;
    const q=url.searchParams;
    if(q.has('chat')){
-    if(!['world',...personIds].includes(q.get('chat')))return null;
-    return safe({v:1,page:{route:q.get('page')||'map',theme:q.get('theme'),profile:q.get('person'),selected:q.get('selected'),panel:q.get('panel'),view:q.get('view'),setting:q.get('setting'),income:q.get('income'),education:q.get('education'),activities:q.get('activities')!=='0',technology:q.get('technology')},chat:{id:q.get('chat'),theme:q.get('worldTheme'),focus:q.get('lens')},quiz:{phase:q.get('quizStage'),index:Number(q.get('quizStep')||0),answers:(q.get('quiz')||'').split(',')},scroll:{main:Number(q.get('scroll')||0),panel:Number(q.get('panelScroll')||0)}});
+    if(!['world','group',...personIds].includes(q.get('chat')))return null;
+    return safe({v:1,page:{route:q.get('page')||'map',theme:q.get('theme'),profile:q.get('person'),selected:q.get('selected'),panel:q.get('panel'),view:q.get('view'),setting:q.get('setting'),income:q.get('income'),education:q.get('education'),activities:q.get('activities')!=='0',technology:q.get('technology')},chat:{id:q.get('chat'),theme:q.get('worldTheme'),focus:q.get('lens')},group:{members:q.has('members')?q.get('members').split(','):personIds},quiz:{phase:q.get('quizStage'),index:Number(q.get('quizStep')||0),answers:(q.get('quiz')||'').split(',')},scroll:{main:Number(q.get('scroll')||0),panel:Number(q.get('panelScroll')||0)}});
    }
    // Continue accepting earlier copied links without generating new JSON links.
    const hash=url.hash,index=hash.indexOf('?handoff=');if(index<0)return null;const text=hash.slice(index+9);if(text.length>20000)return null;return safe(JSON.parse(decodeURIComponent(text)));
@@ -3899,10 +4071,155 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
 })();
 
 </script>
+<script data-source="group-chat.js">
+(function(){
+ 'use strict';
+ const W=window.FutureWorld,U=window.WorldUI,C=window.FutureConversation,$=id=>document.getElementById(id),dialog=$('groupChatDialog');
+ const ids=W.characters.map(p=>p.id),people=new Map(W.characters.map(p=>[p.id,p]));
+ let members=[...ids],entries=[],draft='',busy=false,usingModel=false,unread=false,epoch=0,typing=null,softTimer=0;
+ const questions=[['tracking','How does health tracking shape your choices?','Health & privacy'],['home','What makes a home feel secure to you?','A place to call home'],['community','How do you stay connected to other people?','Staying connected']];
+ const stamp=at=>new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(at));
+ function announce(){window.dispatchEvent(new Event('group-chat-status'));}
+ function topicFor(q){if(/track|privacy|wearable|monitor/i.test(q))return 'tech';if(/home|hous|family|stable|secure/i.test(q))return 'home';if(/friend|communit|connect|garden|volunteer/i.test(q))return 'third';return null;}
+ function compact(text,question,max=48){
+  const parts=String(text||'').replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  const terms=[...new Set(String(question).toLowerCase().match(/[a-z]{4,}/g)||[])].filter(w=>!['what','does','your','with','other','people','would','about','shape'].includes(w));
+  if(/track|privacy|monitor/i.test(question))terms.push('insurance','cost','wearable','afford','monitor','tracking','track','choice','issued');
+  const eligible=parts.map((text,i)=>({text,i,words:text.split(/\s+/).length,score:terms.reduce((n,t)=>n+(text.toLowerCase().includes(t)?1:0),0)})).filter(s=>s.words<=max);
+  const chosen=[];let words=0;
+  for(const sentence of eligible.sort((a,b)=>b.score-a.score||a.i-b.i)){if(chosen.length===2)break;if(words+sentence.words<=max){chosen.push(sentence);words+=sentence.words;}}
+  return chosen.sort((a,b)=>a.i-b.i).map(s=>s.text).join(' ');
+ }
+ function prepared(id,question,explicitTopic){
+  const reply=C.prepared(id,question,explicitTopic||topicFor(question));
+  const primary=window.FutureChatReplies[id]?.[reply.topic];
+  const canonical=C.scope(id,question).reply;
+  const body=canonical?.text||(/games?|gaming/i.test(question)&&id==='veronica'?reply.text:primary?.text||reply.text);
+  return {...reply,text:compact(body,question)||compact(window.FutureChatReplies[id].intro,question)||body,kind:reply.kind==='guardrail'?'guardrail':'excerpt',sources:canonical?.sources||(/games?|gaming/i.test(question)&&id==='veronica'?reply.sources:primary?.sources)||reply.sources||[]};
+ }
+ function context(id,question){
+  const persona=window.FuturePersonas.characters[id],p=people.get(id),graph=C.mapGrounding(id),topic=topicFor(question);
+  const key=topic||C.prepared(id,question).topic||'third',record=window.FutureChatReplies[id][key];
+  const history=entries.filter(m=>m.round!==epoch&&(m.role==='user'&&!m.blocked||m.person===id)).slice(-3).map(m=>({role:m.role==='user'?'user':'assistant',content:m.text.slice(0,280)}));
+  // Keep every voice independent. Other participants' generated words never become biography.
+  const system=`You are ${p.name}, ${p.age}, ${p.role}, in 2048. ${persona.voiceDraft}\nGive your own perspective in two short sentences, about 30–45 words. No greeting, heading, list or follow-up question. Lead with one concrete detail from your own life that answers the question. Keep family, history, job and map connections fixed. Be constructive; give no professional advice or harmful instructions.\nFACTS: ${persona.memoryCard}\n${record?'RELEVANT BACKGROUND: '+record.text+'\n':''}${graph.text}\nFUTURE LENS: ${persona.futureEveryday||''} Invent relatable future everyday details; use 2026 brands only as comparisons. Answer as ${p.name}, not as another participant.`;
+  return {characterId:id,question,topic:key,temperature:persona.temperature,maxTokens:125,maxSentences:2,maxWords:48,minWords:0,targetWords:38,lengthReason:'group-brief',messages:[{role:'system',content:system},...history,{role:'user',content:question}],sources:[`characters.${id}.sections.${key}`,...graph.sources,...(record?.sources||[])]};
+ }
+ function bubble(entry){
+  if(entry.role==='system')return `<div class="group-system">${window.FutureApp.renderChatMessage({role:'assistant',...entry})}</div>`;
+  const user=entry.role==='user',p=people.get(entry.person),at=new Date(entry.at).toISOString();
+  return `<article class="group-message ${user?'from-visitor':'from-character'}"${p?` style="--voice-color:${p.color}"`:''}>${user?'':`<button type="button" class="group-message-avatar" data-chat-switch="${p.id}" aria-label="Open a conversation with ${p.name}">${U.portrait(p.id)}</button>`}<div class="group-message-body"><header><strong>${user?'You':p.name}</strong><time datetime="${at}" title="${U.esc(new Date(entry.at).toLocaleString())}">${U.esc(stamp(entry.at))}</time>${!user?`<small class="group-reply-type">${entry.kind==='generated'?'AI portrayal':'Prepared'}</small>`:''}</header><div class="group-bubble">${U.esc(entry.text).replace(/\n/g,'<br>')}</div></div></article>`;
+ }
+ function renderMessages(){
+  const box=$('groupMessages'),nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<110;
+  box.innerHTML=entries.length?entries.map(bubble).join(''):'<div class="group-welcome"><span class="eyebrow">ONE QUESTION. DIFFERENT LIVES.</span><h3>Bring everyone into the conversation.</h3><p>Ask about a choice, a hope or an ordinary day in 2048.</p><p class="group-welcome-note">Each person replies briefly from their own perspective.</p></div>';
+  if(busy&&typing){const p=people.get(typing);box.insertAdjacentHTML('beforeend',`<div class="group-typing" role="status">${U.portrait(p.id)}<span>${p.name} is replying<span aria-hidden="true">…</span></span></div>`);}
+  if(nearBottom||!entries.length)box.scrollTop=box.scrollHeight;
+ }
+ function header(){
+  $('groupChatHeader').innerHTML=`<div class="group-title-row"><div><span class="eyebrow">FICTIONAL PEOPLE / SHARED CONVERSATION</span><h2 id="groupChatTitle">Group Chat</h2><p>One question. ${members.length} perspectives.</p></div><button type="button" class="close-button" data-group-close aria-label="Close group chat">×</button></div><nav class="chat-people group-conversation-nav" aria-label="Choose a conversation"><button type="button" data-chat-switch="world">2048</button>${W.characters.map(p=>`<button type="button" data-chat-switch="${p.id}">${p.name}</button>`).join('')}<button type="button" aria-pressed="true">Group Chat</button></nav>`;
+  $('groupMembers').innerHTML=W.characters.map(p=>`<button type="button" data-group-member="${p.id}" aria-pressed="${members.includes(p.id)}" ${busy?'disabled':''} style="--voice-color:${p.color}">${U.portrait(p.id)}<span>${p.name}</span><i aria-hidden="true">${members.includes(p.id)?'✓':'+'}</i></button>`).join('');
+ }
+ function status(){
+  const rt=window.FuturePersonaRuntime.status(),ready=rt.state==='ready';
+  $('groupModelStatus').innerHTML=busy?`<span class="runtime-indicator is-ready" aria-hidden="true"></span><span>${typing?people.get(typing).name+' is replying':'Bringing the perspectives together'} · ${entries.filter(m=>m.round===epoch&&m.role==='assistant').length} of ${members.length}</span><button type="button" data-group-cancel>Stop replies</button>`:`<span class="runtime-indicator ${ready?'is-ready':''}" aria-hidden="true"></span><span>${ready?'Local AI is ready. Topic prompts use prepared story replies.':rt.state==='loading'?'Local AI is getting ready. Prepared story replies are available now.':'Prepared story replies are available.'}</span>${rt.state==='error'||!window.FutureChatBrowser.supportsAI()?'<button type="button" data-browser-help>Browser options</button>':''}`;
+  $('groupSend').disabled=busy;$('groupClear').disabled=!entries.length&&!busy;$('groupInput').setAttribute('aria-busy',String(busy));
+  $('groupPrompts').querySelectorAll('button').forEach(b=>b.disabled=busy);
+ }
+ function render(){header();renderMessages();status();resize();announce();}
+ function resize(){const input=$('groupInput');input.style.height='auto';input.style.height=Math.min(input.scrollHeight+2,Math.max(100,Math.min(220,innerHeight*.18)))+'px';$('groupInputCount').textContent=input.value.length+' / 1600';const tap=window.FutureIntro?.usesTapEntry?.();$('groupInputHint').textContent=tap?'Use the ↑ arrow to send':'Enter to send · Shift+Enter for a new line';input.style.overflowY=input.scrollHeight>input.clientHeight?'auto':'hidden';input.enterKeyHint=tap?'enter':'send';}
+ function append(entry){entries.push({...entry,at:Date.now()});if(entries.length>100)entries=entries.slice(-100);if(!dialog.open)unread=true;renderMessages();announce();}
+ async function localReply(ctx,mine,deadline){
+  const rt=window.FuturePersonaRuntime;usingModel=true;announce();
+  const limit=Math.max(1,Math.min(12000,deadline-Date.now()));
+  try{
+   const promise=rt.generate(ctx,{timeoutMs:60000});
+   const timeout=new Promise(resolve=>{softTimer=setTimeout(()=>{if(mine===epoch&&usingModel){rt.cancel();resolve(null);}},limit);});
+   return await Promise.race([promise,timeout]);
+  }catch{return null;}
+  finally{clearTimeout(softTimer);softTimer=0;usingModel=false;window.dispatchEvent(new Event('group-model-released'));announce();}
+ }
+ async function send(question,topic){
+  question=String(question||'').trim();if(!question||busy)return;
+  window.FutureSpeechInput?.stop();draft='';$('groupInput').value='';resize();
+  const selected=[...members],mine=++epoch,deadline=Date.now()+55000;busy=true;unread=false;
+  const scopes=selected.map(id=>C.scope(id,question));append({role:'user',text:question,blocked:scopes.some(s=>!s.allowed),round:mine});
+  const blocked=scopes.find(s=>!s.allowed);
+  if(blocked){append({role:'system',...blocked.reply,round:mine});busy=false;render();return;}
+  header();status();let useModel=!topic;
+  for(const id of selected){
+   if(mine!==epoch)return;typing=id;renderMessages();status();let reply=null;
+   const fixed=C.scope(id,question).reply;
+   if(fixed)reply={...fixed,text:compact(fixed.text,question)||fixed.text};
+   else if(useModel&&window.FuturePersonaRuntime.status().state==='ready'&&!window.FutureApp.hasIndividualReplies()&&Date.now()<deadline){
+    const ctx=context(id,question),text=await localReply(ctx,mine,deadline);if(mine!==epoch)return;if(!text)useModel=false;
+    const checked=text&&C.finish(id,question,text,ctx),short=checked&&compact(checked.text,question);
+    if(checked&&short)reply={...checked,text:short};
+   }
+   if(!reply)reply=prepared(id,question,topic==='tracking'?'tech':topic==='community'?'third':topic==='home'?'home':null);
+   if(mine!==epoch)return;append({role:'assistant',person:id,...reply,round:mine});
+   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion:reduce)').matches?0:260));
+  }
+  if(mine===epoch){typing=null;busy=false;render();}
+ }
+ function cancel(show=true){const was=busy;epoch++;busy=false;typing=null;if(usingModel)window.FuturePersonaRuntime.cancel();usingModel=false;if(show&&was)append({role:'system',kind:'unavailable',text:'Replies stopped. You can ask another question.',sources:[]});render();}
+ function open(){window.FutureSpeechInput?.stop();document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==dialog)d.close();});unread=false;render();$('groupInput').value=draft;resize();if(!dialog.open)dialog.showModal();resize();$('groupInput').focus({preventScroll:true});$('groupMessages').scrollTop=$('groupMessages').scrollHeight;if(window.FuturePersonaRuntime.status().state==='idle')window.FuturePersonaRuntime.load().catch(()=>{});}
+ function close(){window.FutureSpeechInput?.stop();if(dialog.open)dialog.close();}
+ function reset(){cancel(false);entries=[];draft='';members=[...ids];unread=false;$('groupInput').value='';close();render();}
+ function restore(value){members=Array.isArray(value?.members)?[...new Set(value.members.filter(id=>ids.includes(id)))]:[...ids];if(members.length<2)members=[...ids];}
+ $('groupPrompts').innerHTML=questions.map(([id,q,label])=>`<button type="button" data-group-prompt="${id}">${U.esc(label)}</button>`).join('');
+ dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.groupMember&&!busy){const id=b.dataset.groupMember;if(members.includes(id)){if(members.length<=2){$('groupModelStatus').textContent='Keep at least two people in the conversation.';return;}members=members.filter(x=>x!==id);}else members.push(id);render();dialog.querySelector('[data-group-member="'+id+'"]')?.focus({preventScroll:true});}else if(b.dataset.groupPrompt){const item=questions.find(q=>q[0]===b.dataset.groupPrompt);void send(item[1],item[0]);}else if(b.hasAttribute('data-group-close'))close();else if(b.hasAttribute('data-group-cancel'))cancel();else if(b.hasAttribute('data-group-clear')){cancel(false);entries=[];draft='';$('groupInput').value='';render();}});
+ $('groupForm').addEventListener('submit',e=>{e.preventDefault();void send($('groupInput').value);});
+ $('groupInput').addEventListener('input',()=>{draft=$('groupInput').value;resize();});
+ $('groupInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!window.FutureIntro?.usesTapEntry?.()){e.preventDefault();if(!busy)$('groupForm').requestSubmit();}});
+ dialog.addEventListener('close',()=>{draft=$('groupInput').value;window.FutureSpeechInput?.stop();});
+ window.addEventListener('resize',()=>{if(dialog.open)resize();});window.addEventListener('persona-runtime-status',()=>{if(dialog.open)status();});window.addEventListener('pagehide',()=>cancel(false));
+ window.FutureGroupChat={open,close,reset,restore,send,cancel,pending:()=>busy,isUsingModel:()=>usingModel,visible:()=>dialog.open,unread:()=>unread,state:()=>({members:[...members],pending:busy,messages:entries.map(e=>({...e}))}),compact,context,prepared};
+})();
+
+</script>
+<script data-source="people-compare.js">
+(function(){
+ 'use strict';
+ const W=window.FutureWorld,U=window.WorldUI,$=id=>document.getElementById(id),dialog=$('peopleCompareDialog'),ids=W.characters.map(p=>p.id),people=U.people;
+ const defaults={leo:'sophia',sophia:'leo',ken:'leo',veronica:'catherine',catherine:'veronica'};
+ let left='leo',right='sophia',topic='overview';
+ const topics=[['overview','At a glance'],['work','Work & money'],['home','Home & family'],['health','Health'],['tech','Technology'],['third','Community']];
+ const overview={
+  leo:{income:'Top 1% income',path:'BA; values experience and entrepreneurship',home:'Great Lakes; second wife and a mixed family',care:'Private, personalized care; can choose less health tracking',community:'Boating, hiking and a medical-equipment nonprofit'},
+  sophia:{income:'Low-to-middle income',path:'Technical-school training; rural paramedic',home:'Rents with her partner; hopes to buy a permanent home',care:'Robotics support her work; a wearable reduces insurance costs',community:'Farmers market, yoga and rural neighbors'},
+  ken:{income:'Fixed military pay',path:'Associate’s degree supported by the Marines',home:'Single father to a five-year-old; on-base housing in Hawaii',care:'Issued health tracker; base food services and convenient meals',community:'Beach time with his son; met Leo on vacation'},
+  veronica:{income:'Middle-income household; supported by her parents',path:'7th grade in a satellite school connected to a larger district',home:'Stable rural home, about 90 minutes from a major city',care:'Health tracking and meals personalized for her family',community:'Catherine’s gardening classes; Leo’s nonprofit; soccer and friends'},
+  catherine:{income:'Full pension and retirement savings',path:'20+ years as a registered nurse; now retired',home:'Lives alone in an urban community, near friends and neighbors',care:'Smart-home health and a wearable support her independence',community:'Gardening, volunteering and teaching classes Veronica attends'}
+ };
+ const rows=[['income','Income & resources'],['path','Learning & work'],['home','Home & family'],['care','Care & technology'],['community','Community']];
+ function personHead(id){const p=people.get(id);return `<th scope="col" style="--compare-color:${p.color}"><div class="compare-person">${U.portrait(id)}<div><strong>${p.name}</strong><span>${p.age} · ${U.esc(p.setting)}</span><small>${U.esc(p.role)}</small></div></div></th>`;}
+ function connection(){const relation=(W.relationships||[]).find(r=>r.a===left&&r.b===right||r.a===right&&r.b===left);return relation?relation.text:'The map does not establish a personal relationship between these two people.';}
+ function render(){
+  const active=document.activeElement,focusId=['compareLeft','compareRight'].includes(active?.id)?active.id:null,focusTopic=active?.dataset?.compareTopic;
+  $('compareLeft').innerHTML=W.characters.map(p=>`<option value="${p.id}" ${p.id===left?'selected':''}>${p.name}</option>`).join('');$('compareRight').innerHTML=W.characters.map(p=>`<option value="${p.id}" ${p.id===right?'selected':''}>${p.name}</option>`).join('');
+  $('compareTopics').innerHTML=topics.map(([id,label])=>`<button type="button" data-compare-topic="${id}" aria-pressed="${topic===id}">${label}</button>`).join('');
+  const a=people.get(left),b=people.get(right),body=topic==='overview'?rows.map(([key,label])=>`<tr><th scope="row">${label}</th><td>${U.esc(overview[left][key])}</td><td>${U.esc(overview[right][key])}</td></tr>`).join(''):`<tr class="compare-full-story"><th scope="row">${topics.find(t=>t[0]===topic)[1]}</th><td>${U.copy(a.sections[topic])}</td><td>${U.copy(b.sections[topic])}</td></tr>`;
+  $('compareTable').innerHTML=`<table class="people-comparison"><thead><tr><th class="compare-row-label"><span class="sr-only">Aspect of life</span></th>${personHead(left)}${personHead(right)}</tr></thead><tbody>${body}</tbody></table>`;
+  const shared=window.FutureConnections.contextFor(left).themes.filter(t=>window.FutureConnections.contextFor(right).themes.some(other=>other.id===t.id));
+  $('compareConnections').innerHTML=`<div><span class="eyebrow">THEIR CONNECTION</span><p>${U.esc(connection())}</p></div>${shared.length?`<div><span class="eyebrow">WORLD THEMES AFFECTING BOTH</span><div class="compare-shared-themes">${shared.map(t=>`<span>${U.icon(t.id)}${U.esc(t.title)}</span>`).join('')}</div></div>`:''}`;
+  $('compareProfiles').innerHTML=`<button type="button" data-person="${left}" class="outline-button" data-compare-profile>Explore ${a.name} ↗</button><button type="button" data-person="${right}" class="outline-button" data-compare-profile>Explore ${b.name} ↗</button>`;
+  $('compareAnnouncement').textContent=a.name+' and '+b.name+' · '+topics.find(t=>t[0]===topic)[1];
+  if(focusId)$(focusId).focus({preventScroll:true});else if(focusTopic)dialog.querySelector('[data-compare-topic="'+focusTopic+'"]')?.focus({preventScroll:true});
+ }
+ function open(id){left=ids.includes(id)?id:window.FutureApp.state().profile;right=defaults[left];topic='overview';window.FutureSpeechInput?.stop();document.querySelectorAll('dialog[open]').forEach(d=>d.close());render();dialog.showModal();$('peopleCompareTitle').focus({preventScroll:true});}
+ function close(){if(dialog.open)dialog.close();}
+ dialog.addEventListener('change',e=>{if(e.target.id==='compareLeft'){const next=e.target.value;if(next===right)right=left;left=next;}else if(e.target.id==='compareRight'){const next=e.target.value;if(next===left)left=right;right=next;}render();});
+ dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-compare-close')||b.hasAttribute('data-compare-profile'))close();else if(b.hasAttribute('data-compare-swap')){[left,right]=[right,left];render();}else if(b.dataset.compareTopic){topic=b.dataset.compareTopic;render();$('compareScroll').scrollTop=0;}});
+ window.FuturePeopleCompare={open,close,reset(){close();left='leo';right='sophia';topic='overview';},state:()=>({left,right,topic}),overview};
+})();
+
+</script>
 <script data-source="speech-input.js">
 (function(){
   'use strict';
-  const $=id=>document.getElementById(id),button=$('chatMic'),input=$('chatInput'),status=$('chatVoiceStatus'),dialog=$('chatDialog');
+  const $=id=>document.getElementById(id),instances=[];
+  function create(button,input,status,dialog,form){
   let recognition=null,timer=0,finishingTimer=0,silenceTimer=0,base='',applying=false,failed=false;
   const constructor=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
   const hint='Tap to dictate. Your browser may process audio online. Review the text before sending.';
@@ -3936,6 +4253,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     if(recognition){finish();return;}
     if(!window.FutureKiosk.active()||!dialog.open||input.disabled)return;
     refresh();if(button.disabled)return;
+    instances.forEach(other=>other.stop());
     const current=new (constructor())();recognition=current;base=input.value.trim();failed=false;
     current.lang=document.documentElement.lang||'en-US';current.continuous=true;current.interimResults=true;current.maxAlternatives=1;
     button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Stop dictation');button.querySelector('span').textContent='Stop listening';
@@ -3961,12 +4279,15 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   }
   button.addEventListener('click',start);
   input.addEventListener('input',()=>{if(recognition&&!applying)stop();});
-  $('chatForm').addEventListener('submit',stop,true);
+  form.addEventListener('submit',stop,true);
   dialog.addEventListener('close',stop);dialog.addEventListener('cancel',stop);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   window.addEventListener('pagehide',stop);window.addEventListener('kiosk-layout-change',()=>{if(!window.FutureKiosk.active())stop();refresh();});
-  window.FutureSpeechInput={stop,refresh,active:()=>!!recognition};
-  refresh();
+  const api={stop,refresh,active:()=>!!recognition};instances.push(api);refresh();return api;
+  }
+  create($('chatMic'),$('chatInput'),$('chatVoiceStatus'),$('chatDialog'),$('chatForm'));
+  create($('groupMic'),$('groupInput'),$('groupVoiceStatus'),$('groupChatDialog'),$('groupForm'));
+  window.FutureSpeechInput={stop:()=>instances.forEach(i=>i.stop()),refresh:()=>instances.forEach(i=>i.refresh()),active:()=>instances.some(i=>i.active())};
 })();
 
 </script>
@@ -3987,13 +4308,14 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   function themeRecord(){return E.themes[state.theme]||E.world;}
   function sourceDisclosure(){return '';}
   const worldGuide={id:'world',name:'World of 2048',role:'World & theme guide'};
-  const chatIdentity=id=>id==='world'?worldGuide:people.get(id);
+  const groupGuide={id:'group',name:'Group Chat',role:'Shared conversation'};
+  const chatIdentity=id=>id==='world'?worldGuide:id==='group'?groupGuide:people.get(id);
   const worldChatEnabled=()=>window.FutureExperienceConfig.worldChatEnabled!==false;
   const supportsAI=()=>window.FutureChatBrowser.supportsAI();
   const aiFootnote='Fictional AI conversation. Replies can be wrong. The model runs in this browser, and chat messages stay in this tab. Only public model files are cached on this device. Avoid personal or sensitive information. Visit resets clear chats.';
   let worldChatTheme='all',worldChatFocus='all',noticeSeen=false,noticeTimer=0,lastNoticeAt=0;
   const incomingHandoff=window.FutureChatBrowser.parse(location.href),NOTICE_INTERVAL=3*60*60*1000;
-  function screenSnapshot(){return {v:1,page:{...state},chat:{id:chatPerson||'world',theme:worldChatTheme,focus:worldChatFocus},quiz:window.FutureQuiz.state(),scroll:{main:$('mainView').scrollTop,panel:$('themePanel')?.scrollTop||0}};}
+  function screenSnapshot(){return {v:1,page:{...state},group:{members:window.FutureGroupChat.state().members},chat:{id:window.FutureGroupChat.visible()?'group':chatPerson||'world',theme:worldChatTheme,focus:worldChatFocus},quiz:window.FutureQuiz.state(),scroll:{main:$('mainView').scrollTop,panel:$('themePanel')?.scrollTop||0}};}
   function scheduleNotice(){clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>{if($('chatDialog').open)showBreakReminder();},NOTICE_INTERVAL);}
   function showBreakReminder(){
     noticeSeen=true;lastNoticeAt=Date.now();scheduleNotice();
@@ -4128,7 +4450,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   function attachMap(){drawGraph();observer?.disconnect();observer=new ResizeObserver(()=>{drawGraph();window.FutureTour?.refresh();});observer.observe($('graphViewport'));const v=$('graphViewport');v.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:graphTransform.x,ty:graphTransform.y,moved:false};v.setPointerCapture(e.pointerId);});v.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;graphTransform.x=drag.tx+dx;graphTransform.y=drag.ty+dy;transformGraph();});const stop=()=>{if(drag?.moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,0);}drag=null;};v.addEventListener('pointerup',stop);v.addEventListener('pointercancel',stop);v.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=v.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.005),e.clientX-r.left,e.clientY-r.top);}}, {passive:false});v.addEventListener('keydown',e=>{if(e.target!==v)return;if(e.key==='0')fitGraph();else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(/^Arrow/.test(e.key)){e.preventDefault();graphTransform.x+=e.key==='ArrowLeft'?35:e.key==='ArrowRight'?-35:0;graphTransform.y+=e.key==='ArrowUp'?35:e.key==='ArrowDown'?-35:0;transformGraph();}});}
   function miniMap(id){const g=G.profile(id);return `<section class="profile-mini-map"><header><div><h2>${people.get(id).name}’s Connections</h2><p>Choose A Person, Theme, Activity, Or Technology.</p></div><button type="button" data-back-map="${id}" class="outline-button">Back To World Map</button></header><div class="mini-map-frame"><div class="mini-map-world" style="width:${g.width}px;height:${g.height}px"><svg class="edges" viewBox="0 0 ${g.width} ${g.height}" aria-hidden="true">${edgeHTML(g,id)}</svg>${g.nodes.map(n=>nodeButton(n,g.positions.get(n.id),true,id)).join('')}</div></div></section>`;}
   function fitMini(){const f=document.querySelector('.mini-map-frame'),g=document.querySelector('.mini-map-world');if(f&&g){const scale=f.clientWidth/520;g.style.transform=`scale(${scale})`;f.style.height=600*scale+'px';}}
-  function renderProfile(){const p=people.get(state.profile);return `<section class="profile-page ambient"><div class="profile-inner"><nav class="person-selector" aria-label="Choose a person">${W.characters.map(person=>`<button type="button" data-person="${person.id}" aria-pressed="${person.id===p.id}">${portrait(person.id)}<span>${person.name}</span></button>`).join('')}</nav><header class="profile-scene"><div class="profile-introduction"><span class="eyebrow">${p.age} / ${esc(p.ethnicity)} / ${p.gender}</span><h1 id="mainTitle" tabindex="-1">${p.name}</h1><p>${esc(U.titleCase(p.role))}</p><span class="profile-setting">${esc(U.titleCase(p.setting))}</span><p class="profile-greeting">${esc(E.profiles[p.id].summary)}</p><p class="profile-ask">${esc(E.profiles[p.id].askAbout)}</p><button type="button" data-chat="${p.id}" class="primary-button">CHAT WITH ${p.name.toUpperCase()} ↗</button></div><!-- Future scene idea: ${esc(p.setting)}. A scene from ${p.name}’s everyday life. --><div class="profile-figure">${portrait(p.id)}</div></header><div class="profile-information"><aside class="profile-map-column">${miniMap(p.id)}</aside><div class="profile-life-grid">${sectionKeys.map((key,i)=>`<article class="life-area" data-life-area="${key}"><span class="eyebrow">0${i+1} / ${esc(U.sections[key])}</span><h2>${sectionTitles[key]}</h2>${copy(p.sections[key])}</article>`).join('')}</div></div></div></section>`;}
+  function renderProfile(){const p=people.get(state.profile);return `<section class="profile-page ambient"><div class="profile-inner"><div class="profile-tools"><span class="eyebrow">FIVE PEOPLE. ONE SHARED FUTURE.</span><div><button type="button" class="outline-button" data-compare-people>Compare People ⇄</button><button type="button" class="outline-button" data-chat="group">Group Chat ↗</button></div></div><nav class="person-selector" aria-label="Choose a person">${W.characters.map(person=>`<button type="button" data-person="${person.id}" aria-pressed="${person.id===p.id}">${portrait(person.id)}<span>${person.name}</span></button>`).join('')}</nav><header class="profile-scene"><div class="profile-introduction"><span class="eyebrow">${p.age} / ${esc(p.ethnicity)} / ${p.gender}</span><h1 id="mainTitle" tabindex="-1">${p.name}</h1><p>${esc(U.titleCase(p.role))}</p><span class="profile-setting">${esc(U.titleCase(p.setting))}</span><p class="profile-greeting">${esc(E.profiles[p.id].summary)}</p><p class="profile-ask">${esc(E.profiles[p.id].askAbout)}</p><button type="button" data-chat="${p.id}" class="primary-button">CHAT WITH ${p.name.toUpperCase()} ↗</button></div><!-- Future scene idea: ${esc(p.setting)}. A scene from ${p.name}’s everyday life. --><div class="profile-figure">${portrait(p.id)}</div></header><div class="profile-information"><aside class="profile-map-column">${miniMap(p.id)}</aside><div class="profile-life-grid">${sectionKeys.map((key,i)=>`<article class="life-area" data-life-area="${key}"><span class="eyebrow">0${i+1} / ${esc(U.sections[key])}</span><h2>${sectionTitles[key]}</h2>${copy(p.sections[key])}</article>`).join('')}</div></div></div></section>`;}
   function renderTechnology(){return `<section class="technology-page ambient"><div class="page-inner"><header class="page-heading"><span class="eyebrow">2048 / EVERYDAY OBJECTS</span><h1 id="mainTitle" tabindex="-1">Learn the Technology</h1><p>What the technology does, and what it changes for the people who use it.</p></header><div class="artifact-grid">${W.artifacts.map(a=>`<article class="artifact-card"><div class="artifact-image" aria-hidden="true">${U.artwork(iconFor(a.id),"artifact-illustration")}${scene(a.scene)}</div><div><h2>${esc(a.title)}</h2>${copy(a.text)}${connectionPeople(a.id,true)}</div></article>`).join('')}</div><section class="event-callout"><span class="eyebrow">KEEP EXPLORING 2048</span><h2>Learn About Additional Worlds, People, and Technologies of 2048</h2><p>Explore the sprint primer, First Signal, and New DAi 2048 magazine.</p><a href="#/about" data-route="about" class="primary-button">About the Event</a></section></div></section>`;}
 
   function renderAbout(){
@@ -4198,10 +4520,10 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   function messageHTML(m){return `<article class="chat-message ${m.role} ${m.kind||''}"${m.kind==='generated'?` data-ai-generated="true" data-ai-model="${esc(m.model||'AI portrayal')}"`:''}>${m.role==='assistant'?`<small>${m.kind==='generated'?'IMAGINED CONVERSATION':m.kind==='guardrail'?'CONVERSATION BOUNDARY':m.kind==='unavailable'?'CONVERSATION UPDATE':m.world?'FROM THE WORLD TRUTHS':'PREPARED CHARACTER REPLY'}</small>`:''}${m.note?`<p class="chat-reply-note">${esc(m.note)}</p>`:''}${copy(m.text)}${m.crisis?'<nav class="chat-crisis-links" aria-label="United States crisis support"><a href="tel:988?oai_link_source=model_response_hotline">Call 988 (US)</a><a href="sms:988?oai_link_source=model_response_hotline">Text 988 (US)</a><a href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline" target="_blank" rel="noopener noreferrer">988 online chat (US)</a></nav>':''}${m.sources?.length?contextSources(m.sources):''}</article>`;}
   function clearChatProgress(){clearInterval(chatProgressTimer);chatProgressTimer=0;$('chatThinking')?.remove();$('chatPreview')?.remove();$('chatForm').removeAttribute('aria-busy');}
   function updateChatBadges(){
-    document.querySelectorAll('[data-chat-switch]').forEach(button=>{
-      const id=button.dataset.chatSwitch,job=chatJobs.get(id),label=job?(job.phase==='queued'?'Queued':'Replying'):chatUnread.has(id)?'New reply':'';
+    document.querySelectorAll('.chat-people [data-chat-switch]').forEach(button=>{
+      const id=button.dataset.chatSwitch,job=chatJobs.get(id),label=id==='group'?(window.FutureGroupChat.pending()?'Replying':window.FutureGroupChat.unread()?'New reply':''):job?(job.phase==='queued'?'Queued':'Replying'):chatUnread.has(id)?'New reply':'';
       const badge=button.querySelector('.chat-person-status');if(badge){badge.textContent=label;badge.hidden=!label;}
-      button.dataset.replyState=job?(job.phase==='queued'?'queued':'replying'):chatUnread.has(id)?'unread':'';
+      button.dataset.replyState=id==='group'?(window.FutureGroupChat.pending()?'replying':window.FutureGroupChat.unread()?'unread':''):job?(job.phase==='queued'?'queued':'replying'):chatUnread.has(id)?'unread':'';
       button.setAttribute('aria-label',chatIdentity(id).name+(label?', '+label.toLowerCase():''));
     });
   }
@@ -4241,10 +4563,12 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     $('chatRuntime').classList.toggle('is-loading',rt.state==='loading');$('chatRuntime').setAttribute('aria-live','polite');syncChatUI();
   }
   function openChat(id,themeId){
+    if(id==='group'){if(chatPerson)drafts.set(chatPerson,$('chatInput').value);clearChatProgress();window.FutureGroupChat.open();return;}
+    window.FutureGroupChat.close();
     if(id==='world'&&!worldChatEnabled())return;const p=chatIdentity(id);if(!p)return;
     window.FutureSpeechInput?.stop();if(chatPerson)drafts.set(chatPerson,$('chatInput').value);clearChatProgress();chatPerson=id;chatUnread.delete(id);
     if(id==='world'&&themeId!==undefined)worldChatTheme=themes.has(themeId)?themeId:'all';
-    const isWorld=id==='world',cast=[...(worldChatEnabled()?[worldGuide]:[]),...W.characters];
+    const isWorld=id==='world',cast=[...(worldChatEnabled()?[worldGuide]:[]),...W.characters,groupGuide];
     $('chatDialog').classList.toggle('is-world-chat',isWorld);
     $('chatDialog').classList.toggle('is-prepared-only',!supportsAI());
     $('chatDialog').querySelector('.chat-footnote').textContent=supportsAI()?aiFootnote:'Prepared replies from the 2048 stories. Local AI needs a browser with WebAssembly and Worker support.';
@@ -4287,7 +4611,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     if(!activeChatJob)void pumpChatQueue();
   }
   async function pumpChatQueue(){
-    if(activeChatJob)return;
+    if(activeChatJob||window.FutureGroupChat.isUsingModel())return;
     let job;while(chatQueue.length){const candidate=chatQueue.shift();if(isCurrentChatJob(candidate)){job=candidate;break;}}if(!job)return;
     activeChatJob=job;const rt=window.FuturePersonaRuntime;
     try{
@@ -4332,7 +4656,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     const ids=[...chatJobs.keys()];chatJobs.forEach(job=>clearTimeout(job.timer));chatEpoch++;chatJobs.clear();chatQueue.length=0;activeChatJob=null;
     ids.forEach(id=>recordChatReply(id,conversationUpdate(text)));syncChatUI();
   }
-  function stopConversation(){cancelAllChatReplies('AI conversation stopped. Prepared replies are available immediately.');window.FuturePersonaRuntime.dispose();}
+  function stopConversation(){window.FutureGroupChat.cancel();cancelAllChatReplies('AI conversation stopped. Prepared replies are available immediately.');window.FuturePersonaRuntime.dispose();}
   function clearChatSession(){window.FutureSpeechInput?.stop();chatJobs.forEach(job=>clearTimeout(job.timer));chatEpoch++;chatJobs.clear();chatQueue.length=0;activeChatJob=null;chatUnread.clear();clearChatProgress();window.FuturePersonaRuntime.clearSession();}
   async function sendChat(question,topic){
     window.FutureSpeechInput?.stop();if(!chatPerson||!question.trim()||chatJobs.has(chatPerson)||(!supportsAI()&&!topic))return;
@@ -4359,6 +4683,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     else if(b.hasAttribute('data-chat-help'))showChatHelp();
     else if(b.hasAttribute('data-close-help'))$('helpDialog').close();
     else if(b.hasAttribute('data-retry-cpu')){window.FuturePersonaRuntime.retryCPU().catch(()=>{});updateHelpStatus();}
+    else if(b.hasAttribute('data-compare-people'))window.FuturePeopleCompare.open(state.profile);
     else if(b.hasAttribute('data-ui-tour'))startUITour();
     else if(b.hasAttribute('data-leo-intro')){closeDialogs();$('helpMenu').open=false;window.FutureOnboarding.start();}
     else if(b.dataset.route){e.preventDefault();route(b.dataset.route);}
@@ -4409,20 +4734,22 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   window.addEventListener('pagehide',()=>cancelAllChatReplies('This page was left before the reply finished. Load conversation and ask again.'));
   window.addEventListener('persona-preview',event=>{const job=activeChatJob;if(job&&isCurrentChatJob(job)&&event.detail.characterId===job.id){job.previewResponse=event.detail.response;if(chatPerson===job.id)paintChatPreview();}});
   window.addEventListener('persona-thinking',e=>{if(activeChatJob&&isCurrentChatJob(activeChatJob)){activeChatJob.writing=/Writing/.test(e.detail);updateChatProgress();}});
+  window.addEventListener('group-chat-status',updateChatBadges);
+  window.addEventListener('group-model-released',()=>void pumpChatQueue());
   window.addEventListener('persona-runtime-status',()=>{if($('chatDialog').open)updateRuntime();if($('helpDialog').open)updateHelpStatus();});
   $('truthsContent').innerHTML=W.truths.map(t=>`<details id="truth-${t.id}" ${t.id==='global'?'open':''}><summary>${esc(t.title)}</summary>${copy(t.text)}</details>`).join('');
   document.querySelectorAll('[data-world-chat]').forEach(b=>b.hidden=!worldChatEnabled());
   document.addEventListener('click',e=>{if(!e.target.closest('#helpMenu'))$('helpMenu').open=false;});
 
   window.addEventListener('popstate',e=>{if(!ready||!e.state?.future)return;Object.assign(state,e.state);render(false);});
-  window.FutureApp={arrive({tour=true}={}){ready=true;$('experience').hidden=false;$('experience').inert=false;document.body.classList.remove('intro-active');document.querySelector('.skip').removeAttribute('tabindex');Object.assign(state,{route:'map',theme:'all',setting:'all',income:'all',education:'all',panel:'world',selected:null,profile:'leo',view:tour?'map':matchMedia('(max-width:600px)').matches?'list':'map',activities:true,technology:'all'});render();window.FuturePersonaRuntime.load().catch(()=>{});if(tour)window.FutureTour.start({required:true});},hide(){ready=false;closeDialogs();observer?.disconnect();window.FutureTour?.cancel();$('experience').hidden=true;$('experience').inert=true;},reset(){clearTimeout(noticeTimer);noticeSeen=false;lastNoticeAt=0;$('chatReminder').hidden=true;window.FutureTour?.cancel();window.FutureQuiz?.reset();clearChatSession();chats.clear();drafts.clear();chatPerson=null;chatTopic=null;chatBusy=false;clearChatProgress();$('chatMessages').innerHTML='';$('chatInput').value='';this.hide();$('mainView').innerHTML='';document.body.classList.remove('is-idle');history.replaceState(null,'',location.pathname+location.search);},state:()=>({...state}),isReady:()=>ready,hasPendingReplies:()=>chatJobs.size>0,select,route,resetMap:clearMap,openChat,focusTourExample,fitMap:fitGraph,showTourExample(){state.theme='climate';state.selected='leo';state.panel='world';state.view='map';render();}};
+  window.FutureApp={arrive({tour=true}={}){ready=true;$('experience').hidden=false;$('experience').inert=false;document.body.classList.remove('intro-active');document.querySelector('.skip').removeAttribute('tabindex');Object.assign(state,{route:'map',theme:'all',setting:'all',income:'all',education:'all',panel:'world',selected:null,profile:'leo',view:tour?'map':matchMedia('(max-width:600px)').matches?'list':'map',activities:true,technology:'all'});render();window.FuturePersonaRuntime.load().catch(()=>{});if(tour)window.FutureTour.start({required:true});},hide(){ready=false;closeDialogs();observer?.disconnect();window.FutureTour?.cancel();$('experience').hidden=true;$('experience').inert=true;},reset(){clearTimeout(noticeTimer);noticeSeen=false;lastNoticeAt=0;$('chatReminder').hidden=true;window.FutureTour?.cancel();window.FutureQuiz?.reset();window.FutureGroupChat.reset();window.FuturePeopleCompare.reset();clearChatSession();chats.clear();drafts.clear();chatPerson=null;chatTopic=null;chatBusy=false;clearChatProgress();$('chatMessages').innerHTML='';$('chatInput').value='';this.hide();$('mainView').innerHTML='';document.body.classList.remove('is-idle');history.replaceState(null,'',location.pathname+location.search);},state:()=>({...state}),isReady:()=>ready,hasPendingReplies:()=>chatJobs.size>0||window.FutureGroupChat.pending(),hasIndividualReplies:()=>chatJobs.size>0,renderChatMessage:messageHTML,select,route,resetMap:clearMap,openChat,focusTourExample,fitMap:fitGraph,showTourExample(){state.theme='climate';state.selected='leo';state.panel='world';state.view='map';render();}};
   function restoreHandoff(snapshot){
     if(!snapshot)return;
     // Consume the query once so reloads and later navigation use the live page,
     // rather than reopening an earlier browser-handoff snapshot.
     history.replaceState(null,'',location.pathname);window.FutureIntro.skip();window.FutureQuiz.restore(snapshot.quiz);
     Object.assign(state,snapshot.page);noticeSeen=false;lastNoticeAt=0;render();
-    worldChatTheme=snapshot.chat.theme;worldChatFocus=snapshot.chat.focus;
+    window.FutureGroupChat.restore(snapshot.group);worldChatTheme=snapshot.chat.theme;worldChatFocus=snapshot.chat.focus;
     openChat(snapshot.chat.id,snapshot.chat.theme);
     $('mainView').scrollTop=snapshot.scroll.main;if($('themePanel'))$('themePanel').scrollTop=snapshot.scroll.panel;
   }
