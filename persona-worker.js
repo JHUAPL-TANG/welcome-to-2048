@@ -70,22 +70,33 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
 function completePrefix(text){const ends=[...text.matchAll(/[.!?]["'”’)\]]*(?=\s|$)/g)];const end=ends.at(-1);return end?text.slice(0,end.index+end[0].length).trim():'';}
 async function generate(data,current){
   if(current!==revision)return;
-  const maxTokens=Math.max(40,Math.min(360,Number(data.maxTokens)||140)),limitSentences=Math.max(1,Math.min(9,Number(data.maxSentences)||4)),limitWords=Math.max(20,Math.min(220,Number(data.maxWords)||100));
-  abort=new AbortController();const started=performance.now();let text='',lastPreview='',firstMs=null,budgetStop=false;
+  const maxTokens=Math.max(40,Math.min(768,Number(data.maxTokens)||540)),limitSentences=Math.max(1,Math.min(14,Number(data.maxSentences)||11)),limitWords=Math.max(20,Math.min(320,Number(data.maxWords)||230));
+  const minWords=Math.max(0,Math.min(limitWords,Number(data.minWords)||0)),wordCount=value=>value.trim().split(/\s+/).filter(Boolean).length;
+  abort=new AbortController();const started=performance.now();let text='',lastPreview='',firstMs=null,budgetStop=false,emitted=0,continuations=0;
+  const receive=chunk=>{
+    if(current!==revision){abort.abort();return;}
+    const token=chunk.choices?.[0]?.delta?.content||'';text+=token;if(token)emitted++;
+    if(token&&firstMs===null){firstMs=Math.round(performance.now()-started);self.postMessage({type:'thinking',id:data.id,firstMs});}
+    const prefix=completePrefix(text);
+    if(prefix&&prefix!==lastPreview){lastPreview=prefix;self.postMessage({type:'partial',id:data.id,text:prefix});
+      const sentences=(prefix.match(/[.!?]["'”’)\]]*(?=\s|$)/g)||[]).length,words=wordCount(prefix);
+      if((sentences>=limitSentences&&words>=Math.max(3,minWords))||words>=limitWords){budgetStop=true;abort.abort();}
+    }
+  };
+  const complete=(messages,tokens)=>model.createChatCompletion({messages,temperature:data.temperature??.5,seed:2048,top_p:.9,top_k:40,penalty_repeat:1.12,penalty_last_n:256,max_tokens:tokens,cache_prompt:true,abortSignal:abort.signal,stream:true,onData:receive});
+  const result=()=>self.postMessage({type:'result',id:data.id,text:budgetStop?completePrefix(text):text,durationMs:Math.round(performance.now()-started),firstMs,wordCount:wordCount(text),continuations});
   try{
     self.postMessage({type:'query-start',id:data.id});
-    await model.createChatCompletion({messages:data.messages,temperature:data.temperature??.5,seed:2048,top_p:.9,top_k:40,penalty_repeat:1.1,max_tokens:maxTokens,cache_prompt:true,abortSignal:abort.signal,stream:true,onData:chunk=>{
-      if(current!==revision){abort.abort();return;}
-      const token=chunk.choices?.[0]?.delta?.content||'';text+=token;
-      if(token&&firstMs===null){firstMs=Math.round(performance.now()-started);self.postMessage({type:'thinking',id:data.id,firstMs});}
-      const prefix=completePrefix(text);
-      if(prefix&&prefix!==lastPreview){lastPreview=prefix;self.postMessage({type:'partial',id:data.id,text:prefix});
-        const sentences=(prefix.match(/[.!?]["'”’)\]]*(?=\s|$)/g)||[]).length,words=prefix.split(/\s+/).length;
-        if((sentences>=limitSentences&&words>=3)||words>=limitWords){budgetStop=true;abort.abort();}
-      }
-    }});
-    if(current===revision)self.postMessage({type:'result',id:data.id,text:budgetStop?completePrefix(text):text,durationMs:Math.round(performance.now()-started),firstMs});
-  }catch(error){if(current===revision){if(budgetStop&&completePrefix(text))self.postMessage({type:'result',id:data.id,text:completePrefix(text),durationMs:Math.round(performance.now()-started),firstMs});else self.postMessage({type:'request-error',id:data.id,message:error.message||'The local reply could not finish.'});}}
+    await complete(data.messages,maxTokens);
+    // A token ceiling alone does not prevent this small model ending after its
+    // introduction. Develop that same answer once, inside the original deadline.
+    if(current===revision&&!abort.signal.aborted&&minWords&&text.trim()&&wordCount(text)<minWords&&maxTokens-emitted>=100&&performance.now()-started<Math.max(0,(data.replyTimeMs||60000)-10000)){
+      const initial=text.trim(),target=Math.max(50,Math.min(150,(Number(data.targetWords)||140)-wordCount(initial)));
+      continuations=1;text=initial+'\n\n';
+      await complete([...data.messages,{role:'assistant',content:initial},{role:'user',content:`Develop that same answer further in about ${target} additional words. Continue directly with a relevant example and what it means; do not restart, repeat the opening or add another question. Keep the established facts fixed and use conditional language for imagined details. Finish the thought.`}],maxTokens-emitted);
+    }
+    if(current===revision)result();
+  }catch(error){if(current===revision){if((budgetStop||continuations)&&completePrefix(text))result();else self.postMessage({type:'request-error',id:data.id,message:error.message||'The local reply could not finish.'});}}
   finally{abort=null;}
 }
 async function dispose(){closing=true;revision++;abort?.abort();const previous=model;model=null;try{await previous?.exit();}catch{}self.postMessage({type:'disposed'});self.close();}
