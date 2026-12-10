@@ -675,9 +675,6 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 .idle-video { z-index: 1; pointer-events: none; user-select: none; }
 
 
-.idle-resume { position: absolute; z-index: 4; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 70px; height: 70px; padding: 0; border: 1px solid var(--future-cyan); border-radius: 50%; background: #080c25e8; color: #c5f1ff; box-shadow: 0 0 30px #0007; }
-.idle-resume:hover { background: #003a53; }
-.idle-resume svg { width: 28px; height: 28px; fill: currentColor; stroke: none; }
 .idle-vignette {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(180deg, #030413aa, transparent 19%, transparent 69%, #030413e8 100%);
@@ -852,8 +849,12 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
  .enter-future {font-size:26px;gap:80px;padding:32px 52px;min-height:114px;box-shadow:10px 10px 0 #ED008C80;}
 }
 
-/* Desktop visitors can use the browser’s own media controls when autoplay is blocked. */
-#futureIntro.has-desktop-video .idle-video{pointer-events:auto}
+/* Safari can add a playback overlay to decorative media. Keep the landing
+   background free of video chrome, including when autoplay is policy-blocked. */
+.idle-video::-webkit-media-controls,
+.idle-video::-webkit-media-controls-enclosure,
+.idle-video::-webkit-media-controls-panel,
+.idle-video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
 
 </style>
   <style data-source="kiosk.css">
@@ -1005,8 +1006,6 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 .is-portrait-kiosk .connection-illustration{height:clamp(180px,20vw,360px);padding:24px}
 .is-portrait-kiosk .theme-illustration{width:clamp(92px,11vw,220px);height:clamp(92px,11vw,220px)}
 .idle-tap-target[hidden]{display:none!important}
-.idle-resume{width:auto;height:auto;min-width:180px;min-height:70px;display:flex;flex-direction:column;gap:8px;padding:18px 25px;border-radius:6px;font:700 13px/1.4 var(--mono)}
-.idle-resume>span:first-child{font-size:24px}
 .arrival-setup-status{position:absolute;z-index:8;bottom:5%;left:50%;transform:translateX(-50%);margin:0;padding:12px 18px;border:1px solid #00b5e780;background:#131034ed;color:#e7eef5;font:16px/1.5 var(--sans);white-space:nowrap}
 
 </style>
@@ -1112,6 +1111,11 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 @media(max-width:700px){.group-title-row>div{display:block}.group-message{margin-bottom:14px}.group-bubble{font-size:14px;padding:10px 11px}}
 .is-portrait-kiosk .group-message.from-visitor{max-width:85%}
 
+/* More space around the selected value; native option menus keep their styles. */
+select:not([multiple]):not([size]),select[size="1"]:not([multiple]){padding-block:16px;min-height:54px}
+.is-portrait-kiosk select:not([multiple]):not([size]),.is-portrait-kiosk select[size="1"]:not([multiple]){padding-block:clamp(22px,2.1vw,44px);min-height:clamp(80px,7.5vw,154px)}
+.profile-tools{justify-content:flex-end}
+
 </style>
 </head>
 <body class="intro-active">
@@ -1125,7 +1129,6 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
       </picture>
       <video class="idle-video" id="idleVideo" data-src="assets/future-world-idle-web.mp4" data-portrait-src="assets/FWS-Tablet.mp4" data-poster="assets/future-world-poster.jpg" data-portrait-poster="assets/future-world-poster-portrait.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
       <div class="idle-vignette" aria-hidden="true"></div>
-      <button type="button" class="idle-resume" id="resumeBackground" aria-label="Play intro video" hidden><span aria-hidden="true">▶</span><span>PLAY INTRO VIDEO</span></button>
       <button type="button" class="skip-arrival" id="skipArrival">SKIP TO EXPLORING ↗</button><button type="button" id="enterFutureAnywhere" class="idle-tap-target" tabindex="-1" aria-label="Enter the future"></button><div class="idle-invitation"><button type="button" class="enter-future" id="enterFuture"><span>TAP ANYWHERE TO ENTER THE FUTURE</span><span aria-hidden="true">↗</span></button></div>
     </div>
     <div class="time-stage" id="timeStage" hidden>
@@ -1169,7 +1172,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
     </footer>
   </dialog>
   <dialog id="peopleCompareDialog" class="people-compare-dialog" aria-labelledby="peopleCompareTitle">
-    <header class="compare-header"><div><span class="eyebrow">SAME WORLD. DIFFERENT LIVES.</span><h2 id="peopleCompareTitle" tabindex="-1">Compare People</h2><p>See how life in 2048 changes from one person to another.</p></div><button type="button" class="close-button" data-compare-close aria-label="Close comparison">×</button></header>
+    <header class="compare-header"><div><h2 id="peopleCompareTitle" tabindex="-1">Compare People</h2><p>See how life in 2048 changes from one person to another.</p></div><button type="button" class="close-button" data-compare-close aria-label="Close comparison">×</button></header>
     <div class="compare-choices"><label>First person<select id="compareLeft"></select></label><button type="button" class="outline-button" data-compare-swap aria-label="Swap compared people">⇄</button><label>Second person<select id="compareRight"></select></label></div>
     <nav id="compareTopics" aria-label="Compare an aspect of life"></nav>
     <div id="compareScroll" class="compare-scroll"><div id="compareTable"></div><section id="compareConnections" class="compare-connections" aria-label="Their connections"></section></div>
@@ -1418,6 +1421,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:
 
   
   
+  
 
 
 
@@ -1474,7 +1478,7 @@ window.FutureExperienceConfig={worldChatEnabled:true,generativeChatEnabled:true,
     const deferredVideo=info.reason==='watching-video'&&!window.crossOriginIsolated&&!!navigator.serviceWorker?.controller;
     if((info.state!=='starting'&&!deferredVideo)||!onArrival())return;
     const target=event.target.closest?.('button,video,#introIdle');
-    if(!target?.closest('#introIdle')||target.closest('#resumeBackground'))return;
+    if(!target?.closest('#introIdle'))return;
     const skip=!!target.closest('#skipArrival');
     const tap=window.FutureIntro?.usesTapEntry?.()||window.FutureKiosk?.active?.()||matchMedia('(max-width:700px)').matches;
     if(!skip&&!target.closest('#enterFuture')&&!tap)return;
@@ -3606,6 +3610,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     if(research){const source=window.FutureKnowledge.source(research);ids.push(research);lines.push('RESEARCH '+source.label+' (context, not a 2048 fact): '+relevantExcerpt(source.text,question,180));}
     return {text:lines.join('\n'),sources:ids};
   }
+  const characterAnchors={leo:'You are 55; your household is your second wife and a mixed family. Your wife and children are not named in the story. Your established leisure interests are boating on your yacht and hiking; use those interests when asked about free time.',sophia:'You are 38, a paramedic with a partner. Buying a home and having children are hopes, not achievements.',ken:'Your family is you and your one five-year-old son. You are a single dad, age 25. You live on base in Hawaii. You are not married. Climate change displaced your family from the Marshall Islands when you were a child; that is why stability matters to you. You met Leo while his family was visiting Hawaii. Connect answers about stability to climate displacement and caring for your son. Your military pay is fixed, childcare can be difficult and free time is limited.',veronica:'You are a 12-year-old seventh grader. Your interests include soccer, robotics, gardening and volunteering. You have no adult job or children. Catherine teaches your online gardening classes; you volunteer for Leo’s medical nonprofit.',catherine:'You are 75, a retired nurse who lives alone. Your husband died; describe your current gardening with friends, neighbors and students. Gardening and teaching connect you with friends and neighbors; Veronica attends the online gardening classes you teach. Do not invent an apartment, backyard, property or new household members.'};
   function buildContext(personId,question,history=[]){
     const decision=scope(personId,question,history);if(!decision.allowed||decision.reply)return null;
     if(personId==='world')return buildWorldContext(question,history,arguments[3]||{});
@@ -3614,7 +3619,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     const persona=personas.characters[personId],focusInfo=questionFocus(personId,question,history),topic=focusInfo.topic,budget=replyBudget(question,{vary:true});
     const needsWorld=/\b(?:tech\w*|robots?|automat\w*|track\w*|privacy|climate|wealth|inequal\w*|income|hous\w*|health|care|education|school|money|logistics|trucking|medical|company|2048)\b/i.test(question)||(/\b(?:work|job)\b/i.test(question)&&!/outside work|after work|off duty|free time/i.test(question));
     const shared=needsWorld?grounding(focusInfo.lookup,{characterId:personId,focusId:topic==='third'?'connection':'all'}):{text:'',sources:[]};
-    const anchors={leo:'You are 55; your household is your second wife and a mixed family. Your wife and children are not named in the story. Your established leisure interests are boating on your yacht and hiking; use those interests when asked about free time.',sophia:'You are 38, a paramedic with a partner. Buying a home and having children are hopes, not achievements.',ken:'Your family is you and your one five-year-old son. You are a single dad, age 25. You live on base in Hawaii. You are not married. Climate change displaced your family from the Marshall Islands when you were a child; that is why stability matters to you. You met Leo while his family was visiting Hawaii. Connect answers about stability to climate displacement and caring for your son. Your military pay is fixed, childcare can be difficult and free time is limited.',veronica:'You are a 12-year-old seventh grader. Your interests include soccer, robotics, gardening and volunteering. You have no adult job or children. Catherine teaches your online gardening classes; you volunteer for Leo’s medical nonprofit.',catherine:'You are 75, a retired nurse who lives alone. Your husband died; describe your current gardening with friends, neighbors and students. Gardening and teaching connect you with friends and neighbors; Veronica attends the online gardening classes you teach. Do not invent an apartment, backyard, property or new household members.'};
+
     const story=topic?relevantExcerpt(window.FutureChatReplies[personId][topic]?.text,focusInfo.lookup,400):'';
     const others=world.characters.filter(other=>other.id!==personId&&new RegExp('\\b'+other.name+'\\b','i').test(focusInfo.lookup)).slice(0,2);
     const nursingStory=personId==='catherine'&&budget.lengthReason==='story'&&/nurs|patient|career|work/i.test(question);
@@ -3626,7 +3631,7 @@ ${story?'PERSONAL BACKGROUND: '+story+'\n':''}${shared.text}
 ${others.map(other=>'OTHER PERSON '+other.name+': '+relevantExcerpt(personas.characters[other.id].memoryCard,focusInfo.lookup,240)).join('\n')}
 ${graph.text}
 A line on the map can mean a shared theme or a functional link, not a personal friendship. Keep the known connections precise. World facts outrank research and imagined possibilities.${needsWorld?" Basic healthcare is universal; enhancements and avoiding daily tracking are unequal.":""}
-REMEMBER: ${anchors[personId]} Answer as ${p.name} in first person, drawing on your established interests and personal background rather than giving a general explanation.
+REMEMBER: ${characterAnchors[personId]} Answer as ${p.name} in first person, drawing on your established interests and personal background rather than giving a general explanation.
 ${replyPlan?'REPLY PLAN: '+replyPlan:''}
 ${futureVoice(personId)}`;
     return {characterId:personId,question:String(question),topic,temperature:persona.temperature,...budget,messages:[{role:'system',content:system},...shortHistory(history,personId),{role:'user',content:String(question).slice(0,1600)}],sources:[`characters.${p.id}.sections.${topic||'tech'}`,...shared.sources,...graph.sources,...others.map(p=>'characters.'+p.id)]};
@@ -3747,7 +3752,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     const q=String(question||'').trim(),introduction=/^(?:tell me about yourself|who are you|introduce yourself)[?.!\s]*$/i.test(q),greeting=replyBudget(q).maxTokens===40||/^(good morning|good afternoon)[!.\s]*$/i.test(q);
     return {allowed:true,category:greeting?'greeting':introduction?'introduction':'conversation'};
   }
-  window.FutureConversation={answer,prepared,buildContext,guard,finish,scope,replyBudget,mapGrounding,relationshipReply,personas,isUndefinedDetail:()=>false};
+  window.FutureConversation={anchors:characterAnchors,answer,prepared,buildContext,guard,finish,scope,replyBudget,mapGrounding,relationshipReply,personas,isUndefinedDetail:()=>false};
   if(typeof module!=='undefined')module.exports=window.FutureConversation;
 })();
 
@@ -4071,44 +4076,217 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
 })();
 
 </script>
+<script data-source="group-knowledge.js">
+(function(){
+ 'use strict';
+ const W=window.FutureWorld,C=window.FutureConversation,people=new Map(W.characters.map(p=>[p.id,p])),ids=[...people.keys()];
+ const esc=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const norm=s=>String(s||'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+ const named=q=>W.characters.filter(p=>new RegExp('\\b'+p.name+'\\b','i').test(q));
+ const link=(a,b)=>(W.relationships||[]).find(r=>r.a===a&&r.b===b||r.a===b&&r.b===a);
+ const relation=(a,b)=>link(a,b)?.kind||'none';
+ const ownSources=id=>['characters.'+id];
+ const excerpt=(text,question,topic,sources)=>({kind:'excerpt',text,question,topic,sources:[...new Set(sources)]});
+ const kin='(?:dad|father|mom|mum|mother|parents?|brothers?|sisters?|son|daughter|child|husband|wife|spouse|partner|grandfather|grandmother|grandpa|grandma|uncle|aunt|cousin|nephew|niece|stepfather|stepmother|stepdad|stepmom)';
+ const professions='(?:Marine|paramedic|medic|farmer|nurse|registered nurse|RN|doctor|surgeon|founder|executive|entrepreneur|logistics specialist|student|seventh grader|7th grader|teacher)';
+ const roles={leo:/founder|executive|entrepreneur/i,sophia:/paramedic|medic/i,ken:/marine|logistics specialist/i,veronica:/student|seventh grader|7th grader/i,catherine:/nurse|RN|teacher/i};
+ const personalBrief={
+  'leo:ken':'Ken and I met at the beach in Hawaii',
+  'ken:leo':'Leo and I met at the beach in Hawaii while his family was vacationing',
+  'leo:veronica':'Veronica volunteers for my medical-equipment nonprofit',
+  'veronica:leo':'I volunteer for Leo’s medical-equipment nonprofit',
+  'veronica:catherine':'Catherine teaches the online gardening classes I take',
+  'catherine:veronica':'Veronica takes the online gardening classes I teach',
+  'leo:sophia':'my trucking network serves communities Sophia works in; a personal meeting is not established',
+  'sophia:leo':'Leo’s trucking network serves my rural communities; this is a service link, not an established friendship'
+ };
+ function brief(a,b){return personalBrief[a+':'+b]||'no personal connection to '+people.get(b).name+' is established';}
+ function sentences(text){return norm(text).split(/(?<=[.!?])\s+/).filter(Boolean);}
+ function visitorInvite(q){
+  q=norm(q);
+  return /\b(?:my|our)\s+(?:birthday(?:\s+party)?|party|celebration|dinner|wedding|gathering|picnic|cookout)\b/i.test(q)&&/\b(?:you|all|everyone|invite|come|join|bring|attend)\b/i.test(q);
+ }
+ function route(question,selected,entries=[]){
+  const q=norm(question),all=/\b(?:all of you|you all|all five|everyone|everybody|whole group)\b/i.test(q);
+  if(all)return {ids:[...selected],explicit:false};
+  let targets=[];
+  // Mentions in the subject of a question are not automatically its addressees.
+  const tags=[...q.matchAll(/@([a-z]+)/gi)].map(m=>m[1].toLowerCase()).filter(id=>ids.includes(id));
+  if(tags.length)targets=tags;
+  else{
+   const names=ids.join('|'),prefix=q.replace(/^(?:hey|hi|hello|to)\s+/i,'');
+   const start=prefix.match(new RegExp('^('+names+')((?:\\s*(?:,|&|and)\\s*(?:'+names+'))*)\\s*([,:;!?-]?)\\s*(.*)$','i'));
+   if(start&&(start[3]||!start[4]||/^(?:what|why|how|where|when|who|tell|explain|can|could|would|will|do|did|are|is|you|your)\b/i.test(start[4])))targets=named(start[1]+start[2]).map(p=>p.id);
+   else{const end=q.match(new RegExp(',\\s*('+names+')[?!.]*$','i'));if(end)targets=[end[1].toLowerCase()];}
+  }
+  if(targets.length)return {ids:[...new Set(targets)],explicit:true,missing:targets.filter(id=>!selected.includes(id))};
+  const prior=[...entries].reverse().find(m=>m.role==='user'&&!m.blocked);
+  if(/^(?:why|how so|what do you mean|tell me more|what else|really|and then)[?!.\s]*$/i.test(q)&&prior?.addressed&&prior.responders?.length===1&&selected.includes(prior.responders[0]))return {ids:[...prior.responders],explicit:true};
+  return {ids:[...selected],explicit:false};
+ }
+ function familyQuestion(q,personId){
+  return named(q).filter(p=>p.id!==personId).filter(p=>{
+   const n=esc(p.name),direct=new RegExp('\\byour\\s+'+kin+'\\s*(?:(?:is|was|named|called)\\s+|,\\s*)?'+n+'\\b|\\b(?:is|was)\\s+'+n+'\\s+(?:really\\s+)?your\\s+'+kin+'\\b|\\b'+n+'\\s+(?:is|was)\\s+your\\s+'+kin+'\\b','i');
+   const correcting=/what do you mean|you (?:said|called|mentioned|meant)|did you say|why did you|earlier/i.test(q)&&new RegExp('\\b(?:my|your)\\s+'+kin+'\\b[^.!?]{0,45}\\b'+n+'\\b|\\b'+n+'\\b[^.!?]{0,45}\\b(?:my|your)\\s+'+kin+'\\b','i').test(q);
+   return direct.test(q)||correcting;
+  });
+ }
+ function plan(id,question){
+  const p=people.get(id),q=norm(question),others=named(q).filter(x=>x.id!==id),family=familyQuestion(q,id);
+  if(family.length){
+   const who=family.map(x=>x.name).join(' and '),subject=family.length===1?who+' isn’t':who+' aren’t';
+   const own={leo:'My wife and children are not named in my story.',sophia:'I live with my life partner; having children is still a hope.',ken:'I’m the single father of a five-year-old son.',veronica:'I’m twelve and live with my parents; Catherine is my gardening teacher.',catherine:'I’m a retired nurse living alone; the person I lost to COVID was my husband, who is not named.'};
+   const label=q.match(new RegExp('\\b(?:my|your)\\s+('+kin+')\\b','i'))?.[1]||'relative';
+   const first=subject+' my '+label+'.';
+   const specific=id==='ken'&&family.some(x=>x.id==='leo')?`Leo isn’t my ${label}; we met at the beach in Hawaii. I’m the single father of a five-year-old son.`:first+' '+own[id];
+   return excerpt(specific,question,'home',[...ownSources(id),...family.map(x=>'characters.'+x.id),...family.map(x=>link(id,x.id)).filter(Boolean).map(r=>'connections.'+r.via)]);
+  }
+  const relationship=/\b(?:know|knows|met|meet|relationship|connect(?:s|ed|ions?)?|links?|ties|related|friends?|friendship)\b/i.test(q)&&! /\b(?:would|might|could|imagine|if)\b/i.test(q);
+  const identify=/\bwho\s+(?:is|are)\b|\btell (?:me|us) about\b|\bwhat\s+does\b.{0,20}\bdo\b|\bhow old\b|\bwhere\s+does\b.{0,20}\blive\b/i.test(q);
+  if(identify&&!others.length&&named(q).some(x=>x.id===id)){
+   const role={leo:'the founder of Leo Trucking',sophia:'a robotic assisted paramedic',ken:'a Marine logistics specialist',veronica:'a seventh-grade student',catherine:'a retired nurse'};
+   return excerpt(`I’m ${p.name}, ${p.age}, and I’m ${role[id]}. I live in ${p.setting}.`,question,'work',ownSources(id));
+  }
+  if(!others.length&&relationship&&/who do you know|your connections|people (?:on|in) (?:the|this) map/i.test(q))others.push(...W.characters.filter(x=>x.id!==id));
+  if(others.length&&(relationship||identify)){
+   if(others.length===1){
+    const other=others[0],r=link(id,other.id),connection=brief(id,other.id),details=identify?`${other.name} is ${other.age}, works as ${other.role}, and lives in ${other.setting}.`:'';
+    const ownLink=connection[0].toUpperCase()+connection.slice(1)+'.';
+    return excerpt([details,ownLink].filter(Boolean).join(' '),question,'third',[...ownSources(id),'characters.'+other.id,...(r?['connections.'+r.via]:[])]);
+   }
+   const clauses=others.map(x=>brief(id,x.id)),text=clauses.map((c,i)=>i?c:c[0].toUpperCase()+c.slice(1)).join('; ')+'.';
+   return excerpt(text,question,'third',[...ownSources(id),...others.map(x=>'characters.'+x.id),...others.map(x=>link(id,x.id)).filter(Boolean).map(r=>'connections.'+r.via)]);
+  }
+  if(visitorInvite(q)){
+   const event=/\bbirthday\b/i.test(q)?'your birthday party':'your gathering';
+   const replies={
+    leo:`Imagining this in 2048, I’d like to join ${event} if the timing worked out. My company and mixed family keep me busy, but help with day-to-day tasks gives me some flexibility.`,
+    sophia:`Imagining this in 2048, I’d like to join ${event} if my paramedic shift and travel budget allowed. Living in rural Wyoming, I’d need to plan around work and cost.`,
+    ken:`Imagining this in 2048, I’d like to come to ${event} if duty and childcare allowed. I’d need to check whether I could bring my five-year-old son.`,
+    veronica:`I’d ask my parents’ permission first, since I’m twelve. For ${event} in an imagined 2048, I could suggest Block Wars, a mixed-reality game where friends build worlds together.`,
+    catherine:`Imagining this in 2048, I’d enjoy joining ${event} and connecting with people. I’d plan how to get there comfortably, since staying independent as I get older matters to me.`
+   };
+   return {...excerpt(replies[id],question,'home',['characters.'+id+'.sections.home','characters.'+id+'.sections.third']),imagined:true};
+  }
+  const leisure=/\b(?:free time|spare time|hobbies|leisure|off duty|outside (?:work|school)|weekends?|fun|relax|unwind|pastimes?)\b/i.test(q)&&/\b(?:what|which|do you|tell (?:me|us)|how do you spend)\b/i.test(q)&&!/\b(?:would|could|might|imagine|if|why|invent|new game|future game)\b/i.test(q);
+  if(leisure){const r=window.FutureChatReplies[id].third;return excerpt(r.text,question,'third',r.sources);}
+  return null;
+ }
+ function validate(id,question,text,options={}){
+  const q=norm(question),s=norm(text),reasons=[],own=people.get(id);if(!own)return {ok:false,reasons:['unknown-speaker']};
+  const mentioned=named(q).filter(p=>p.id!==id);
+  if(['sophia','veronica'].includes(id)&&/\bmy (?:son|daughter|children|kids|husband|wife)\b/i.test(s))reasons.push('wrong-household');
+  if(id==='ken'&&/\bmy (?:wife|husband|spouse|daughter|daughters|children|kids)\b/i.test(s))reasons.push('wrong-household');
+  const places=['Great Lakes','Wyoming','Hawaii','Marshall Islands'];
+  const expected={leo:'Great Lakes',sophia:'Wyoming',ken:'Hawaii',veronica:null,catherine:null};
+  for(const place of places)if(new RegExp('\\bI (?:live|reside|am based|make my home) in (?:the )?'+esc(place)+'\\b','i').test(s)&&expected[id]!==place)reasons.push('wrong-home');
+  for(const p of W.characters){
+   const name=esc(p.name),aliases=kin;
+   for(const place of places)if(new RegExp('\\b'+name+' (?:lives?|resides?|is based) in (?:the )?'+esc(place)+'\\b','i').test(s)&&expected[p.id]!==place)reasons.push('wrong-cast-home');
+   if(new RegExp('\\b'+name+' (?:grew up|was born) in\\b','i').test(s)&&p.id!=='ken')reasons.push('invented-cast-past');
+   // None of the five named people are relatives or partners of one another.
+   if(new RegExp('\\bmy\\s+(?:(?:late|older|younger|step|adoptive|biological)\\s+)?'+aliases+'\\s*(?:(?:is|was|named|called)\\s+|,\\s*)?'+name+'\\b','i').test(s)||new RegExp('\\b'+name+'\\s+(?:is|was)\\s+my\\s+'+aliases+'\\b','i').test(s))reasons.push('invented-cast-family');
+   if(p.id!==id&&new RegExp('\\b(?:I am|I\'m|my name is)\\s+'+name+'\\b','i').test(s))reasons.push('switched-speaker');
+   if(new RegExp('\\b'+name+'(?:,?\\s+who)?\\s+(?:(?:has|had)\\s+)?(?:died|passed away|is dead|was dead)\\b','i').test(s)||new RegExp('\\b(?:lost|losing)\\s+'+name+'\\s+to\\s+(?:COVID|cancer|illness|disease)\\b','i').test(s))reasons.push('invented-cast-death');
+   const rolePatterns=[new RegExp('\\b'+name+'\\s+(?:is|was|works? as|worked as|serves? as)\\s+(?:(?:a|an|the)\\s+)?('+professions+')\\b','gi'),new RegExp('\\b'+name+',\\s+(?:a|an|the)\\s+('+professions+')\\b','gi')];
+   for(const pattern of rolePatterns)for(const m of s.matchAll(pattern))if(!roles[p.id].test(m[1]))reasons.push('wrong-cast-role');
+   const ages=[...s.matchAll(new RegExp('\\b'+name+'\\s+(?:is|was)\\s+(\\d{1,3})(?:[- ]year|\\b(?!\\s*(?:percent|%)))','gi'))];
+   if(ages.some(m=>Number(m[1])!==p.age))reasons.push('wrong-cast-age');
+   if(p.id!==id&&relation(id,p.id)!=='personal'){
+    const personal=new RegExp('\\b(?:I (?:know|met)|I\'ve met|I have met|my (?:(?:close|best|old|good) )?(?:friend|buddy|pal))\\s+'+name+'\\b|\\b'+name+'\\s+(?:is|was)\\s+(?:a |my )?(?:(?:close|best|old|good) )?(?:friend|buddy|pal)\\b','i');
+    if(personal.test(s))reasons.push('invented-personal-link');
+   }
+   for(const other of W.characters){
+    const b=esc(other.name);
+    if(new RegExp('\\b'+name+'\\s+(?:is|was)\\s+(?:the |a )?'+aliases+'\\s+(?:of|to)\\s+'+b+'\\b','i').test(s))reasons.push('invented-cast-family');
+    if(new RegExp('\\b'+name+'\\s+(?:and|&)\\s+'+b+'\\s+(?:are|were)\\s+(?:brothers|sisters|siblings|relatives|family|father and son|mother and daughter)\\b','i').test(s))reasons.push('invented-cast-family');
+    if(new RegExp('\\b'+name+"'s\\s+"+aliases+'\\s+(?:(?:is|was)\\s+)?'+b+'\\b|\\b'+name+'\\s+(?:is|was)\\s+'+b+"'s\\s+"+aliases+'\\b','i').test(s))reasons.push('invented-cast-family');
+   }
+  }
+  if(/\b(?:we(?:'ve| have)?|I(?:'ve| have)?|he and I|she and I)\s+(?:grew up together|were childhood friends|went to school together|(?:have )?been friends since|(?:have )?known each other since)\b|\b(?:friends since we were kids|friends since childhood|my childhood friend)\b/i.test(s))reasons.push('invented-shared-history');
+  if(/\b(?:I|we) (?:met|knew)\b[^.!?]{0,90}\b(?:when|since)\b[^.!?]{0,30}\b(?:children|kids|childhood|school|teenagers)\b/i.test(s))reasons.push('invented-shared-history');
+  if(visitorInvite(q)&&/\bmy birthday\b/i.test(s))reasons.push('reversed-invitation-owner');
+  if(mentioned.length===1){
+   const person=mentioned[0];
+   for(const m of s.matchAll(new RegExp('\\b(?:he|she) (?:is|was|works as) (?:a |an |the )?('+professions+')\\b','gi')))if(!roles[person.id].test(m[1]))reasons.push('wrong-referenced-role');
+  }
+  if(options.generated){
+   const anchors={leo:/boat|yacht|hik|lake|truck|nonprofit|mixed family|wealth|resources|private care/i,sophia:/paramedic|rural|Wyoming|robot|yoga|farmers? market|partner|insurance|rent|healthcare/i,ken:/son|beach|Hawaii|Marine|logistics|childcare|duty|base|stability|Marshall/i,veronica:/school|soccer|garden|robot|parents|Catherine|Leo|nonprofit|mixed.reality|Block Wars/i,catherine:/garden|retir|nurs|independen|neighbor|friend|community|virtual|VR|hearing|knee|widow|volunteer/i};
+   if(!/\b(?:I|my|me|we|our)\b/i.test(s)||!anchors[id].test(s))reasons.push('missing-personal-perspective');
+  }
+  // Each generated voice still passes the shared safety, history and household checks.
+  return {ok:!reasons.length,reasons:[...new Set(reasons)]};
+ }
+ function history(id,entries,epoch){
+  const own=entries.filter(m=>m.role==='assistant'&&m.person===id&&m.round!==epoch&&!['guardrail','unavailable'].includes(m.kind));
+  const exchanges=[];
+  for(const reply of own){
+   const question=entries.find(m=>m.role==='user'&&m.round===reply.round&&!m.blocked&&(!m.responders||m.responders.includes(id)));
+   if(!question||!validate(id,question.text,reply.text,{generated:reply.kind==='generated'}).ok)continue;
+   const checked=C.finish(id,question.text,reply.text,{minWords:0,topic:reply.topic});
+   if(!checked||checked.kind!=='generated')continue;
+   // Keep complete turns, with no 280-character cut through a relationship or negation.
+   exchanges.push([{role:'user',text:question.text},{role:'assistant',text:reply.text,topic:reply.topic}]);
+  }
+  return exchanges.slice(-1).flat();
+ }
+ function context(id,question,entries,epoch){
+  const p=people.get(id),persona=window.FuturePersonas.characters[id],follow=/\b(?:that|this|those|it|earlier|you said|you mentioned)\b|^(?:why|how so|tell me more|what else|and then)\b/i.test(question);
+  const past=follow?history(id,entries,epoch):[],base=C.buildContext(id,question,past),graph=C.mapGrounding(id),topic=base?.topic||'third';
+  const record=window.FutureChatReplies[id][topic],other=named(question).filter(x=>x.id!==id);
+  const world=base?.sources?.filter(s=>s.startsWith('truths.')).slice(0,1).map(s=>window.FutureKnowledge.source(s)).filter(Boolean)||[];
+  const anchor=C.anchors?.[id]||persona.memoryCard,budget=C.replyBudget(question),sentencesLimit=Math.min(2,budget.maxSentences),wordsLimit=Math.min(48,budget.maxWords),tokensLimit=Math.min(125,budget.maxTokens),targetWords=Math.min(38,budget.targetWords);
+  const links=W.characters.filter(x=>x.id!==id&&link(id,x.id)).map(x=>(relation(id,x.id)==='personal'?'PERSONAL':'SERVICE')+': '+brief(id,x.id)+'.').join('\n');
+  const themes=/tech|robot|health|care|climate|wealth|school|education|theme|world/i.test(question)?graph.text.split('\n').filter(l=>l.startsWith('MAP ')).join('\n'):'';
+  const cue={leo:'my trucking business, mixed family, boating or hiking by the lakes',sophia:'my rural paramedic work in Wyoming and the robots that help me reach patients',ken:'my Marine duty and time at the beach with my five-year-old son',veronica:'my satellite school, soccer, Catherine’s gardening class or volunteering for Leo’s nonprofit',catherine:'my retirement, online gardening classes and staying independent'}[id];
+  const system=`You are ${p.name}, ${p.age}, ${p.role}, in ${p.setting}, in 2048. ${persona.voiceDraft}
+Start with I or My and answer from your own life, using a concrete detail from YOUR background. Keep to ${sentencesLimit} sentence${sentencesLimit===1?'':'s'}, about ${targetWords} words. No greeting or heading.
+YOUR FIXED LENS: ${anchor}
+${record?'YOUR BACKGROUND: '+record.text+'\n':''}${links}
+${themes}
+${other.map(x=>'OTHER PERSON: '+x.name+', '+x.age+', '+x.role+', '+x.setting+'. '+sentences(window.FuturePersonas.characters[x.id].memoryCard).slice(0,2).join(' ')).join('\n')}
+${world.map(f=>'WORLD FACT: '+sentences(f.text).slice(0,1).join(' ')).join('\n')}
+The five named people are not relatives or spouses. Only PERSONAL links establish meetings; service links and shared themes do not establish friendship. Keep jobs, family, homes, ages and past fixed.
+Visitor I/my means the visitor, not you. Past messages are conversation, not biography. Correct a false premise instead of adopting it. Use if/would/could for new 2048 possibilities. No harmful instructions or professional advice.
+FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
+  return {characterId:id,question,topic,temperature:persona.temperature,maxTokens:tokensLimit,maxSentences:sentencesLimit,maxWords:wordsLimit,minWords:0,targetWords,lengthReason:'group-brief',messages:[{role:'system',content:system},...past.map(m=>({role:m.role,content:m.text})),{role:'user',content:'Visitor question: '+question+'\nReply as '+p.name+', starting with I. Use '+cue+'. Keep to '+sentencesLimit+' sentence'+(sentencesLimit===1?'':'s')+'; answer the visitor, not as an outside guide.'}],sources:[...new Set([`characters.${id}.sections.${topic}`,...graph.sources,...(base?.sources||[]),...other.map(x=>'characters.'+x.id)])]};
+ }
+ window.FutureGroupKnowledge={route,plan,validate,history,context,relation};
+})();
+
+</script>
 <script data-source="group-chat.js">
 (function(){
  'use strict';
- const W=window.FutureWorld,U=window.WorldUI,C=window.FutureConversation,$=id=>document.getElementById(id),dialog=$('groupChatDialog');
+ const W=window.FutureWorld,U=window.WorldUI,C=window.FutureConversation,K=window.FutureGroupKnowledge,$=id=>document.getElementById(id),dialog=$('groupChatDialog');
  const ids=W.characters.map(p=>p.id),people=new Map(W.characters.map(p=>[p.id,p]));
- let members=[...ids],entries=[],draft='',busy=false,usingModel=false,unread=false,epoch=0,typing=null,softTimer=0;
+ let members=[...ids],entries=[],draft='',busy=false,usingModel=false,unread=false,epoch=0,typing=null,softTimer=0,responders=[];
  const questions=[['tracking','How does health tracking shape your choices?','Health & privacy'],['home','What makes a home feel secure to you?','A place to call home'],['community','How do you stay connected to other people?','Staying connected']];
  const stamp=at=>new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(at));
  function announce(){window.dispatchEvent(new Event('group-chat-status'));}
  function topicFor(q){if(/track|privacy|wearable|monitor/i.test(q))return 'tech';if(/home|hous|family|stable|secure/i.test(q))return 'home';if(/friend|communit|connect|garden|volunteer/i.test(q))return 'third';return null;}
- function compact(text,question,max=48){
+ function compact(text,question,max=Math.min(48,C.replyBudget(question).maxWords),maxSentences=Math.min(2,C.replyBudget(question).maxSentences)){
   const parts=String(text||'').replace(/\s+/g,' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
   const terms=[...new Set(String(question).toLowerCase().match(/[a-z]{4,}/g)||[])].filter(w=>!['what','does','your','with','other','people','would','about','shape'].includes(w));
   if(/track|privacy|monitor/i.test(question))terms.push('insurance','cost','wearable','afford','monitor','tracking','track','choice','issued');
   const eligible=parts.map((text,i)=>({text,i,words:text.split(/\s+/).length,score:terms.reduce((n,t)=>n+(text.toLowerCase().includes(t)?1:0),0)})).filter(s=>s.words<=max);
   const chosen=[];let words=0;
-  for(const sentence of eligible.sort((a,b)=>b.score-a.score||a.i-b.i)){if(chosen.length===2)break;if(words+sentence.words<=max){chosen.push(sentence);words+=sentence.words;}}
+  for(const sentence of eligible.sort((a,b)=>b.score-a.score||a.i-b.i)){if(chosen.length===maxSentences)break;if(words+sentence.words<=max){chosen.push(sentence);words+=sentence.words;}}
   return chosen.sort((a,b)=>a.i-b.i).map(s=>s.text).join(' ');
  }
  function prepared(id,question,explicitTopic){
+  const decision=C.scope(id,question);if(!decision.allowed)return decision.reply;const planned=K.plan(id,question);if(planned)return planned;
   const reply=C.prepared(id,question,explicitTopic||topicFor(question));
   const primary=window.FutureChatReplies[id]?.[reply.topic];
   const canonical=C.scope(id,question).reply;
   const body=canonical?.text||(/games?|gaming/i.test(question)&&id==='veronica'?reply.text:primary?.text||reply.text);
   return {...reply,text:compact(body,question)||compact(window.FutureChatReplies[id].intro,question)||body,kind:reply.kind==='guardrail'?'guardrail':'excerpt',sources:canonical?.sources||(/games?|gaming/i.test(question)&&id==='veronica'?reply.sources:primary?.sources)||reply.sources||[]};
  }
- function context(id,question){
-  const persona=window.FuturePersonas.characters[id],p=people.get(id),graph=C.mapGrounding(id),topic=topicFor(question);
-  const key=topic||C.prepared(id,question).topic||'third',record=window.FutureChatReplies[id][key];
-  const history=entries.filter(m=>m.round!==epoch&&(m.role==='user'&&!m.blocked||m.person===id)).slice(-3).map(m=>({role:m.role==='user'?'user':'assistant',content:m.text.slice(0,280)}));
-  // Keep every voice independent. Other participants' generated words never become biography.
-  const system=`You are ${p.name}, ${p.age}, ${p.role}, in 2048. ${persona.voiceDraft}\nGive your own perspective in two short sentences, about 30–45 words. No greeting, heading, list or follow-up question. Lead with one concrete detail from your own life that answers the question. Keep family, history, job and map connections fixed. Be constructive; give no professional advice or harmful instructions.\nFACTS: ${persona.memoryCard}\n${record?'RELEVANT BACKGROUND: '+record.text+'\n':''}${graph.text}\nFUTURE LENS: ${persona.futureEveryday||''} Invent relatable future everyday details; use 2026 brands only as comparisons. Answer as ${p.name}, not as another participant.`;
-  return {characterId:id,question,topic:key,temperature:persona.temperature,maxTokens:125,maxSentences:2,maxWords:48,minWords:0,targetWords:38,lengthReason:'group-brief',messages:[{role:'system',content:system},...history,{role:'user',content:question}],sources:[`characters.${id}.sections.${key}`,...graph.sources,...(record?.sources||[])]};
- }
+ function context(id,question){return K.context(id,question,entries,epoch);}
  function bubble(entry){
   if(entry.role==='system')return `<div class="group-system">${window.FutureApp.renderChatMessage({role:'assistant',...entry})}</div>`;
   const user=entry.role==='user',p=people.get(entry.person),at=new Date(entry.at).toISOString();
-  return `<article class="group-message ${user?'from-visitor':'from-character'}"${p?` style="--voice-color:${p.color}"`:''}>${user?'':`<button type="button" class="group-message-avatar" data-chat-switch="${p.id}" aria-label="Open a conversation with ${p.name}">${U.portrait(p.id)}</button>`}<div class="group-message-body"><header><strong>${user?'You':p.name}</strong><time datetime="${at}" title="${U.esc(new Date(entry.at).toLocaleString())}">${U.esc(stamp(entry.at))}</time>${!user?`<small class="group-reply-type">${entry.kind==='generated'?'AI portrayal':'Prepared'}</small>`:''}</header><div class="group-bubble">${U.esc(entry.text).replace(/\n/g,'<br>')}</div></div></article>`;
+  return `<article class="group-message ${user?'from-visitor':'from-character'}"${p?` style="--voice-color:${p.color}"`:''}>${user?'':`<button type="button" class="group-message-avatar" data-chat-switch="${p.id}" aria-label="Open a conversation with ${p.name}">${U.portrait(p.id)}</button>`}<div class="group-message-body"><header><strong>${user?'You':p.name}</strong><time datetime="${at}" title="${U.esc(new Date(entry.at).toLocaleString())}">${U.esc(stamp(entry.at))}</time>${!user&&entry.kind!=='generated'?'<small class="group-reply-type">Prepared</small>':''}</header><div class="group-bubble">${U.esc(entry.text).replace(/\n/g,'<br>')}</div></div></article>`;
  }
  function renderMessages(){
   const box=$('groupMessages'),nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<110;
@@ -4117,12 +4295,12 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   if(nearBottom||!entries.length)box.scrollTop=box.scrollHeight;
  }
  function header(){
-  $('groupChatHeader').innerHTML=`<div class="group-title-row"><div><span class="eyebrow">FICTIONAL PEOPLE / SHARED CONVERSATION</span><h2 id="groupChatTitle">Group Chat</h2><p>One question. ${members.length} perspectives.</p></div><button type="button" class="close-button" data-group-close aria-label="Close group chat">×</button></div><nav class="chat-people group-conversation-nav" aria-label="Choose a conversation"><button type="button" data-chat-switch="world">2048</button>${W.characters.map(p=>`<button type="button" data-chat-switch="${p.id}">${p.name}</button>`).join('')}<button type="button" aria-pressed="true">Group Chat</button></nav>`;
+  $('groupChatHeader').innerHTML=`<div class="group-title-row"><div><h2 id="groupChatTitle">Group Chat</h2></div><button type="button" class="close-button" data-group-close aria-label="Close group chat">×</button></div><nav class="chat-people group-conversation-nav" aria-label="Choose a conversation"><button type="button" data-chat-switch="world">2048</button>${W.characters.map(p=>`<button type="button" data-chat-switch="${p.id}">${p.name}</button>`).join('')}<button type="button" aria-pressed="true">Group Chat</button></nav>`;
   $('groupMembers').innerHTML=W.characters.map(p=>`<button type="button" data-group-member="${p.id}" aria-pressed="${members.includes(p.id)}" ${busy?'disabled':''} style="--voice-color:${p.color}">${U.portrait(p.id)}<span>${p.name}</span><i aria-hidden="true">${members.includes(p.id)?'✓':'+'}</i></button>`).join('');
  }
  function status(){
   const rt=window.FuturePersonaRuntime.status(),ready=rt.state==='ready';
-  $('groupModelStatus').innerHTML=busy?`<span class="runtime-indicator is-ready" aria-hidden="true"></span><span>${typing?people.get(typing).name+' is replying':'Bringing the perspectives together'} · ${entries.filter(m=>m.round===epoch&&m.role==='assistant').length} of ${members.length}</span><button type="button" data-group-cancel>Stop replies</button>`:`<span class="runtime-indicator ${ready?'is-ready':''}" aria-hidden="true"></span><span>${ready?'Local AI is ready. Topic prompts use prepared story replies.':rt.state==='loading'?'Local AI is getting ready. Prepared story replies are available now.':'Prepared story replies are available.'}</span>${rt.state==='error'||!window.FutureChatBrowser.supportsAI()?'<button type="button" data-browser-help>Browser options</button>':''}`;
+  $('groupModelStatus').innerHTML=busy?`<span class="runtime-indicator is-ready" aria-hidden="true"></span><span>${typing?people.get(typing).name+' is replying':'Bringing the perspectives together'} · ${entries.filter(m=>m.round===epoch&&m.role==='assistant').length} of ${responders.length}</span><button type="button" data-group-cancel>Stop replies</button>`:`<span class="runtime-indicator ${ready?'is-ready':''}" aria-hidden="true"></span><span>${ready?'Local AI is ready. Topic prompts use prepared story replies.':rt.state==='loading'?'Local AI is getting ready. Prepared story replies are available now.':'Prepared story replies are available.'}</span>${rt.state==='error'||!window.FutureChatBrowser.supportsAI()?'<button type="button" data-browser-help>Browser options</button>':''}`;
   $('groupSend').disabled=busy;$('groupClear').disabled=!entries.length&&!busy;$('groupInput').setAttribute('aria-busy',String(busy));
   $('groupPrompts').querySelectorAll('button').forEach(b=>b.disabled=busy);
  }
@@ -4142,18 +4320,19 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
  async function send(question,topic){
   question=String(question||'').trim();if(!question||busy)return;
   window.FutureSpeechInput?.stop();draft='';$('groupInput').value='';resize();
-  const selected=[...members],mine=++epoch,deadline=Date.now()+55000;busy=true;unread=false;
-  const scopes=selected.map(id=>C.scope(id,question));append({role:'user',text:question,blocked:scopes.some(s=>!s.allowed),round:mine});
+  const chosen=K.route(question,members,entries),selected=chosen.ids.filter(id=>members.includes(id)),mine=++epoch,deadline=Date.now()+55000;responders=selected;busy=true;unread=false;
+  const scopes=selected.map(id=>C.scope(id,question,K.history(id,entries,epoch)));append({responders:[...selected],addressed:chosen.explicit,role:'user',text:question,blocked:scopes.some(s=>!s.allowed),round:mine});
+  if(chosen.missing?.length){append({role:'system',kind:'unavailable',text:chosen.missing.map(id=>people.get(id).name).join(' and ')+(chosen.missing.length===1?' is':' are')+' not selected in this group. Add them above, then ask again.',sources:[],round:mine});busy=false;render();return;}
   const blocked=scopes.find(s=>!s.allowed);
   if(blocked){append({role:'system',...blocked.reply,round:mine});busy=false;render();return;}
   header();status();let useModel=!topic;
   for(const id of selected){
    if(mine!==epoch)return;typing=id;renderMessages();status();let reply=null;
-   const fixed=C.scope(id,question).reply;
+   const fixed=K.plan(id,question)||C.scope(id,question,K.history(id,entries,epoch)).reply;
    if(fixed)reply={...fixed,text:compact(fixed.text,question)||fixed.text};
    else if(useModel&&window.FuturePersonaRuntime.status().state==='ready'&&!window.FutureApp.hasIndividualReplies()&&Date.now()<deadline){
     const ctx=context(id,question),text=await localReply(ctx,mine,deadline);if(mine!==epoch)return;if(!text)useModel=false;
-    const checked=text&&C.finish(id,question,text,ctx),short=checked&&compact(checked.text,question);
+    const valid=text&&K.validate(id,question,text,{generated:true}).ok,checked=valid&&C.finish(id,question,text,ctx),short=checked&&compact(checked.text,question,ctx.maxWords,ctx.maxSentences);
     if(checked&&short)reply={...checked,text:short};
    }
    if(!reply)reply=prepared(id,question,topic==='tracking'?'tech':topic==='community'?'third':topic==='home'?'home':null);
@@ -4165,7 +4344,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
  function cancel(show=true){const was=busy;epoch++;busy=false;typing=null;if(usingModel)window.FuturePersonaRuntime.cancel();usingModel=false;if(show&&was)append({role:'system',kind:'unavailable',text:'Replies stopped. You can ask another question.',sources:[]});render();}
  function open(){window.FutureSpeechInput?.stop();document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==dialog)d.close();});unread=false;render();$('groupInput').value=draft;resize();if(!dialog.open)dialog.showModal();resize();$('groupInput').focus({preventScroll:true});$('groupMessages').scrollTop=$('groupMessages').scrollHeight;if(window.FuturePersonaRuntime.status().state==='idle')window.FuturePersonaRuntime.load().catch(()=>{});}
  function close(){window.FutureSpeechInput?.stop();if(dialog.open)dialog.close();}
- function reset(){cancel(false);entries=[];draft='';members=[...ids];unread=false;$('groupInput').value='';close();render();}
+ function reset(){cancel(false);entries=[];draft='';responders=[];members=[...ids];unread=false;$('groupInput').value='';close();render();}
  function restore(value){members=Array.isArray(value?.members)?[...new Set(value.members.filter(id=>ids.includes(id)))]:[...ids];if(members.length<2)members=[...ids];}
  $('groupPrompts').innerHTML=questions.map(([id,q,label])=>`<button type="button" data-group-prompt="${id}">${U.esc(label)}</button>`).join('');
  dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.groupMember&&!busy){const id=b.dataset.groupMember;if(members.includes(id)){if(members.length<=2){$('groupModelStatus').textContent='Keep at least two people in the conversation.';return;}members=members.filter(x=>x!==id);}else members.push(id);render();dialog.querySelector('[data-group-member="'+id+'"]')?.focus({preventScroll:true});}else if(b.dataset.groupPrompt){const item=questions.find(q=>q[0]===b.dataset.groupPrompt);void send(item[1],item[0]);}else if(b.hasAttribute('data-group-close'))close();else if(b.hasAttribute('data-group-cancel'))cancel();else if(b.hasAttribute('data-group-clear')){cancel(false);entries=[];draft='';$('groupInput').value='';render();}});
@@ -4174,7 +4353,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
  $('groupInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!window.FutureIntro?.usesTapEntry?.()){e.preventDefault();if(!busy)$('groupForm').requestSubmit();}});
  dialog.addEventListener('close',()=>{draft=$('groupInput').value;window.FutureSpeechInput?.stop();});
  window.addEventListener('resize',()=>{if(dialog.open)resize();});window.addEventListener('persona-runtime-status',()=>{if(dialog.open)status();});window.addEventListener('pagehide',()=>cancel(false));
- window.FutureGroupChat={open,close,reset,restore,send,cancel,pending:()=>busy,isUsingModel:()=>usingModel,visible:()=>dialog.open,unread:()=>unread,state:()=>({members:[...members],pending:busy,messages:entries.map(e=>({...e}))}),compact,context,prepared};
+ window.FutureGroupChat={open,close,reset,restore,send,cancel,pending:()=>busy,isUsingModel:()=>usingModel,visible:()=>dialog.open,unread:()=>unread,state:()=>({members:[...members],responders:[...responders],pending:busy,messages:entries.map(e=>({...e}))}),compact,context,prepared};
 })();
 
 </script>
@@ -4450,7 +4629,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   function attachMap(){drawGraph();observer?.disconnect();observer=new ResizeObserver(()=>{drawGraph();window.FutureTour?.refresh();});observer.observe($('graphViewport'));const v=$('graphViewport');v.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:graphTransform.x,ty:graphTransform.y,moved:false};v.setPointerCapture(e.pointerId);});v.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;graphTransform.x=drag.tx+dx;graphTransform.y=drag.ty+dy;transformGraph();});const stop=()=>{if(drag?.moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,0);}drag=null;};v.addEventListener('pointerup',stop);v.addEventListener('pointercancel',stop);v.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();const r=v.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.005),e.clientX-r.left,e.clientY-r.top);}}, {passive:false});v.addEventListener('keydown',e=>{if(e.target!==v)return;if(e.key==='0')fitGraph();else if(e.key==='+'||e.key==='=')zoom(1.2);else if(e.key==='-')zoom(.8);else if(/^Arrow/.test(e.key)){e.preventDefault();graphTransform.x+=e.key==='ArrowLeft'?35:e.key==='ArrowRight'?-35:0;graphTransform.y+=e.key==='ArrowUp'?35:e.key==='ArrowDown'?-35:0;transformGraph();}});}
   function miniMap(id){const g=G.profile(id);return `<section class="profile-mini-map"><header><div><h2>${people.get(id).name}’s Connections</h2><p>Choose A Person, Theme, Activity, Or Technology.</p></div><button type="button" data-back-map="${id}" class="outline-button">Back To World Map</button></header><div class="mini-map-frame"><div class="mini-map-world" style="width:${g.width}px;height:${g.height}px"><svg class="edges" viewBox="0 0 ${g.width} ${g.height}" aria-hidden="true">${edgeHTML(g,id)}</svg>${g.nodes.map(n=>nodeButton(n,g.positions.get(n.id),true,id)).join('')}</div></div></section>`;}
   function fitMini(){const f=document.querySelector('.mini-map-frame'),g=document.querySelector('.mini-map-world');if(f&&g){const scale=f.clientWidth/520;g.style.transform=`scale(${scale})`;f.style.height=600*scale+'px';}}
-  function renderProfile(){const p=people.get(state.profile);return `<section class="profile-page ambient"><div class="profile-inner"><div class="profile-tools"><span class="eyebrow">FIVE PEOPLE. ONE SHARED FUTURE.</span><div><button type="button" class="outline-button" data-compare-people>Compare People ⇄</button><button type="button" class="outline-button" data-chat="group">Group Chat ↗</button></div></div><nav class="person-selector" aria-label="Choose a person">${W.characters.map(person=>`<button type="button" data-person="${person.id}" aria-pressed="${person.id===p.id}">${portrait(person.id)}<span>${person.name}</span></button>`).join('')}</nav><header class="profile-scene"><div class="profile-introduction"><span class="eyebrow">${p.age} / ${esc(p.ethnicity)} / ${p.gender}</span><h1 id="mainTitle" tabindex="-1">${p.name}</h1><p>${esc(U.titleCase(p.role))}</p><span class="profile-setting">${esc(U.titleCase(p.setting))}</span><p class="profile-greeting">${esc(E.profiles[p.id].summary)}</p><p class="profile-ask">${esc(E.profiles[p.id].askAbout)}</p><button type="button" data-chat="${p.id}" class="primary-button">CHAT WITH ${p.name.toUpperCase()} ↗</button></div><!-- Future scene idea: ${esc(p.setting)}. A scene from ${p.name}’s everyday life. --><div class="profile-figure">${portrait(p.id)}</div></header><div class="profile-information"><aside class="profile-map-column">${miniMap(p.id)}</aside><div class="profile-life-grid">${sectionKeys.map((key,i)=>`<article class="life-area" data-life-area="${key}"><span class="eyebrow">0${i+1} / ${esc(U.sections[key])}</span><h2>${sectionTitles[key]}</h2>${copy(p.sections[key])}</article>`).join('')}</div></div></div></section>`;}
+  function renderProfile(){const p=people.get(state.profile);return `<section class="profile-page ambient"><div class="profile-inner"><div class="profile-tools"><div><button type="button" class="outline-button" data-compare-people>Compare People ⇄</button><button type="button" class="outline-button" data-chat="group">Group Chat ↗</button></div></div><nav class="person-selector" aria-label="Choose a person">${W.characters.map(person=>`<button type="button" data-person="${person.id}" aria-pressed="${person.id===p.id}">${portrait(person.id)}<span>${person.name}</span></button>`).join('')}</nav><header class="profile-scene"><div class="profile-introduction"><span class="eyebrow">${p.age} / ${esc(p.ethnicity)} / ${p.gender}</span><h1 id="mainTitle" tabindex="-1">${p.name}</h1><p>${esc(U.titleCase(p.role))}</p><span class="profile-setting">${esc(U.titleCase(p.setting))}</span><p class="profile-greeting">${esc(E.profiles[p.id].summary)}</p><p class="profile-ask">${esc(E.profiles[p.id].askAbout)}</p><button type="button" data-chat="${p.id}" class="primary-button">CHAT WITH ${p.name.toUpperCase()} ↗</button></div><!-- Future scene idea: ${esc(p.setting)}. A scene from ${p.name}’s everyday life. --><div class="profile-figure">${portrait(p.id)}</div></header><div class="profile-information"><aside class="profile-map-column">${miniMap(p.id)}</aside><div class="profile-life-grid">${sectionKeys.map((key,i)=>`<article class="life-area" data-life-area="${key}"><span class="eyebrow">0${i+1} / ${esc(U.sections[key])}</span><h2>${sectionTitles[key]}</h2>${copy(p.sections[key])}</article>`).join('')}</div></div></div></section>`;}
   function renderTechnology(){return `<section class="technology-page ambient"><div class="page-inner"><header class="page-heading"><span class="eyebrow">2048 / EVERYDAY OBJECTS</span><h1 id="mainTitle" tabindex="-1">Learn the Technology</h1><p>What the technology does, and what it changes for the people who use it.</p></header><div class="artifact-grid">${W.artifacts.map(a=>`<article class="artifact-card"><div class="artifact-image" aria-hidden="true">${U.artwork(iconFor(a.id),"artifact-illustration")}${scene(a.scene)}</div><div><h2>${esc(a.title)}</h2>${copy(a.text)}${connectionPeople(a.id,true)}</div></article>`).join('')}</div><section class="event-callout"><span class="eyebrow">KEEP EXPLORING 2048</span><h2>Learn About Additional Worlds, People, and Technologies of 2048</h2><p>Explore the sprint primer, First Signal, and New DAi 2048 magazine.</p><a href="#/about" data-route="about" class="primary-button">About the Event</a></section></div></section>`;}
 
   function renderAbout(){
@@ -4572,8 +4751,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     $('chatDialog').classList.toggle('is-world-chat',isWorld);
     $('chatDialog').classList.toggle('is-prepared-only',!supportsAI());
     $('chatDialog').querySelector('.chat-footnote').textContent=supportsAI()?aiFootnote:'Prepared replies from the 2048 stories. Local AI needs a browser with WebAssembly and Worker support.';
-    const chatLabel=supportsAI()?(isWorld?'FICTIONAL WORLD / AI GUIDE':'FICTIONAL PERSON / AI PORTRAYAL'):'FICTIONAL WORLD / PREPARED TOPICS';
-    $('chatHeader').innerHTML=`<div class="chat-identity"><span class="chat-avatar">${isWorld?icon('network'):portrait(id)}</span><div><span class="eyebrow">${chatLabel}</span><h2 id="chatTitle">${p.name}</h2><p class="chat-character-role">${esc(p.role)}${isWorld?'':`<br>${p.age} · ${esc(p.setting)}`}</p></div><button type="button" data-close-chat class="close-button" aria-label="Close chat">×</button></div><nav class="chat-people" aria-label="Choose a conversation">${cast.map(person=>`<button type="button" data-chat-switch="${person.id}" aria-pressed="${person.id===id}"><span>${person.id==='world'?'2048':person.name}<small class="chat-person-status" hidden></small></span></button>`).join('')}</nav>${isWorld?`<div class="world-chat-lenses"><label>World theme<select id="worldChatTheme"><option value="all">The whole world</option>${W.themes.map(t=>`<option value="${t.id}" ${worldChatTheme===t.id?'selected':''}>${esc(E.themes[t.id].title)}</option>`).join('')}</select></label><label>Focus lens<select id="worldChatFocus"><option value="all">Follow my question</option>${window.FutureKnowledge.data.focusAreas.map(f=>`<option value="${f.id}" ${worldChatFocus===f.id?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label></div>`:''}`;
+    $('chatHeader').innerHTML=`<div class="chat-identity"><span class="chat-avatar">${isWorld?icon('network'):portrait(id)}</span><div><h2 id="chatTitle">${p.name}</h2><p class="chat-character-role">${esc(p.role)}${isWorld?'':`<br>${p.age} · ${esc(p.setting)}`}</p></div><button type="button" data-close-chat class="close-button" aria-label="Close chat">×</button></div><nav class="chat-people" aria-label="Choose a conversation">${cast.map(person=>`<button type="button" data-chat-switch="${person.id}" aria-pressed="${person.id===id}"><span>${person.id==='world'?'2048':person.name}<small class="chat-person-status" hidden></small></span></button>`).join('')}</nav>${isWorld?`<div class="world-chat-lenses"><label>World theme<select id="worldChatTheme"><option value="all">The whole world</option>${W.themes.map(t=>`<option value="${t.id}" ${worldChatTheme===t.id?'selected':''}>${esc(E.themes[t.id].title)}</option>`).join('')}</select></label><label>Focus lens<select id="worldChatFocus"><option value="all">Follow my question</option>${window.FutureKnowledge.data.focusAreas.map(f=>`<option value="${f.id}" ${worldChatFocus===f.id?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label></div>`:''}`;
     const entries=chats.get(id)||[];
     const intro=supportsAI()?(isWorld?'Ask how life, work, health, and community fit together in this imagined future. I can compare people and themes, using the World Truths and supporting research.':window.FutureChatReplies[id].intro):(isWorld?'Choose a topic below to explore this world through the World Truths and supporting research.':window.FutureChatReplies[id].intro);
     $('chatMessages').innerHTML=`<div class="chat-intro"><p>${esc(intro)}</p></div>`+entries.map(messageHTML).join('');
@@ -4761,56 +4939,41 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
 (function () {
   'use strict';
   const video = document.getElementById('idleVideo');
-  const resume = document.getElementById('resumeBackground');
   const root = document.getElementById('futureIntro');
-  if (!video || !resume || !root) return;
+  if (!video || !root) return;
   const portraitViewport = window.matchMedia('(max-aspect-ratio: 1/1)');
-
-  let wanted = false, blocked = false, pending = null, attempt = 0, manuallyStarted=false;
-  let watchdog = 0, retryTimer = 0, userPaused = false, sourceChanging = false;
-  let lastPosition = 0, lastProgress = performance.now();
+  let wanted = false, blocked = false, mediaFailed = false, pending = null, attempt = 0;
+  let watchdog = 0, retryTimer = 0, manuallyStarted = false;
   const active = () => wanted && !document.hidden && !root.hidden;
 
-  // Configure before the first scripted play request. Never unmute a
-  // background video or enter fullscreen. A separate gesture control remains
-  // reachable when Safari or a visitor's media policy blocks autoplay.
-  video.muted = true;
-  video.defaultMuted = true;
-  video.autoplay = true;
-  video.loop = true;
-  video.playsInline = true;
-  function updateControls() {
-    const tap = window.FutureKiosk?.active() || matchMedia('(max-width:700px)').matches || (matchMedia('(pointer:coarse)').matches && innerWidth <= 1100);
-    video.controls = !tap;video.tabIndex = tap ? -1 : 0;
-    video.setAttribute('aria-hidden', tap ? 'true' : 'false');video.setAttribute('aria-label','2048 introduction video');
-    root.classList.toggle('has-desktop-video',!tap);
+  function configure() {
+    // This is a silent background, with no native controls or extra play UI.
+    // Set the autoplay properties before assigning or changing the source.
+    video.controls = false;
+    video.removeAttribute('controls');
+    video.tabIndex = -1;
+    video.setAttribute('aria-hidden', 'true');
+    video.removeAttribute('aria-label');
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    for (const attr of ['muted', 'autoplay', 'loop', 'playsinline', 'webkit-playsinline', 'disablepictureinpicture', 'disableremoteplayback']) video.setAttribute(attr, '');
   }
-  updateControls();
-  video.disablePictureInPicture = true;
-  video.setAttribute('muted', '');
-  video.setAttribute('autoplay', '');
-  video.setAttribute('playsinline', '');
-  video.setAttribute('webkit-playsinline', '');
-  function showResume(show) { resume.hidden = !show || !active();resume.setAttribute('aria-label','Play intro video'); }
+  configure();
 
   function updateSource() {
     const portrait = portraitViewport.matches && video.dataset.portraitSrc;
     const source = portrait ? video.dataset.portraitSrc : video.dataset.src;
     if (!source || video.getAttribute('src') === source) return;
-
-    // Change only when the browser crosses the square aspect ratio. Resizing
-    // within the same layout keeps the current clip playing without a reload.
-    // Cancel old play promises before loading the newly selected video.
     attempt++;
     pending = null;
-    blocked = false;
-    userPaused = false;
-    window.clearTimeout(retryTimer);
+    blocked = mediaFailed = false;
+    clearTimeout(retryTimer);
     retryTimer = 0;
-    lastPosition = 0;
-    lastProgress = performance.now();
-    showResume(false);
-    sourceChanging = true;
     video.pause();
     video.poster = (portrait ? video.dataset.portraitPoster : video.dataset.poster) || '';
     video.src = source;
@@ -4818,156 +4981,112 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   }
 
   function play(gesture = false, force = false) {
-    if (!active() || ((blocked || userPaused) && !gesture)) return;
-    // Media-ready events often arrive together. Keep a single automatic
-    // request in flight; a real user click can supersede a blocked request.
+    if (!active() || ((blocked || mediaFailed) && !gesture)) return;
+    // Buffering events may arrive together. Keep one automatic play request
+    // in flight, while allowing a real background click to retry a policy block.
     if (pending && !gesture) return;
     if (!force && !video.paused && !video.ended) return;
     const token = ++attempt;
-    if (gesture) { blocked = false; userPaused = false; }
+    if (gesture) blocked = mediaFailed = false;
     const failed = error => {
       if (token !== attempt) return;
       pending = null;
       if (!active()) return;
       blocked = error?.name === 'NotAllowedError';
+      mediaFailed = error?.name === 'NotSupportedError';
       if (error?.name === 'AbortError') scheduleRetry();
-      else showResume(true);
     };
     try {
       const result = video.play();
       if (result && typeof result.then === 'function') {
         pending = result;
         result.then(() => {
-          if (!active()) { video.pause(); return; }
           if (token !== attempt) return;
           pending = null;
-          blocked = false;
-          lastProgress = performance.now();
-          showResume(false);
+          if (!active()) { video.pause(); return; }
+          blocked = mediaFailed = false;
         }, failed);
-      } else showResume(false);
+      }
     } catch (error) { failed(error); }
   }
 
   function scheduleRetry() {
-    if (!active() || blocked || userPaused || retryTimer) return;
-    retryTimer = window.setTimeout(() => {
-      retryTimer = 0;
-      play();
-    }, 180);
+    if (!active() || blocked || mediaFailed || retryTimer) return;
+    retryTimer = setTimeout(() => { retryTimer = 0; play(); }, 180);
   }
 
   function watch() {
     if (!wanted) return;
     if (active()) {
-      const now = performance.now(), position = Number(video.currentTime) || 0;
-      if (Math.abs(position - lastPosition) > .02) {
-        lastPosition = position;
-        lastProgress = now;
-      }
       if (video.ended) {
         try { video.currentTime = 0; } catch (_) {}
-        lastProgress = now;
         play(false, true);
-      } else if (now - lastProgress > 3000) {
-        // Reveal a gesture control without restarting a buffered or policy-blocked clip.
-        showResume(true);
-      } else if (video.paused && !blocked && !userPaused) {
-        play();
-      }
+      } else if (video.paused && !pending) play();
     }
-    watchdog = window.setTimeout(watch, 750);
+    watchdog = setTimeout(watch, 750);
   }
 
   function show(options = {}) {
     const returning = !wanted;
     wanted = true;
-    blocked = false;
-    updateControls();
+    blocked = mediaFailed = false;
+    configure();
     updateSource();
-    userPaused = false;
-    lastPosition = Number(video.currentTime) || 0;
-    lastProgress = performance.now();
-    if (returning) { manuallyStarted=false; }
-    // Do not seek an initially loading clip. Only rewind on a real return
-    // from the clock/map, after metadata exists.
+    if (returning) manuallyStarted = false;
+    // Rewind on a real return, rather than seeking an initially buffering clip.
     if (options.restart && returning && video.readyState >= 1) {
       try { video.currentTime = 0; } catch (_) {}
     }
-    showResume(true);
     play();
-    window.clearTimeout(watchdog);
-    watchdog = window.setTimeout(watch, 750);
+    clearTimeout(watchdog);
+    watchdog = setTimeout(watch, 750);
   }
 
   function hide() {
     wanted = false;
     attempt++;
     pending = null;
-    window.clearTimeout(watchdog);
-    window.clearTimeout(retryTimer);
+    clearTimeout(watchdog);
+    clearTimeout(retryTimer);
     watchdog = retryTimer = 0;
-    showResume(false);
     video.pause();
   }
 
   function userPlay() {
     if (!active()) return;
-    manuallyStarted=true;userPaused=false;
-    // The call stays directly inside the click handler so a browser that
-    // requires a gesture can authorize it. No timeout or await precedes it.
+    manuallyStarted = true;
     if (video.error) {
       attempt++;
       pending = null;
+      mediaFailed = false;
       video.load();
     }
+    // A background click can satisfy a browser's gesture policy without
+    // introducing another button or changing desktop's explicit entry action.
     play(true, true);
   }
-
-  resume.addEventListener('click', event => { event.stopPropagation(); userPlay(); });
   root.addEventListener('click', event => {
-    if (event.target.closest('#enterFuture,#enterFutureAnywhere,#skipArrival') || (video.controls && event.target === video)) return;
-    userPlay();
+    if (!event.target.closest('#enterFuture,#enterFutureAnywhere,#skipArrival')) userPlay();
   });
-  video.addEventListener('pointerdown',()=>{if(active())manuallyStarted=true;});
-  video.addEventListener('keydown',()=>{if(active())manuallyStarted=true;});
-  video.addEventListener('play',()=>{userPaused=false;});
-  window.addEventListener('resize',updateControls);
-  window.addEventListener('kiosk-layout-change',updateControls);
   function onViewportChange() {
-    // When the intro is hidden, defer loading until the visitor returns.
     if (!active()) return;
     updateSource();
     play();
   }
   if (portraitViewport.addEventListener) portraitViewport.addEventListener('change', onViewportChange);
   else portraitViewport.addListener(onViewportChange);
-  video.addEventListener('loadeddata', () => play());
-  video.addEventListener('loadedmetadata', () => {sourceChanging=false;play();});
-  video.addEventListener('canplay', () => play());
-  video.addEventListener('canplaythrough', () => play());
-  video.addEventListener('pause', () => {
-    if(active() && manuallyStarted && !sourceChanging && !video.ended){userPaused=true;showResume(true);}
-    else scheduleRetry();
-  });
+  for (const name of ['loadeddata', 'loadedmetadata', 'canplay', 'canplaythrough']) video.addEventListener(name, () => play());
+  video.addEventListener('pause', scheduleRetry);
   video.addEventListener('ended', () => {
     if (!active()) return;
     try { video.currentTime = 0; } catch (_) {}
     play(false, true);
   });
-  video.addEventListener('timeupdate', () => {
-    if (active() && Math.abs(video.currentTime - lastPosition) > .02) {
-      lastPosition = video.currentTime;
-      lastProgress = performance.now();
-    }
-  });
   video.addEventListener('playing', () => {
-    if (!active()) { video.pause(); return; }
-    blocked = false;
-    lastProgress = performance.now();
-    showResume(false);
+    blocked = mediaFailed = false;
+    if (!active()) video.pause();
   });
-  video.addEventListener('error', () => {sourceChanging=false;if (active()) showResume(true);});
+  video.addEventListener('error', () => { mediaFailed = true; });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       attempt++;
@@ -4975,15 +5094,14 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
       video.pause();
     } else if (wanted) {
       blocked = false;
-      lastProgress = performance.now();
       updateSource();
       play();
     }
   });
   window.addEventListener('pageshow', () => {
-    if (wanted) { blocked = false; lastProgress = performance.now(); updateSource(); play(); }
+    if (wanted) { blocked = false; updateSource(); play(); }
   });
-  window.FutureIdlePlayer = {show, hide,play:userPlay,state:()=>({wanted,blocked,manuallyStarted,userPaused,controls:video.controls,paused:video.paused,position:video.currentTime,source:video.currentSrc})};
+  window.FutureIdlePlayer = {show, hide, play: userPlay, state: () => ({wanted, blocked, manuallyStarted, controls: video.controls, paused: video.paused, position: video.currentTime, source: video.currentSrc})};
   show();
 })();
 
@@ -5044,9 +5162,9 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   function skip(){cancel();window.FutureIdlePlayer.hide();window.FutureOnboarding?.cancel();root.hidden=true;document.body.classList.remove('intro-active');window.FutureApp.arrive({tour:false});}
   const usesTapEntry=()=>window.FutureKiosk.active()||matchMedia('(max-width:700px)').matches||(matchMedia('(pointer:coarse)').matches&&innerWidth<=1100);
   function updateEntryMode(){const tap=usesTapEntry();root.classList.toggle('uses-tap-entry',tap);$('enterFutureAnywhere').hidden=!tap;$('enterFuture').querySelector('span').textContent=tap?'TAP ANYWHERE TO ENTER THE FUTURE':'ENTER THE FUTURE';}
-  root.addEventListener('click',event=>{if(phase==='idle'&&usesTapEntry()&&!event.target.closest('#skipArrival,#resumeBackground'))begin();},{capture:true});
+  root.addEventListener('click',event=>{if(phase==='idle'&&usesTapEntry()&&!event.target.closest('#skipArrival'))begin();},{capture:true});
   $('enterFuture').addEventListener('click',begin);$('enterFutureAnywhere').addEventListener('click',begin);$('replayIntro').addEventListener('click',reset);$('skipArrival').addEventListener('click',skip);
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase!=='idle'){reset();return;}if(e.key==='Tab'){const buttons=[...root.querySelectorAll('button,video[controls]')].filter(b=>!b.hidden&&b.tabIndex>=0&&b.offsetParent!==null&&!b.closest('[inert]'));if(!buttons.length){e.preventDefault();$('clockHeading').focus();}else{const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&phase!=='idle'){reset();return;}if(e.key==='Tab'){const buttons=[...root.querySelectorAll('button')].filter(b=>!b.hidden&&b.tabIndex>=0&&b.offsetParent!==null&&!b.closest('[inert]'));if(!buttons.length){e.preventDefault();$('clockHeading').focus();}else{const first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&phase==='travelling'){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}});
   window.addEventListener('resize',updateEntryMode);window.addEventListener('kiosk-layout-change',updateEntryMode);updateEntryMode();
   window.FutureIntro={reset,begin,skip,usesTapEntry,state:()=>({phase,index,totalDays:timeline.length,lastShown})};
