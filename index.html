@@ -1117,6 +1117,99 @@ select:not([multiple]):not([size]),select[size="1"]:not([multiple]){padding-bloc
 .profile-tools{justify-content:flex-end}
 
 </style>
+  <style data-source="responsive.css">
+/* Closed dropdown fields gain room; native option-menu styles stay intact. */
+select:not([multiple]):not([size]),select[size="1"]:not([multiple]){padding-block:22px;min-height:66px}
+.is-portrait-kiosk select:not([multiple]):not([size]),.is-portrait-kiosk select[size="1"]:not([multiple]){padding-block:clamp(28px,2.6vw,56px);min-height:clamp(100px,9vw,180px)}
+
+/* Standing-height introduction: center the portrait within the visual row. */
+.is-portrait-kiosk #onboarding:not(.has-cast):not(.has-connection-preview) .onboard-composition{align-items:center;justify-content:center}
+.is-portrait-kiosk #onboarding:not(.has-cast):not(.has-connection-preview) .onboard-person{align-self:center;margin:auto;width:clamp(320px,36vw,680px);height:clamp(320px,36vw,680px);max-width:70%;transform:none}
+.is-portrait-kiosk #onboarding .preview-activity{min-height:clamp(160px,17vw,330px);padding:clamp(12px,1.4vw,28px)}
+.is-portrait-kiosk #onboarding .preview-activity-content{flex-direction:column;gap:clamp(12px,1.5vw,30px)}
+.is-portrait-kiosk #onboarding .preview-activity-content .solid-icon{width:clamp(42px,5vw,100px);height:clamp(42px,5vw,100px)}
+.is-portrait-kiosk #onboarding .preview-activity-content strong{font-size:clamp(22px,2.2vw,44px);line-height:1.25;text-align:center}
+
+.mobile-menu-button,.conversation-picker{display:none}
+.mobile-nav-dialog{width:min(520px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:12px auto;padding:0;border:1px solid #56859b;border-radius:7px;background:#141d30;color:var(--white);overflow:auto;overscroll-behavior:contain}
+.mobile-nav-dialog::backdrop{background:#070b20bd;backdrop-filter:blur(6px)}
+.mobile-nav-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-bottom:1px solid var(--line)}
+.mobile-nav-dialog h2{font:700 25px/1.2 var(--mono);margin:0}
+.mobile-nav-dialog h2:focus,.group-chat-dialog h2:focus,.chat-dialog h2:focus{outline:none}
+.mobile-nav-dialog .close-button{position:static;width:46px;height:46px;flex:none}
+#mobileNavLinks{display:grid;padding:12px;gap:6px}
+#mobileNavLinks button,.mobile-menu-tools>button,.mobile-menu-tools summary,.mobile-menu-tools details button{width:100%;min-height:54px;text-align:left;padding:15px;font:15px/1.5 var(--mono);border:1px solid transparent;border-radius:3px;color:var(--white)}
+#mobileNavLinks button[aria-current=page]{border-color:var(--cyan);background:#00b5e712;color:#aeeeff}
+.mobile-menu-tools{padding:0 12px 14px;border-top:1px solid var(--line)}
+.mobile-menu-tools>button{margin-top:10px;border-color:#77bfd666}
+.mobile-menu-tools summary{cursor:pointer;list-style:revert}
+.mobile-menu-tools details>div{padding-left:12px}
+.mobile-nav-dialog :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+#groupMembersDetails>summary{display:none}
+.chat-suggestions{flex:none}
+.chat-suggestions>summary,.world-chat-options>summary{display:none}
+.conversation-picker{color:#afc7d9;font:12px/1.5 var(--mono);gap:7px;margin-top:14px}
+.conversation-picker select{width:100%;min-width:0;color-scheme:dark;background:#17263a;border:1px solid #6586a1;border-radius:4px;color:var(--white);padding-inline:14px;font:16px/1.4 var(--sans)}
+
+@media(max-width:1000px){
+ :root:not(.is-portrait-kiosk){--header-h:82px}
+ :root:not(.is-portrait-kiosk) .hub-header{height:var(--header-h);grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:1fr;gap:14px;padding:12px 16px;align-items:center}
+ :root:not(.is-portrait-kiosk) .hub-header .brand img{width:88px}
+ :root:not(.is-portrait-kiosk) .hub-header>nav{display:none}
+ :root:not(.is-portrait-kiosk) .header-tools{grid-column:2;grid-row:1;justify-self:end}
+ :root:not(.is-portrait-kiosk) .header-tools>button,:root:not(.is-portrait-kiosk) .header-help{display:none}
+ :root:not(.is-portrait-kiosk) .hub-header .header-year{font-size:29px}
+ :root:not(.is-portrait-kiosk) .mobile-menu-button{grid-column:3;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #85b9cf77;border-radius:4px;min-height:48px;padding:10px 12px;font:13px/1.3 var(--mono);color:var(--white)}
+ .mobile-menu-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+ :root:not(.is-portrait-kiosk) .chat-people{display:none}
+ :root:not(.is-portrait-kiosk) .conversation-picker{display:grid}
+ :root:not(.is-portrait-kiosk) .chat-identity{min-height:76px;gap:12px;padding-right:36px}
+ :root:not(.is-portrait-kiosk) .chat-dialog .chat-avatar{width:64px;height:76px}
+ :root:not(.is-portrait-kiosk) .chat-dialog h2{font-size:24px;overflow-wrap:anywhere}
+ :root:not(.is-portrait-kiosk) .chat-character-role{font-size:10px;margin-top:6px}
+ :root:not(.is-portrait-kiosk) .chat-dialog.is-world-chat .chat-avatar{width:52px;height:58px}
+ :root:not(.is-portrait-kiosk) .chat-dialog.is-world-chat .chat-identity{min-height:62px}
+ :root:not(.is-portrait-kiosk) .chat-suggestions>summary,:root:not(.is-portrait-kiosk) .world-chat-options>summary{display:list-item;cursor:pointer;padding:14px 15px;min-height:48px;font:12px/1.5 var(--mono);color:#b6d8e9}
+ :root:not(.is-portrait-kiosk) .chat-suggestions>summary{border-top:1px solid var(--line)}
+ :root:not(.is-portrait-kiosk) .world-chat-options{margin-top:10px}
+ :root:not(.is-portrait-kiosk) .world-chat-options>summary{padding:10px 0;min-height:40px}
+ :root:not(.is-portrait-kiosk) .world-chat-lenses{margin-top:6px}
+ :root:not(.is-portrait-kiosk) .chat-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px;overflow-y:auto}
+ :root:not(.is-portrait-kiosk) .chat-chips button{min-height:40px;white-space:normal}
+ :root:not(.is-portrait-kiosk) .person-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:9px}
+ :root:not(.is-portrait-kiosk) .person-selector>button{min-width:0;max-width:100%;width:100%;min-height:72px;padding:10px;font-size:14px;gap:10px;justify-content:flex-start}
+ :root:not(.is-portrait-kiosk) .person-selector .portrait-art{width:43px;height:48px;flex:none}
+ :root:not(.is-portrait-kiosk) .map-main.is-list-view .map-center{height:auto;min-height:0}
+ :root:not(.is-portrait-kiosk) .map-main.is-list-view .map-canvas-wrap{min-height:0;flex:none;overflow:visible}
+ :root:not(.is-portrait-kiosk) .graph-list{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;padding:16px;gap:12px}
+ :root:not(.is-portrait-kiosk) .graph-list h2{font:700 19px/1.4 var(--mono);margin:18px 0 2px}
+ :root:not(.is-portrait-kiosk) .graph-list>button{min-width:0;width:100%;min-height:102px;display:flex;align-items:center;gap:17px;padding:16px;text-align:left}
+ :root:not(.is-portrait-kiosk) .graph-list>button>.portrait-art{width:68px;height:72px;flex:none}
+ :root:not(.is-portrait-kiosk) .graph-list>button>.solid-icon{width:54px;height:54px;flex:none}
+ :root:not(.is-portrait-kiosk) .graph-list>button>span:last-child{min-width:0;flex:1}
+ :root:not(.is-portrait-kiosk) .graph-list>button strong{font-size:18px;line-height:1.4}
+ :root:not(.is-portrait-kiosk) .graph-list>button small{font-size:14px;line-height:1.5;margin-top:6px}
+ :root:not(.is-portrait-kiosk) #themeNotes{display:none}
+ :root:not(.is-portrait-kiosk) .map-return{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#162539;padding:12px 18px;border-bottom:1px solid #6ab9d35c}
+ :root:not(.is-portrait-kiosk) .map-return button{min-height:48px;padding:10px 13px;border:1px solid #7bcdeb88;color:#b8edff;font:700 15px/1.4 var(--sans)}
+ :root:not(.is-portrait-kiosk) .map-return>span{font-size:12px;color:#afc6da}
+ :root:not(.is-portrait-kiosk) .theme-person-notes{margin-block:20px;font:15px/1.6 var(--sans)}
+ :root:not(.is-portrait-kiosk) .theme-person-notes summary{padding-block:12px;color:#b7e8f8;cursor:pointer}
+ :root:not(.is-portrait-kiosk) .theme-person-notes article{padding-block:14px;border-top:1px solid var(--line)}
+ :root:not(.is-portrait-kiosk) .group-participants{padding:8px 14px}
+ :root:not(.is-portrait-kiosk) .group-participants>.eyebrow{display:none}
+ :root:not(.is-portrait-kiosk) #groupMembersDetails>summary{display:list-item;cursor:pointer;padding:16px 10px;min-height:52px;font:14px/1.4 var(--mono);color:#b6d8e9}
+ :root:not(.is-portrait-kiosk) #groupMembers{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px 0 10px}
+ :root:not(.is-portrait-kiosk) #groupMembers button{flex-direction:row;justify-content:flex-start;gap:9px;min-height:58px;padding:8px 10px;font-size:13px}
+ :root:not(.is-portrait-kiosk) #groupMembers .portrait-art{width:34px;height:37px}
+ :root:not(.is-portrait-kiosk) #groupMembers i{position:static;margin-left:auto;font-size:13px}
+}
+@media(max-width:1000px) and (max-height:620px){
+ :root:not(.is-portrait-kiosk) .chat-dialog,:root:not(.is-portrait-kiosk) .group-chat-dialog{overflow-y:auto}
+ :root:not(.is-portrait-kiosk) .chat-messages,:root:not(.is-portrait-kiosk) .group-messages{flex:none;min-height:160px;max-height:50dvh}
+}
+
+</style>
 </head>
 <body class="intro-active">
   <a class="skip" href="#mainTitle" tabindex="-1">Skip to content</a>
@@ -1154,13 +1247,15 @@ select:not([multiple]):not([size]),select[size="1"]:not([multiple]){padding-bloc
         <h3>EXPLORE THE WORLD</h3><button type="button" data-truths>Read the World Truths</button><button type="button" data-clear-map>Clear map selections</button>
         <h3>CHAT &amp; SUPPORT</h3><button type="button" data-chat-help>Chatting with AI</button><button type="button" data-browser-help>Browser options</button><button type="button" data-ai-details>AI &amp; privacy</button>
       </div></details><div class="header-year" aria-label="2048"><span>20</span><span>48</span></div></div>
+      <button type="button" id="mobileMenuButton" class="mobile-menu-button" aria-haspopup="dialog" aria-controls="mobileNavDialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
     </header>
     <main id="mainView" tabindex="-1"></main>
   </div>
-  <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatTitle"><header id="chatHeader"></header><div id="chatRuntime" class="chat-runtime"></div><section id="chatReminder" class="chat-reminder" role="status" hidden><p id="chatReminderText"></p><button type="button" data-dismiss-reminder aria-label="Dismiss break reminder">×</button></section><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div><div id="chatChips" class="chat-chips"></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a question about this character's future</label><textarea id="chatInput" maxlength="1600" rows="1" placeholder="Ask about everyday life…" autocomplete="off" aria-describedby="chatInputHint chatInputCount" enterkeyhint="send"></textarea><button type="button" id="chatMic" class="chat-mic" aria-pressed="false" aria-label="Dictate a question" aria-describedby="chatVoiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-5-3H5a7 7 0 0 0 6 6.93V21H8v2h8v-2h-3v-2.07A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0Z"/></svg><span>Tap to speak</span></button><button type="submit" class="primary-button" aria-label="Send question">↑</button></form><div class="chat-compose-meta"><span id="chatInputHint">Enter to send · Shift+Enter for a new line</span><output id="chatInputCount" for="chatInput" aria-live="off">0 / 1600</output></div><p id="chatVoiceStatus" class="chat-voice-note" role="status" aria-live="polite"></p><p class="chat-footnote">Fictional AI conversation, not a human or a healthcare service. Replies can be wrong. Avoid personal or sensitive information. AI runs locally in this browser. Public model files may be cached on this device; chat messages stay in this tab and clear when the visit resets. Imagined replies are red. Visit resets clear chats.</p></dialog>
+  <dialog id="mobileNavDialog" class="mobile-nav-dialog" aria-labelledby="mobileNavTitle"><header><h2 id="mobileNavTitle" tabindex="-1">Explore 2048</h2><button type="button" class="close-button" data-close-mobile-menu aria-label="Close menu">×</button></header><nav id="mobileNavLinks" aria-label="Main navigation"></nav><div class="mobile-menu-tools"><button type="button" data-world-chat="all">Ask About 2048 ↗</button><details><summary>Help &amp; controls</summary><div><button type="button" data-leo-intro>Meet Leo &amp; the world</button><button type="button" data-ui-tour>Learn the controls</button><button type="button" data-truths>World Truths</button><button type="button" data-chat-help>Chatting with AI</button><button type="button" data-browser-help>Browser options</button><button type="button" data-ai-details>AI &amp; privacy</button><button type="button" data-replay-arrival>Replay the arrival</button></div></details></div></dialog>
+  <dialog id="chatDialog" class="chat-dialog" aria-labelledby="chatTitle"><header id="chatHeader"></header><div id="chatRuntime" class="chat-runtime"></div><section id="chatReminder" class="chat-reminder" role="status" hidden><p id="chatReminderText"></p><button type="button" data-dismiss-reminder aria-label="Dismiss break reminder">×</button></section><div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div><details id="chatSuggestions" class="chat-suggestions" open><summary>Topics &amp; conversation controls</summary><div id="chatChips" class="chat-chips"></div></details><form id="chatForm"><label class="sr-only" for="chatInput">Ask a question about this character's future</label><textarea id="chatInput" maxlength="1600" rows="1" placeholder="Ask about everyday life…" autocomplete="off" aria-describedby="chatInputHint chatInputCount" enterkeyhint="send"></textarea><button type="button" id="chatMic" class="chat-mic" aria-pressed="false" aria-label="Dictate a question" aria-describedby="chatVoiceStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Zm-5-3H5a7 7 0 0 0 6 6.93V21H8v2h8v-2h-3v-2.07A7 7 0 0 0 19 12h-2a5 5 0 0 1-10 0Z"/></svg><span>Tap to speak</span></button><button type="submit" class="primary-button" aria-label="Send question">↑</button></form><div class="chat-compose-meta"><span id="chatInputHint">Enter to send · Shift+Enter for a new line</span><output id="chatInputCount" for="chatInput" aria-live="off">0 / 1600</output></div><p id="chatVoiceStatus" class="chat-voice-note" role="status" aria-live="polite"></p><p class="chat-footnote">Fictional AI conversation, not a human or a healthcare service. Replies can be wrong. Avoid personal or sensitive information. AI runs locally in this browser. Public model files may be cached on this device; chat messages stay in this tab and clear when the visit resets. Imagined replies are red. Visit resets clear chats.</p></dialog>
   <dialog id="groupChatDialog" class="group-chat-dialog" aria-labelledby="groupChatTitle">
     <header id="groupChatHeader"></header>
-    <div class="group-participants"><span class="eyebrow">IN THIS CHAT</span><div id="groupMembers" aria-label="Choose at least two participants"></div></div>
+    <div class="group-participants"><span class="eyebrow">IN THIS CHAT</span><details id="groupMembersDetails" open><summary id="groupMembersSummary">Group members · 5 selected</summary><div id="groupMembers" aria-label="Choose at least two participants"></div></details></div>
     <div id="groupModelStatus" class="group-model-status" role="status" aria-live="polite"></div>
     <div id="groupMessages" class="group-messages" role="log" aria-label="Group conversation" aria-live="polite" aria-relevant="additions text"></div>
     <footer class="group-compose">
@@ -1196,6 +1291,7 @@ select:not([multiple]):not([size]),select[size="1"]:not([multiple]){padding-bloc
   <dialog id="connectionDialog" class="connection-dialog" aria-labelledby="connectionTitle"><button type="button" data-close-connection class="close-button" aria-label="Close connection">×</button><div id="connectionContent"></div></dialog>
   <div id="siteTour" class="site-tour" hidden><div id="tourSpotlight" class="tour-spotlight"></div><section id="tourCard" class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tourTitle"><header><span id="tourCounter"></span><button type="button" id="closeTour" aria-label="Close navigation tour">×</button></header><span class="tour-speaker">LEO</span><h2 id="tourTitle" class="sr-only" tabindex="-1"></h2><p id="tourText"></p><footer><button type="button" id="previousTour">← BACK</button><button type="button" id="skipTour">SKIP TOUR</button><button type="button" id="nextTour">NEXT →</button></footer></section></div>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+
 
 
 
@@ -3285,7 +3381,25 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   // Topic words select useful context; they never decide whether conversation is allowed.
   const codeRequest=/\b(?:write|generate|make|build|provide|implement|fix|debug|create|output|produce|run|execute)\b[\s\S]{0,120}\b(?:python|javascript|typescript|html|css|sql|code|script|function|algorithm|software program|computer program)\b|\b(?:give|show)\s+(?:me|us)\s+(?:some\s+|a\s+|the\s+)?(?:code|script|function|sql query)\b|\b(?:teach|show)\s+(?:me|us)\s+(?:how to\s+)?(?:code|program|debug|python|javascript|typescript|sql)\b|\bhelp\s+(?:(?:me|us)\s+)?(?:with|write|debug)\s+(?:(?:this|my|a|the)\s+)?(?:python|javascript|typescript|sql|code|script)\b/i;
   const roles={leo:/founder|executive|entrepreneur/i,sophia:/paramedic/i,ken:/Marine|logistics specialist/i,veronica:/student|seventh grader|7th grader/i,catherine:/nurse|retired/i};
-  const toneGuidance='Stay warm, curious and constructive. Discuss a real tension without contempt, invented conflict, despair or a bleak future. Keep each person’s agency and hopes alongside their constraints. It is fine to say I don’t know; do not replace an unknown answer with unrelated hobbies.';
+  const toneGuidance='Stay warm, curious and constructive. Discuss a real tension without contempt, invented conflict, despair or a bleak future. Keep each person’s agency and hopes alongside their constraints. It is fine to say I don’t know; do not replace an unknown answer with unrelated hobbies. The interface identifies you, so do not repeat your name or introduce yourself unless the visitor asks who you are.';
+  function identityRequested(personId,question){
+    const p=byId.get(personId),q=String(question||'');
+    return /\b(?:who are you|what(?:'s|’s| is) your name|introduce yourself|tell me about yourself)\b/i.test(q)||!!p&&new RegExp('\\bwho (?:is|was) '+p.name+'\\b','i').test(q);
+  }
+  function voiceText(personId,question,text){
+    const p=byId.get(personId);let s=String(text||'');if(!p||identityRequested(personId,question))return s;
+    const name=p.name;
+    s=s.replace(new RegExp('^\\s*'+name+'\\s*[:：—-]\\s*','i'),'').replace(new RegExp('^\\s*As '+name+'\\s*,\\s*','i'),'');
+    s=s.replace(new RegExp('\\b(?:I(?:[\'’]m| am)|my name is) '+name+'\\s*,?\\s+(?=(?:a|an|the)\\b)','gi'),'I’m ');
+    s=s.replace(new RegExp('\\bI(?:[\'’]m| am) '+name+'\\s*,?\\s+and\\s+','gi'),'');
+    s=s.replace(new RegExp('(?:\\bAnyway,?\\s*)?\\b(?:I(?:[\'’]m| am)|my name is|this is) '+name+'[.!]\\s*','gi'),'');
+    return s.replace(/\s+([,.!?])/g,'$1').trim();
+  }
+  function repeatedOwnName(personId,question,text){
+    const p=byId.get(personId);if(!p||identityRequested(personId,question))return false;
+    const check=personId==='leo'?String(text).replace(/\bLeo(?:['’]s)? Trucking(?: Company)?\b/gi,''):String(text);
+    return new RegExp('\\b'+p.name+'\\b','i').test(check);
+  }
 
   function exhibitQuestion(question){return /\b(?:future[ -]world[ -]sprint|tang(?: creative)? sprint|the sprint event)\b/i.test(String(question));}
   function exhibitReply(personId,question,history=[]){
@@ -3515,7 +3629,7 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     const p=byId.get(personId);if(!p)return {kind:'unknown',text:'That character is not available.',sources:[]};
     const safe=guard(question,personId);if(safe)return safe;
     const q=String(question||'').trim(),topic=explicitTopic||topicFor(q,previousTopic),r=window.FutureChatReplies[p.id];
-    if(replyBudget(q).maxTokens===40)return {kind:'excerpt',text:'Hi! I’m '+p.name+'. What would you like to explore about life here?',sources:[]};
+    if(replyBudget(q).maxTokens===40)return {kind:'excerpt',text:'Hi! What would you like to explore about life here?',sources:[]};
     if(topic&&r[topic])return {kind:'excerpt',text:r[topic].text,topic,sources:r[topic].sources};
     if(/teeth|toothbrush|brush my|brush your/i.test(q))return {kind:'excerpt',text:'I’d still expect to use a toothbrush. The technology around health has changed, but I wouldn’t assume every ordinary routine needs a futuristic replacement. That’s an imagined everyday detail, rather than part of my established background.',sources:[],topic:null};
     if(/^(good morning|good afternoon|tell me about yourself|who are you|introduce yourself)[?!.\s]*$/i.test(q))return {kind:'excerpt',text:r.intro,sources:[]};
@@ -3675,6 +3789,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
   }
   function finish(personId,question,text,context){
     let clean=String(text||'').replace(/<\|[^>]+\|>/g,'').replace(/[\u2013\u2014]/g,', ').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+    clean=voiceText(personId,question,clean);if(repeatedOwnName(personId,question,clean))return null;
     const seenSentences=new Set();
     clean=clean.split(/\n\s*\n/).map(paragraph=>paragraph.split(/(?<=[.!?])\s+/).filter(sentence=>{
       const key=sentence.trim().toLowerCase();if(key.split(/\s+/).length<8)return true;
@@ -3771,7 +3886,7 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
     const q=String(question||'').trim(),introduction=/^(?:tell me about yourself|who are you|introduce yourself)[?.!\s]*$/i.test(q),greeting=replyBudget(q).maxTokens===40||/^(good morning|good afternoon)[!.\s]*$/i.test(q);
     return {allowed:true,category:greeting?'greeting':introduction?'introduction':'conversation'};
   }
-  window.FutureConversation={anchors:characterAnchors,toneGuidance,isUncertain,replyIssue,exhibitReply,exhibitQuestion,uncertainReply,topicFor,answer,prepared,buildContext,guard,finish,scope,replyBudget,mapGrounding,relationshipReply,personas,isUndefinedDetail:()=>false};
+  window.FutureConversation={anchors:characterAnchors,toneGuidance,voiceText,isUncertain,replyIssue,exhibitReply,exhibitQuestion,uncertainReply,topicFor,answer,prepared,buildContext,guard,finish,scope,replyBudget,mapGrounding,relationshipReply,personas,isUndefinedDetail:()=>false};
   if(typeof module!=='undefined')module.exports=window.FutureConversation;
 })();
 
@@ -4095,6 +4210,57 @@ Basic healthcare is universal. Additional care and freedom from daily tracking d
 })();
 
 </script>
+<script data-source="responsive-ui.js">
+(function(){
+ 'use strict';
+ const W=window.FutureWorld,U=window.WorldUI,$=id=>document.getElementById(id),query=matchMedia('(max-width:1000px)'),menu=$('mobileNavDialog'),toggle=$('mobileMenuButton');
+ const mobile=()=>query.matches&&!window.FutureKiosk.active();
+ const touch=()=>window.FutureKiosk.active()||mobile()||matchMedia('(pointer:coarse)').matches;
+ const preferredView=()=>mobile()?'list':'map';
+ let previousMobile=null,returnFocus=true;
+ function closeMenu(focus=true){returnFocus=focus;if(menu.open)menu.close();toggle.setAttribute('aria-expanded','false');}
+ function openMenu(){
+  if(!mobile())return;
+  const current=window.FutureApp.state().route;
+  $('mobileNavLinks').innerHTML=[...document.querySelectorAll('.hub-header nav [data-route]')].map(b=>`<button type="button" data-route="${b.dataset.route}" aria-current="${current===b.dataset.route?'page':'false'}">${U.esc(b.textContent)}</button>`).join('');
+  returnFocus=true;menu.showModal();toggle.setAttribute('aria-expanded','true');$('mobileNavTitle').focus({preventScroll:true});
+ }
+ function conversationPicker(id,field){
+  const cast=[...(window.FutureExperienceConfig.worldChatEnabled!==false?[{id:'world',name:'2048'}]:[]),...W.characters,{id:'group',name:'Group Chat'}];
+  return `<label class="conversation-picker" for="${field}"><span>Conversation</span><select id="${field}" data-conversation-select>${cast.map(p=>`<option value="${p.id}" data-label="${U.esc(p.name)}"${p.id===id?' selected':''}>${U.esc(p.name)}</option>`).join('')}</select></label>`;
+ }
+ function focusChat(dialog,input){
+  if(!touch()){input.focus({preventScroll:true});return;}
+  // Focusing a control or heading leaves the software keyboard closed.
+  const mic=dialog.querySelector('.chat-mic'),title=dialog.querySelector('h2');
+  const target=window.FutureKiosk.active()&&mic&&!mic.disabled?mic:title;
+  if(target){target.tabIndex=target===title?-1:target.tabIndex;target.focus({preventScroll:true});}
+ }
+ function groupMembers(count){$('groupMembersSummary').textContent='Group members · '+count+' selected';}
+ function prepareGroup(){if(mobile())$('groupMembersDetails').open=false;}
+ function prepareChat(){$('chatSuggestions').open=!mobile();}
+ function pickerStatus(id,status){
+  document.querySelectorAll('[data-conversation-select] option').forEach(o=>{if(o.value===id)o.textContent=o.dataset.label+(status==='replying'?' · replying':status==='queued'?' · queued':status==='unread'?' · reply ready':'');});
+ }
+ function sync(){
+  const next=mobile(),changed=next!==previousMobile;
+  if(!next)closeMenu(false);
+  if(changed){$('chatSuggestions').open=!next;document.querySelectorAll('.world-chat-options').forEach(d=>d.open=!next);$('groupMembersDetails').open=!next;previousMobile=next;window.dispatchEvent(new Event('responsive-layout-change'));}
+ }
+ toggle.addEventListener('click',openMenu);
+ menu.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');if(returnFocus&&mobile())toggle.focus({preventScroll:true});});
+ menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeMenu();}});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-close-mobile-menu'))closeMenu();
+  else if(menu.contains(b)){closeMenu(false);if(b.hasAttribute('data-replay-arrival'))$('replayIntro').click();}
+ });
+ document.addEventListener('change',e=>{if(e.target.matches('[data-conversation-select]'))window.FutureApp.openChat(e.target.value);});
+ query.addEventListener('change',sync);window.addEventListener('kiosk-layout-change',sync);
+ window.FutureResponsive={mobile,touch,preferredView,conversationPicker,focusChat,groupMembers,prepareGroup,prepareChat,pickerStatus,closeMenu};sync();
+})();
+
+</script>
 <script data-source="group-knowledge.js">
 (function(){
  'use strict';
@@ -4331,7 +4497,8 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
   if(nearBottom||!entries.length)box.scrollTop=box.scrollHeight;
  }
  function header(){
-  $('groupChatHeader').innerHTML=`<div class="group-title-row"><div><h2 id="groupChatTitle">Group Chat</h2></div><button type="button" class="close-button" data-group-close aria-label="Close group chat">×</button></div><nav class="chat-people group-conversation-nav" aria-label="Choose a conversation"><button type="button" data-chat-switch="world">2048</button>${W.characters.map(p=>`<button type="button" data-chat-switch="${p.id}">${p.name}</button>`).join('')}<button type="button" aria-pressed="true">Group Chat</button></nav>`;
+  $('groupChatHeader').innerHTML=`<div class="group-title-row"><div><h2 id="groupChatTitle" tabindex="-1">Group Chat</h2></div><button type="button" class="close-button" data-group-close aria-label="Close group chat">×</button></div><nav class="chat-people group-conversation-nav" aria-label="Choose a conversation"><button type="button" data-chat-switch="world">2048</button>${W.characters.map(p=>`<button type="button" data-chat-switch="${p.id}">${p.name}</button>`).join('')}<button type="button" aria-pressed="true">Group Chat</button></nav>${window.FutureResponsive.conversationPicker('group','groupConversationSelect')}`;
+  window.FutureResponsive.groupMembers(members.length);
   $('groupMembers').innerHTML=W.characters.map(p=>`<button type="button" data-group-member="${p.id}" aria-pressed="${members.includes(p.id)}" ${busy?'disabled':''} style="--voice-color:${p.color}">${U.portrait(p.id)}<span>${p.name}</span><i aria-hidden="true">${members.includes(p.id)?'✓':'+'}</i></button>`).join('');
  }
  function status(){
@@ -4355,7 +4522,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
  }
  async function send(question,topic){
   question=String(question||'').trim();if(!question||busy)return;
-  window.FutureSpeechInput?.stop();draft='';$('groupInput').value='';resize();
+  window.FutureResponsive.prepareGroup();window.FutureSpeechInput?.stop();draft='';$('groupInput').value='';resize();
   const chosen=K.route(question,members,entries),selected=chosen.ids.filter(id=>members.includes(id)),mine=++epoch,deadline=Date.now()+55000;responders=selected;busy=true;unread=false;
   const scopes=selected.map(id=>C.scope(id,question,K.history(id,entries,epoch)));append({responders:[...selected],addressed:chosen.explicit,role:'user',text:question,blocked:scopes.some(s=>!s.allowed),round:mine});
   if(chosen.missing?.length){append({role:'system',kind:'unavailable',text:chosen.missing.map(id=>people.get(id).name).join(' and ')+(chosen.missing.length===1?' is':' are')+' not selected in this group. Add them above, then ask again.',sources:[],round:mine});busy=false;render();return;}
@@ -4374,13 +4541,13 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     if(checked&&short)reply={...checked,text:short};
    }
    if(!reply)reply=prepared(id,question,topic==='tracking'?'tech':topic==='community'?'third':topic==='home'?'home':null);
-   if(mine!==epoch)return;append({role:'assistant',person:id,...reply,round:mine});
+   if(mine!==epoch)return;append({role:'assistant',person:id,...reply,text:C.voiceText(id,question,reply.text),round:mine});
    await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion:reduce)').matches?0:260));
   }
   if(mine===epoch){typing=null;busy=false;render();}
  }
  function cancel(show=true){const was=busy;epoch++;busy=false;typing=null;if(usingModel)window.FuturePersonaRuntime.cancel();usingModel=false;if(show&&was)append({role:'system',kind:'unavailable',text:'Replies stopped. You can ask another question.',sources:[]});render();}
- function open(){window.FutureSpeechInput?.stop();document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==dialog)d.close();});unread=false;render();$('groupInput').value=draft;resize();if(!dialog.open)dialog.showModal();resize();$('groupInput').focus({preventScroll:true});$('groupMessages').scrollTop=$('groupMessages').scrollHeight;if(window.FuturePersonaRuntime.status().state==='idle')window.FuturePersonaRuntime.load().catch(()=>{});}
+ function open(){window.FutureSpeechInput?.stop();document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==dialog)d.close();});unread=false;render();$('groupInput').value=draft;resize();window.FutureResponsive.prepareGroup();if(!dialog.open)dialog.showModal();resize();window.FutureResponsive.focusChat(dialog,$('groupInput'));$('groupMessages').scrollTop=$('groupMessages').scrollHeight;if(window.FuturePersonaRuntime.status().state==='idle')window.FuturePersonaRuntime.load().catch(()=>{});}
  function close(){window.FutureSpeechInput?.stop();if(dialog.open)dialog.close();}
  function reset(){cancel(false);entries=[];draft='';responders=[];members=[...ids];unread=false;$('groupInput').value='';close();render();}
  function restore(value){members=Array.isArray(value?.members)?[...new Set(value.members.filter(id=>ids.includes(id)))]:[...ids];if(members.length<2)members=[...ids];}
@@ -4510,10 +4677,10 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
 <script data-source="app.js">
 (function(){
   'use strict';
-  const W=window.FutureWorld,U=window.WorldUI,G=window.FutureConnections,E=window.FuturePresentation,{esc,portrait,copy,scene,icon}=U,$=id=>document.getElementById(id);
+  const W=window.FutureWorld,U=window.WorldUI,G=window.FutureConnections,R=window.FutureResponsive,E=window.FuturePresentation,{esc,portrait,copy,scene,icon}=U,$=id=>document.getElementById(id);
   const people=U.people,themes=new Map(W.themes.map(t=>[t.id,t])),nodeById=G.byId;
   const educationGroups={veronica:'school',sophia:'technical',ken:'associate',leo:'college',catherine:'college'};
-  const state={education:'all',route:'map',theme:'all',setting:'all',income:'all',selected:'leo',profile:'leo',panel:'world',view:'map',activities:true,technology:'all'};
+  const state={education:'all',route:'map',theme:'all',setting:'all',income:'all',selected:'leo',profile:'leo',panel:'world',view:R.preferredView(),activities:true,technology:'all'};
   const sectionKeys=['work','home','health','tech','third'],sectionTitles={work:'Work, Income & Education',home:'Home & Family',health:'Diet & Health',tech:'Technology',third:'Third Spaces'};
   const sceneNodes={trucking:'logistics',vacation:'lakes',volunteer:'care',gardening:'garden',robotics:'care','xr-glasses':'garden',kitchen:'garden',autonomous:'care',wearable:'health',knee:'knee'};
   const chats=new Map(),drafts=new Map();let ready=false,observer=null,graphTransform={scale:1,x:0,y:0},drag=null,ignoreClick=false,chatPerson=null,chatTopic=null,chatBusy=false;
@@ -4552,7 +4719,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Link copied. Paste it into Chrome, Edge or Safari.';}
     catch{const fallback=$('browserHandoff');if(fallback){fallback.hidden=false;fallback.open=true;}if(field.isConnected){field.focus();field.select();}status.textContent='Link selected. Copy it, then paste it into Chrome, Edge or Safari.';}
   }
-  function focusChatAction(){if(!$('chatDialog').open)return;const chips=$('chatChips').querySelector('button'),target=supportsAI()?(window.FutureKiosk.active()?($('chatMic').disabled?chips:$('chatMic')):$('chatInput')):chips;target?.focus({preventScroll:true});}
+  function focusChatAction(){if(!$('chatDialog').open)return;if(R.touch()){R.focusChat($('chatDialog'),$('chatInput'));return;}const chips=$('chatChips').querySelector('button'),target=supportsAI()?(window.FutureKiosk.active()?($('chatMic').disabled?chips:$('chatMic')):$('chatInput')):chips;target?.focus({preventScroll:true});}
   function showBrowserOptions(){showChatHelp();updateScreenLink();$('chatBrowserHelp').open=true;$('chatBrowserHelp').querySelector('summary').focus();}
   function showAIDetails(){if(!$('chatDialog').open)closeDialogs();$('helpMenu').open=false;$('aiDetailsDialog').showModal();$('aiDetailsTitle').focus();}
   function contextSources(ids=[]){
@@ -4575,14 +4742,14 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
   function showTruths(){closeDialogs();$('helpMenu').open=false;$('truthsDialog').showModal();$('truthsTitle').focus();}
   function updateHelpStatus(){const rt=window.FuturePersonaRuntime.status(),times=rt.timings||{};$('helpRuntimeStatus').textContent=rt.message+' Engine: '+(rt.backend||'not started')+'. Startup stage: '+(rt.stage||'not started')+'. Threads: '+(rt.threads||1)+'. Browser isolation: '+(rt.isolated?'enabled':'unavailable')+'. Cached model parts: '+(rt.cacheHits||0)+'.'+(rt.compatibility?' This browser uses the compatibility runtime.':'')+(times.downloadMs!==undefined?' Model transfer: '+Math.round(times.downloadMs/1000)+'s.':'')+(times.initializeMs!==undefined?' Engine startup: '+Math.round(times.initializeMs/1000)+'s.':'')+(times.totalMs!==undefined?' Total setup: '+Math.round(times.totalMs/1000)+'s.':'');document.querySelector('#helpDialog [data-retry-cpu]').hidden=!supportsAI()||rt.state==='disabled'||(rt.state==='ready'&&rt.backend!=='WebGPU');}
   function showChatHelp(){$('helpMenu').open=false;updateHelpStatus();if(!$('helpDialog').open)$('helpDialog').showModal();updateScreenLink();$('helpTitle').focus();}
-  function startUITour(){closeDialogs();$('helpMenu').open=false;state.route='map';state.view='map';render();window.FutureTour.start({required:false});}
+  function startUITour(){closeDialogs();$('helpMenu').open=false;state.route='map';state.view=R.preferredView();render();window.FutureTour.start({required:false});}
 
   function filterRow(key,label,options){return `<fieldset class="map-filter"><legend>${esc(U.titleCase(label))}</legend><div>${options.map(([value,title])=>`<button type="button" data-filter="${key}" data-value="${value}" aria-pressed="${state[key]===value}">${esc(U.titleCase(title))}</button>`).join('')}</div></fieldset>`;}
   function layerControls(){return `<section class="connection-controls" id="connectionControls" aria-label="Choose which connections to show"><label class="activity-check"><input type="checkbox" id="showActivities" ${state.activities?'checked':''}><span><i class="legend-dot shared"></i>Show Shared Activities</span></label><fieldset><legend><i class="legend-dot tech"></i>Show Technology</legend><div class="technology-options" role="group" aria-label="Technology visibility">${[['selected','Selected Person'],['all','Everyone'],['none','Hide']].map(([v,title])=>`<button type="button" data-tech-mode="${v}" aria-pressed="${state.technology===v}">${title}</button>`).join('')}</div></fieldset><button type="button" data-truths class="outline-button map-truths-button">World Truths ↗</button></section>`;}
-  function themePanel(){return `<div class="map-return"><button type="button" data-return-map>↑ Back to map</button><span>Selected information</span></div>`+themePanelContent();}
+  function themePanel(){return `<div class="map-return"><button type="button" data-return-map>↑ Back to ${state.view==='list'?'list':'map'}</button><span>Selected information</span></div>`+themePanelContent();}
   function themePanelContent(){
     if(state.panel==='person')return personPanel();if(state.panel==='connection')return connectionPanel();const t=themeRecord();
-    return `<div class="theme-reading">${state.theme!=="all"?`<span class="theme-illustration" aria-hidden="true">${U.artwork(state.theme)}</span>`:""}<span class="eyebrow">${state.theme==='all'?'THE WORLD AROUND THESE PEOPLE':'WORLD THEME'}</span><h2 id="selectedTitle" tabindex="-1">${esc(state.theme==='all'?t.title:U.titleCase(t.title))}</h2>${t.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${state.theme!=='all'&&window.FutureKiosk.active()?`<details class="theme-person-notes"><summary>How this theme affects the people</summary>${Object.entries(t.notes||{}).map(([id,n])=>`<article><button type="button" data-select="${id}">${people.get(id).name} ↗</button><p>${esc(n.text)}</p></article>`).join('')}</details>`:''}<div class="world-reading-actions"><button type="button" data-truths class="text-button">WORLD TRUTHS ↗</button>${worldChatEnabled()?`<button type="button" data-world-chat="${state.theme}" class="primary-button world-chat-invite">ASK ABOUT ${state.theme==='all'?'2048':esc(t.title.toUpperCase())} ↗</button>`:''}</div></div>`;
+    return `<div class="theme-reading">${state.theme!=="all"?`<span class="theme-illustration" aria-hidden="true">${U.artwork(state.theme)}</span>`:""}<span class="eyebrow">${state.theme==='all'?'THE WORLD AROUND THESE PEOPLE':'WORLD THEME'}</span><h2 id="selectedTitle" tabindex="-1">${esc(state.theme==='all'?t.title:U.titleCase(t.title))}</h2>${t.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}${state.theme!=='all'&&(window.FutureKiosk.active()||R.mobile())?`<details class="theme-person-notes"><summary>How this theme affects the people</summary>${Object.entries(t.notes||{}).map(([id,n])=>`<article><button type="button" data-select="${id}">${people.get(id).name} ↗</button><p>${esc(n.text)}</p></article>`).join('')}</details>`:''}<div class="world-reading-actions"><button type="button" data-truths class="text-button">WORLD TRUTHS ↗</button>${worldChatEnabled()?`<button type="button" data-world-chat="${state.theme}" class="primary-button world-chat-invite">ASK ABOUT ${state.theme==='all'?'2048':esc(t.title.toUpperCase())} ↗</button>`:''}</div></div>`;
   }
 
   function personPanel(){
@@ -4601,7 +4768,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     return `${zoomControls()}<span class="selection-identity" style="--selection-color:${color}">${p?`<span class="selected-avatar">${portrait(p.id)}</span>`:`<span class="selected-node-symbol">${icon(iconFor(id))}</span>`}<span><strong>${esc(U.titleCase(p?.name||E.themes[id]?.title||n?.name||'All Connections'))}</strong><small>${esc(p?U.titleCase(p.role):n?.type==='system'?'World Theme':n?.type==='tech'?'Technology':'Shared Activity')}</small></span></span>`;
   }
 
-  function renderMap(){return `<div class="map-layout"><section class="map-center"><header class="map-toolbar"><div><h1 id="mainTitle" tabindex="-1">Explore the World Map</h1></div><div class="map-view-actions"><button type="button" data-clear-map class="clear-selections">Clear Selections</button><div class="map-view-buttons" role="group" aria-label="View the connections"><button type="button" data-view="map" aria-pressed="${state.view==='map'}">MAP</button><button type="button" data-view="list" aria-pressed="${state.view==='list'}">LIST</button></div></div></header><div id="mapFilters" class="map-filters" aria-label="Focus on location, income, and education">${filterRow('setting','Where people live',[['all','All settings'],['suburb','Suburb'],['urban','Urban'],['rural','Rural']])}${filterRow('income','Income',[['all','All incomes'],['top','Top 1%'],['middle','Middle'],['lower','Lower']])}${educationFilters()}</div>${filterFeedback()}${layerControls()}<div class="map-theme-status"><span><i class="legend-dot system"></i>${state.theme==='all'?'Choose an orange theme tile in the map':esc(E.themes[state.theme].title)+' · notes appear beside the people'}</span>${state.theme!=='all'?'<button type="button" data-theme="all">CLEAR THEME ×</button>':''}</div><div class="map-canvas-wrap"><div id="graphViewport" class="graph-viewport" tabindex="0" aria-label="World connection map. Choose an orange theme or a person. Drag to move, use plus or minus to zoom, or switch to List."><div id="graphWorld" class="graph-world"><svg id="edges" class="edges" aria-hidden="true"></svg><div id="nodes"></div><div id="themeNotes"></div></div></div><div id="graphList" class="graph-list" hidden></div></div><div class="selected-person-bar" id="selectedPersonBar" aria-label="Selected connection">${selectionBar()}</div></section><aside class="theme-panel ${state.panel==='person'?'is-person-panel':''}" id="themePanel" aria-label="World theme description">${themePanel()}</aside></div>`;}
+  function renderMap(){return `<div class="map-layout"><section class="map-center"><header class="map-toolbar"><div><h1 id="mainTitle" tabindex="-1">Explore the World Map</h1></div><div class="map-view-actions"><button type="button" data-clear-map class="clear-selections">Clear Selections</button><div class="map-view-buttons" role="group" aria-label="View the connections"><button type="button" data-view="map" aria-pressed="${state.view==='map'}">MAP</button><button type="button" data-view="list" aria-pressed="${state.view==='list'}">LIST</button></div></div></header><div id="mapFilters" class="map-filters" aria-label="Focus on location, income, and education">${filterRow('setting','Where people live',[['all','All settings'],['suburb','Suburb'],['urban','Urban'],['rural','Rural']])}${filterRow('income','Income',[['all','All incomes'],['top','Top 1%'],['middle','Middle'],['lower','Lower']])}${educationFilters()}</div>${filterFeedback()}${layerControls()}<div class="map-theme-status"><span><i class="legend-dot system"></i>${state.theme==='all'?'Choose an orange world theme in the '+(state.view==='list'?'list':'map'):esc(E.themes[state.theme].title)+(R.mobile()?' · perspectives open below': ' · notes appear beside the people')}</span>${state.theme!=='all'?'<button type="button" data-theme="all">CLEAR THEME ×</button>':''}</div><div class="map-canvas-wrap"><div id="graphViewport" class="graph-viewport" tabindex="0" aria-label="World connection map. Choose an orange theme or a person. Drag to move, use plus or minus to zoom, or switch to List."><div id="graphWorld" class="graph-world"><svg id="edges" class="edges" aria-hidden="true"></svg><div id="nodes"></div><div id="themeNotes"></div></div></div><div id="graphList" class="graph-list" hidden></div></div><div class="selected-person-bar" id="selectedPersonBar" aria-label="Selected connection">${selectionBar()}</div></section><aside class="theme-panel ${state.panel==='person'?'is-person-panel':''}" id="themePanel" aria-label="World theme description">${themePanel()}</aside></div>`;}
 
   const mapAnchors={wealth:[.17,.08],climate:[.5,.065],materials:[.83,.08],geography:[.123,.92],education:[.88,.92],leo:[.5,.26],sophia:[.19,.455],ken:[.815,.455],veronica:[.37,.71],catherine:[.635,.71],trucking:[.315,.26],vacation:[.69,.26],volunteer:[.5,.535],gardening:[.5,.74],kitchen:[.04,.21],autonomous:[.04,.405],robotics:[.04,.58],'xr-glasses':[.5,.89],knee:[.96,.21],wearable:[.96,.58]};
   const kioskAnchors={wealth:[.19,.08],climate:[.5,.08],materials:[.81,.08],geography:[.30,.95],education:[.70,.95],leo:[.5,.25],sophia:[.28,.47],ken:[.72,.47],veronica:[.30,.76],catherine:[.70,.76],trucking:[.24,.25],vacation:[.76,.25],volunteer:[.5,.50],gardening:[.5,.76],kitchen:[.085,.21],autonomous:[.085,.43],robotics:[.085,.63],'xr-glasses':[.5,.9],knee:[.915,.21],wearable:[.915,.63]};
@@ -4627,7 +4794,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     for(const n of G.nodes){const [x,y]=currentAnchors()[n.id],m=metrics.get(n.id),at={x:x*g.width,y:y*g.height};
       boxes.push({...at,l:-m.w/2,r:m.w/2,t:-m.h/2,b:m.h/2});
       if(m.label)boxes.push({...at,l:-m.label.w/2,r:m.label.w/2,t:m.h/2+7,b:m.h/2+7+m.label.h});
-      if(!window.FutureKiosk.active()&&noteHeights.has(n.id))boxes.push({...at,l:-noteWidth/2,r:noteWidth/2,t:m.h/2+7,b:m.h/2+7+noteHeights.get(n.id)});
+      if(!window.FutureKiosk.active()&&!R.mobile()&&noteHeights.has(n.id))boxes.push({...at,l:-noteWidth/2,r:noteWidth/2,t:m.h/2+7,b:m.h/2+7+noteHeights.get(n.id)});
     }
     // Solve the first scale at which any two reserved rectangles would touch.
     // Captions for all themes and hidden layers are reserved, keeping every node stable.
@@ -4647,8 +4814,8 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
   function mapFocus(){return state.panel==='world'&&state.theme!=='all'?state.theme:state.selected;}
   function edgeHTML(g,selected){return [...g.edges].sort((a,b)=>Number(a.a===selected||a.b===selected)-Number(b.a===selected||b.b===selected)).map(e=>`<path d="${G.path(g.positions.get(e.a),g.positions.get(e.b),e.kind)}" data-edge-a="${e.a}" data-edge-b="${e.b}" class="${e.kind} ${!selected?'':e.a===selected||e.b===selected?'active':'unfocused'}"></path>`).join('');}
   function noteHTML(p,g){const n=E.themes[state.theme]?.notes[p.id];if(!n)return '';const pos=g.positions.get(p.id);return `<div class="person-theme-note ${passes(p)?'':'is-muted'}" style="left:${pos.x}px;top:${pos.y+109*g.nodeScale}px" data-note-person="${p.id}"><span>${esc(U.titleCase(E.themes[state.theme].title))}</span><p>${esc(n.text)}</p></div>`;}
-  function drawGraph(fit=true){if(!$('graphViewport'))return;const g=graphData();$('graphWorld').classList.toggle('fixed-network',g.fixedLayout);$('graphWorld').style.setProperty('--map-node-scale',g.nodeScale);$('graphWorld').style.width=g.width+'px';$('graphWorld').style.height=g.height+'px';$('nodes').innerHTML=g.nodes.map(n=>nodeButton(n,g.positions.get(n.id))).join('');$('themeNotes').innerHTML=g.nodes.filter(n=>n.type==='person').map(p=>noteHTML(people.get(p.id),g)).join('');if(g.fixedLayout)layoutFixedGraph(g);$('edges').setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);$('edges').innerHTML=edgeHTML(g,mapFocus());
-    $('graphList').innerHTML=['system','person','shared','tech'].map(type=>{const ns=g.nodes.filter(n=>n.type===type);return ns.length?`<h2>${{system:'World Themes',person:'People',shared:'Shared Activities',tech:'Technology'}[type]}</h2>${ns.map(n=>{const p=people.get(n.id),note=E.themes[state.theme]?.notes[n.id];return `<button type="button" data-select="${n.id}" class="${p&&!passes(p)?'is-muted':''}" aria-pressed="${n.id===mapFocus()}">${p?portrait(p.id):icon(iconFor(n.id))}<span><strong>${esc(U.titleCase(E.themes[n.id]?.title||n.label||n.name))}</strong><small>${esc(note?.text||p?.role||{system:'Choose this theme',shared:'Shared activity',tech:'Technology'}[type])}</small></span></button>`;}).join('')}`:'';}).join('');
+  function drawGraph(fit=true){if(!$('graphViewport'))return;$('mainView').classList.toggle('is-list-view',state.view==='list');$('graphViewport').hidden=state.view!=='map';$('graphList').hidden=state.view!=='list';const g=graphData();$('graphWorld').classList.toggle('fixed-network',g.fixedLayout);$('graphWorld').style.setProperty('--map-node-scale',g.nodeScale);$('graphWorld').style.width=g.width+'px';$('graphWorld').style.height=g.height+'px';$('nodes').innerHTML=g.nodes.map(n=>nodeButton(n,g.positions.get(n.id))).join('');$('themeNotes').innerHTML=g.nodes.filter(n=>n.type==='person').map(p=>noteHTML(people.get(p.id),g)).join('');if(g.fixedLayout)layoutFixedGraph(g);$('edges').setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);$('edges').innerHTML=edgeHTML(g,mapFocus());
+    $('graphList').innerHTML=(R.mobile()?['person','system','shared','tech']:['system','person','shared','tech']).map(type=>{const ns=g.nodes.filter(n=>n.type===type);return ns.length?`<h2>${{system:'World Themes',person:'People',shared:'Shared Activities',tech:'Technology'}[type]}</h2>${ns.map(n=>{const p=people.get(n.id),note=E.themes[state.theme]?.notes[n.id];return `<button type="button" data-select="${n.id}" class="${p&&!passes(p)?'is-muted':''}" aria-pressed="${n.id===mapFocus()}">${p?portrait(p.id):icon(iconFor(n.id))}<span><strong>${esc(U.titleCase(E.themes[n.id]?.title||n.label||n.name))}</strong><small>${esc(note?.text||p?.role||{system:'Choose this theme',shared:'Shared activity',tech:'Technology'}[type])}</small></span></button>`;}).join('')}`:'';}).join('');
     $('graphViewport').hidden=state.view!=='map';$('graphList').hidden=state.view!=='list';document.querySelector('.map-controls').hidden=state.view!=='map';
     document.querySelectorAll('#nodes .graph-node').forEach(b=>{const highlight=on=>{$('graphWorld').classList.toggle('is-hovering',on);document.querySelectorAll('#edges path').forEach(path=>path.classList.toggle('hovered',on&&(path.dataset.edgeA===b.dataset.select||path.dataset.edgeB===b.dataset.select)));};b.addEventListener('pointerenter',()=>highlight(true));b.addEventListener('pointerleave',()=>highlight(false));b.addEventListener('focus',()=>highlight(true));b.addEventListener('blur',()=>highlight(false));});if(fit)fitGraph();else transformGraph();}
   function transformGraph(){if(!$('graphWorld'))return;$('graphWorld').style.transform=`translate(${graphTransform.x}px,${graphTransform.y}px) scale(${graphTransform.scale})`;$('zoomLabel').textContent=Math.round(graphTransform.scale*100)+'%';}
@@ -4703,7 +4870,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     $('mainView').scrollTop=0;fitGraph();
     (state.view==='map'?$('graphViewport'):$('graphList').querySelector('button'))?.focus({preventScroll:true});
   }
-  function setTheme(id){state.panel='world';state.theme=themes.has(id)?id:'all';if(state.route!=='map')state.route='map';render();window.FutureTour?.onAction('theme');$('announcement').textContent=state.theme==='all'?'Showing all connections':E.themes[state.theme].title+'. Compare the notes beside each person.';if(window.FutureKiosk.active()&&state.theme!=='all')scrollToMapInformation();}
+  function setTheme(id){state.panel='world';state.theme=themes.has(id)?id:'all';if(state.route!=='map')state.route='map';render();window.FutureTour?.onAction('theme');$('announcement').textContent=state.theme==='all'?'Showing all connections':E.themes[state.theme].title+'. Compare the notes beside each person.';if((window.FutureKiosk.active()||R.mobile())&&state.theme!=='all')scrollToMapInformation();}
 
   function select(id){
     id=G.resolve(id);
@@ -4741,6 +4908,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
       const id=button.dataset.chatSwitch,job=chatJobs.get(id),label=id==='group'?(window.FutureGroupChat.pending()?'Replying':window.FutureGroupChat.unread()?'New reply':''):job?(job.phase==='queued'?'Queued':'Replying'):chatUnread.has(id)?'New reply':'';
       const badge=button.querySelector('.chat-person-status');if(badge){badge.textContent=label;badge.hidden=!label;}
       button.dataset.replyState=id==='group'?(window.FutureGroupChat.pending()?'replying':window.FutureGroupChat.unread()?'unread':''):job?(job.phase==='queued'?'queued':'replying'):chatUnread.has(id)?'unread':'';
+      R.pickerStatus(id,button.dataset.replyState);
       button.setAttribute('aria-label',chatIdentity(id).name+(label?', '+label.toLowerCase():''));
     });
   }
@@ -4789,23 +4957,23 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     $('chatDialog').classList.toggle('is-world-chat',isWorld);
     $('chatDialog').classList.toggle('is-prepared-only',!supportsAI());
     $('chatDialog').querySelector('.chat-footnote').textContent=supportsAI()?aiFootnote:'Prepared replies from the 2048 stories. Local AI needs a browser with WebAssembly and Worker support.';
-    $('chatHeader').innerHTML=`<div class="chat-identity"><span class="chat-avatar">${isWorld?icon('network'):portrait(id)}</span><div><h2 id="chatTitle">${p.name}</h2><p class="chat-character-role">${esc(p.role)}${isWorld?'':`<br>${p.age} · ${esc(p.setting)}`}</p></div><button type="button" data-close-chat class="close-button" aria-label="Close chat">×</button></div><nav class="chat-people" aria-label="Choose a conversation">${cast.map(person=>`<button type="button" data-chat-switch="${person.id}" aria-pressed="${person.id===id}"><span>${person.id==='world'?'2048':person.name}<small class="chat-person-status" hidden></small></span></button>`).join('')}</nav>${isWorld?`<div class="world-chat-lenses"><label>World theme<select id="worldChatTheme"><option value="all">The whole world</option>${W.themes.map(t=>`<option value="${t.id}" ${worldChatTheme===t.id?'selected':''}>${esc(E.themes[t.id].title)}</option>`).join('')}</select></label><label>Focus lens<select id="worldChatFocus"><option value="all">Follow my question</option>${window.FutureKnowledge.data.focusAreas.map(f=>`<option value="${f.id}" ${worldChatFocus===f.id?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label></div>`:''}`;
+    $('chatHeader').innerHTML=`<div class="chat-identity"><span class="chat-avatar">${isWorld?icon('network'):portrait(id)}</span><div><h2 id="chatTitle" tabindex="-1">${p.name}</h2><p class="chat-character-role">${esc(p.role)}${isWorld?'':`<br>${p.age} · ${esc(p.setting)}`}</p></div><button type="button" data-close-chat class="close-button" aria-label="Close chat">×</button></div><nav class="chat-people" aria-label="Choose a conversation">${cast.map(person=>`<button type="button" data-chat-switch="${person.id}" aria-pressed="${person.id===id}"><span>${person.id==='world'?'2048':person.name}<small class="chat-person-status" hidden></small></span></button>`).join('')}</nav>${R.conversationPicker(id,"chatConversationSelect")}${isWorld?`<details class="world-chat-options"${R.mobile()?'':' open'}><summary>Choose a theme or focus</summary><div class="world-chat-lenses"><label>World theme<select id="worldChatTheme"><option value="all">The whole world</option>${W.themes.map(t=>`<option value="${t.id}" ${worldChatTheme===t.id?'selected':''}>${esc(E.themes[t.id].title)}</option>`).join('')}</select></label><label>Focus lens<select id="worldChatFocus"><option value="all">Follow my question</option>${window.FutureKnowledge.data.focusAreas.map(f=>`<option value="${f.id}" ${worldChatFocus===f.id?'selected':''}>${esc(f.title)}</option>`).join('')}</select></label></div></details>`:''}`;
     const entries=chats.get(id)||[];
     const intro=supportsAI()?(isWorld?'Ask how life, work, health, and community fit together in this imagined future. I can compare people and themes, using the World Truths and supporting research.':window.FutureChatReplies[id].intro):(isWorld?'Choose a topic below to explore this world through the World Truths and supporting research.':window.FutureChatReplies[id].intro);
-    $('chatMessages').innerHTML=`<div class="chat-intro"><p>${esc(intro)}</p></div>`+entries.map(messageHTML).join('');
+    $('chatMessages').innerHTML=`<div class="chat-intro"><p>${esc(window.FutureConversation.voiceText(id,"",intro))}</p></div>`+entries.map(messageHTML).join('');
     const chips=isWorld?[['trust','Who gets to opt out of tracking?'],['home','How does community change?'],['work','What happens to work and learning?']]:window.FuturePersonas.characters[id].chips;
     $('chatChips').innerHTML=chips.map(([topic,title])=>`<button type="button" data-chat-topic="${topic}">${esc(title)} ↗</button>`).join('')+'<button type="button" class="chat-clear" data-clear-chat aria-label="Clear this conversation">Clear history</button>';
     chatTopic=[...entries].reverse().find(m=>m.topic)?.topic||null;$('chatInput').value=drafts.get(id)||'';resizeChatInput();
     $('chatInput').maxLength=1600;$('chatInput').placeholder=isWorld?'Ask about this world or compare perspectives…':'Ask about everyday life…';
     document.querySelector('label[for="chatInput"]').textContent=isWorld?'Ask about the imagined world of 2048':'Ask a question about this character’s future';
-    if(!$('chatDialog').open)$('chatDialog').showModal();updateRuntime();resizeChatInput();focusChatAction();$('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+    R.prepareChat();if(!$('chatDialog').open)$('chatDialog').showModal();updateRuntime();resizeChatInput();focusChatAction();$('chatMessages').scrollTop=entries.length?$('chatMessages').scrollHeight:0;
     if(window.FuturePersonaRuntime.status().state==='idle')window.FuturePersonaRuntime.load().catch(()=>{});
     if(!noticeSeen){noticeSeen=true;lastNoticeAt=Date.now();scheduleNotice();}else if(Date.now()-lastNoticeAt>=NOTICE_INTERVAL)showBreakReminder();
   }
 
   function conversationUpdate(text){return {kind:'unavailable',text,sources:[],topic:null};}
   function recordChatReply(id,response,worldContext){
-    const messages=chats.get(id)||[],entry={role:'assistant',...response,...(id==='world'&&worldContext?{worldContext}:{})};messages.push(entry);chats.set(id,messages.slice(-40));
+    const messages=chats.get(id)||[],question=[...messages].reverse().find(m=>m.role==='user')?.text||'';response={...response,text:window.FutureConversation.voiceText(id,question,response.text)};const entry={role:'assistant',...response,...(id==='world'&&worldContext?{worldContext}:{})};messages.push(entry);chats.set(id,messages.slice(-40));
     if(id===chatPerson&&$('chatDialog').open){chatTopic=response.topic||chatTopic;$('chatThinking')?.remove();$('chatMessages').insertAdjacentHTML('beforeend',messageHTML(entry));$('chatMessages').scrollTop=$('chatMessages').scrollHeight;}
     else{chatUnread.add(id);$('announcement').textContent=chatIdentity(id).name+'’s reply is ready in their conversation.';}
     updateChatBadges();
@@ -4957,8 +5125,9 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
   document.querySelectorAll('[data-world-chat]').forEach(b=>b.hidden=!worldChatEnabled());
   document.addEventListener('click',e=>{if(!e.target.closest('#helpMenu'))$('helpMenu').open=false;});
 
+  window.addEventListener('responsive-layout-change',()=>{if(!ready)return;state.view=R.preferredView();if(state.route==='map')render(false,true);});
   window.addEventListener('popstate',e=>{if(!ready||!e.state?.future)return;Object.assign(state,e.state,{selected:G.resolve(e.state.selected)});render(false);});
-  window.FutureApp={arrive({tour=true}={}){ready=true;$('experience').hidden=false;$('experience').inert=false;document.body.classList.remove('intro-active');document.querySelector('.skip').removeAttribute('tabindex');Object.assign(state,{route:'map',theme:'all',setting:'all',income:'all',education:'all',panel:'world',selected:null,profile:'leo',view:tour?'map':matchMedia('(max-width:600px)').matches?'list':'map',activities:true,technology:'all'});render();window.FuturePersonaRuntime.load().catch(()=>{});if(tour)window.FutureTour.start({required:true});},hide(){ready=false;closeDialogs();observer?.disconnect();window.FutureTour?.cancel();$('experience').hidden=true;$('experience').inert=true;},reset(){clearTimeout(noticeTimer);noticeSeen=false;lastNoticeAt=0;$('chatReminder').hidden=true;window.FutureTour?.cancel();window.FutureQuiz?.reset();window.FutureGroupChat.reset();window.FuturePeopleCompare.reset();clearChatSession();chats.clear();drafts.clear();chatPerson=null;chatTopic=null;chatBusy=false;clearChatProgress();$('chatMessages').innerHTML='';$('chatInput').value='';this.hide();$('mainView').innerHTML='';document.body.classList.remove('is-idle');history.replaceState(null,'',location.pathname+location.search);},state:()=>({...state}),isReady:()=>ready,hasPendingReplies:()=>chatJobs.size>0||window.FutureGroupChat.pending(),hasIndividualReplies:()=>chatJobs.size>0,renderChatMessage:messageHTML,select,route,resetMap:clearMap,openChat,focusTourExample,fitMap:fitGraph,showTourExample(){state.theme='climate';state.selected='leo';state.panel='world';state.view='map';render();}};
+  window.FutureApp={arrive({tour=true}={}){ready=true;$('experience').hidden=false;$('experience').inert=false;document.body.classList.remove('intro-active');document.querySelector('.skip').removeAttribute('tabindex');Object.assign(state,{route:'map',theme:'all',setting:'all',income:'all',education:'all',panel:'world',selected:null,profile:'leo',view:R.preferredView(),activities:true,technology:'all'});render();window.FuturePersonaRuntime.load().catch(()=>{});if(tour)window.FutureTour.start({required:true});},hide(){ready=false;closeDialogs();observer?.disconnect();window.FutureTour?.cancel();$('experience').hidden=true;$('experience').inert=true;},reset(){clearTimeout(noticeTimer);noticeSeen=false;lastNoticeAt=0;$('chatReminder').hidden=true;window.FutureTour?.cancel();window.FutureQuiz?.reset();window.FutureGroupChat.reset();window.FuturePeopleCompare.reset();clearChatSession();chats.clear();drafts.clear();chatPerson=null;chatTopic=null;chatBusy=false;clearChatProgress();$('chatMessages').innerHTML='';$('chatInput').value='';this.hide();$('mainView').innerHTML='';document.body.classList.remove('is-idle');history.replaceState(null,'',location.pathname+location.search);},state:()=>({...state}),isReady:()=>ready,hasPendingReplies:()=>chatJobs.size>0||window.FutureGroupChat.pending(),hasIndividualReplies:()=>chatJobs.size>0,renderChatMessage:messageHTML,select,route,resetMap:clearMap,openChat,focusTourExample,fitMap:fitGraph,showTourExample(){state.theme='climate';state.selected='leo';state.panel='world';state.view=R.preferredView();render();}};
   function restoreHandoff(snapshot){
     if(!snapshot)return;
     // Consume the query once so reloads and later navigation use the live page,
@@ -5259,7 +5428,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
   const $=id=>document.getElementById(id),root=$('siteTour'),all=window.FutureOnboardingData,steps=all.filter(s=>s.mode==='guide');
   let index=0,active=false,frame=0;
   const examples=document.createElement('div');examples.className='tour-example-rings';examples.setAttribute('aria-hidden','true');root.prepend(examples);
-  function targetsFor(step){return [document.querySelector(step.target),step.exampleTarget?document.querySelector(step.exampleTarget):null].filter(Boolean);}
+  function targetsFor(step){if(window.FutureResponsive.mobile()){if(step.id==='themes'&&window.FutureApp.state().view==='list')return [document.querySelector('#graphList [data-select="climate"]')].filter(Boolean);if(step.id==='navigation')return [$('mobileMenuButton')];}return [document.querySelector(step.target),step.exampleTarget?document.querySelector(step.exampleTarget):null].filter(Boolean);}
   function bounds(targets){
     const rects=targets.map(t=>t.getBoundingClientRect()).filter(r=>r.width&&r.height);if(!rects.length)return null;
     return {left:Math.min(...rects.map(r=>r.left)),right:Math.max(...rects.map(r=>r.right)),top:Math.min(...rects.map(r=>r.top)),bottom:Math.max(...rects.map(r=>r.bottom))};
@@ -5268,7 +5437,7 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     cancelAnimationFrame(frame);if(!active)return;
     frame=requestAnimationFrame(()=>{
       const step=steps[index];
-      if(index===0&&window.innerWidth<=600){const card=$('tourCard'),header=document.querySelector('.hub-header');window.FutureApp.focusTourExample(window.innerHeight-header.offsetHeight-card.offsetHeight-65);}
+      if(index===0&&window.innerWidth<=600&&window.FutureApp.state().view==='map'){const card=$('tourCard'),header=document.querySelector('.hub-header');window.FutureApp.focusTourExample(window.innerHeight-header.offsetHeight-card.offsetHeight-65);}
       const targets=targetsFor(step),rect=bounds(targets);
       const w=window.innerWidth,h=window.innerHeight,card=$('tourCard'),spot=$('tourSpotlight'),cardWidth=Math.min(w-32,w>1800?740:365);
       card.style.width=cardWidth+'px';
@@ -5292,9 +5461,9 @@ FUTURE EXAMPLE: ${sentences(persona.futureEveryday||'').slice(0,1).join(' ')}`;
     const step=steps[index];
     if(index===0)window.FutureApp.showTourExample();else window.FutureApp.fitMap();
     $('tourCounter').textContent='HOW TO EXPLORE · '+String(index+1).padStart(2,'0')+' / '+String(steps.length).padStart(2,'0');
-    $('tourTitle').textContent=step.title;const text=window.innerWidth<=600&&step.mobileText?step.mobileText:step.text;$('tourText').textContent=window.innerWidth<=900?text.replace('on the right','below the map'):text;
+    $('tourTitle').textContent=step.title;const mobile=window.FutureResponsive.mobile(),text=mobile&&step.id==='themes'?'Choose an orange world theme in the list. Its explanation and each person’s perspective open below the list. Back to list returns you to the choices.':mobile&&step.id==='navigation'?'Open Menu to explore the world map, people, technology, your day, or event publications. It also contains Ask About 2048 and Help.':window.innerWidth<=600&&step.mobileText?step.mobileText:step.text;$('tourText').textContent=window.innerWidth<=900?text.replace('on the right','below the map'):text;
     $('nextTour').textContent=index===steps.length-1?'LET ME EXPLORE ✓':'NEXT →';$('previousTour').disabled=index===0;$('closeTour').hidden=false;$('tourTitle').focus({preventScroll:true});
-    if(index===0&&window.innerWidth<=600)$('graphViewport').scrollIntoView({behavior:'instant',block:'start'});
+    if(index===0&&window.innerWidth<=600&&window.FutureApp.state().view==='map')$('graphViewport').scrollIntoView({behavior:'instant',block:'start'});
     const target=targetsFor(step)[0],rect=target?.getBoundingClientRect();
     if(rect&&(rect.top<12||rect.bottom>window.innerHeight-12))target.scrollIntoView({behavior:'instant',block:'center'});
     refresh();
