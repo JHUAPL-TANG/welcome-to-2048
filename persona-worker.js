@@ -26,13 +26,14 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
     const started=performance.now();progress('Checking the local conversation files…','checking');
     const [{Wllama,CacheManager},manifest]=await Promise.all([import('./runtime/wllama/esm/index.js?v=4.0.0'),assets?Promise.resolve(assets.manifest):asset('runtime/model-manifest.json').then(r=>r.json())]);
     if(!Array.isArray(manifest.model?.parts)||!manifest.model.parts.length)throw failure('The model manifest has no model parts.','manifest-invalid');
-    const chunks=[];let loaded=0,cacheHits=0,cache=null,cacheWritable=true;
-    if(!assets)try{if(self.caches)cache=await caches.open('future2048-model-v4-'+manifest.model.sha256);}catch{}
+    const chunks=[];let loaded=0,cacheHits=assets?.cacheInfo?.hits||0,cache=null,cacheWritable=true;
+    const cacheInfo=assets?.cacheInfo?{...assets.cacheInfo,source:'memory'}:{state:'unavailable',cachedParts:0,totalParts:manifest.model.parts.length,hits:0,source:'download'};
+    if(!assets)try{if(self.caches){cache=await caches.open('future2048-model-v4-'+manifest.model.sha256);cacheInfo.state='available';}}catch{}
     for(let i=0;i<manifest.model.parts.length;i++){
       const file=manifest.model.parts[i],url=new URL(file.path,siteBase).href;let blob=assets?.chunks?.[i];
       if(blob){if(blob.size!==file.size)throw failure('An in-memory model part is incomplete.','model-incomplete');}
       else{
-        if(cache)try{const hit=await cache.match(url);if(hit){const candidate=await hit.blob();if(await valid(candidate,file)){blob=candidate;cacheHits++;}else await cache.delete(url);}}catch{}
+        if(cache)try{const hit=await cache.match(url);if(hit){const candidate=await hit.blob();if(await valid(candidate,file)){blob=candidate;cacheHits++;cacheInfo.cachedParts++;}else await cache.delete(url);}}catch{}
         if(!blob){
           const response=await asset(file.path),reader=response.body?.getReader();if(!reader)throw failure('Could not read '+file.path+'.','asset-network');
           const pieces=[];let size=0,last=0;
@@ -40,15 +41,17 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
             if(performance.now()-last>500){last=performance.now();progress('Loading local AI files: '+Math.min(100,Math.round((loaded+size)/manifest.model.size*100))+'%.','download',{loaded:loaded+size,total:manifest.model.size,percent:Math.min(100,Math.round((loaded+size)/manifest.model.size*100))});}
           }
           blob=new Blob(pieces);if(!await valid(blob,file))throw failure('Model data failed its integrity check: '+file.path+'. Re-upload that file.','model-incomplete');
-          if(cache&&cacheWritable)try{await cache.put(url,new Response(blob,{headers:{'Content-Type':'application/octet-stream'}}));}catch{cacheWritable=false;}
+          if(cache&&cacheWritable)try{await cache.put(url,new Response(blob,{headers:{'Content-Type':'application/octet-stream'}}));cacheInfo.cachedParts++;}catch{cacheWritable=false;cacheInfo.state='unavailable';}
         }
       }
       chunks.push(blob);loaded+=blob.size;
-      progress('Preparing local AI files: '+Math.round(loaded/manifest.model.size*100)+'%.','download',{loaded,total:manifest.model.size,percent:Math.round(loaded/manifest.model.size*100),cacheHits});
+      cacheInfo.hits=cacheHits;
+      progress('Preparing local AI files: '+Math.round(loaded/manifest.model.size*100)+'%.','download',{loaded,total:manifest.model.size,percent:Math.round(loaded/manifest.model.size*100),cacheHits,cache:{...cacheInfo}});
     }
     if(new TextDecoder().decode(await chunks[0].slice(0,4).arrayBuffer())!=='GGUF')throw failure('The model files are not valid GGUF data.','model-invalid');
     const downloadMs=Math.round(performance.now()-started),compatibility=usesCompat();
-    self.postMessage({type:'assets-ready',assets:{manifest,chunks},downloadMs,cacheHits});
+    cacheInfo.state=cacheInfo.cachedParts===cacheInfo.totalParts?'complete':cacheInfo.cachedParts?'partial':'unavailable';
+    self.postMessage({type:'assets-ready',assets:{manifest,chunks,cacheInfo:{...cacheInfo}},downloadMs,cacheHits});
     const threads=self.crossOriginIsolated&&typeof SharedArrayBuffer==='function'?Math.max(1,Math.min(4,maxThreads,Math.floor((navigator.hardwareConcurrency||2)/2))):1;
     model=new Wllama({default:new URL('runtime/wllama/esm/wasm/wllama.wasm?v=4.0.0',siteBase).href},{cacheManager:new CacheManager([memoryStorage()]),suppressNativeLog:true,logger:{debug(){},log(){},warn:console.warn,error:console.error}});
     // Matching, locally hosted 4.0.0 builds. No CDN or API fallback.
@@ -64,7 +67,7 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
       await model.createChatCompletion({messages:[{role:'user',content:'Hello.'}],max_tokens:1,temperature:0,seed:2048});
     }catch(error){if(gpu){self.postMessage({type:'retry-cpu'});return;}if(threads>1){self.postMessage({type:'retry-single'});return;}throw error;}
     finally{clearInterval(heartbeat);}
-    if(!closing)self.postMessage({type:'ready',backend,threads,compatibility,cacheHits,modelName:manifest.model.name,timings:{downloadMs,initializeMs:Math.round(performance.now()-t)}});
+    if(!closing)self.postMessage({type:'ready',backend,threads,compatibility,cacheHits,cache:{...cacheInfo},modelName:manifest.model.name,timings:{downloadMs,initializeMs:Math.round(performance.now()-t)}});
   }finally{booting=false;}
 }
 function completePrefix(text){const ends=[...text.matchAll(/[.!?]["'”’)\]]*(?=\s|$)/g)];const end=ends.at(-1);return end?text.slice(0,end.index+end[0].length).trim():'';}
@@ -90,7 +93,7 @@ async function generate(data,current){
     await complete(data.messages,maxTokens);
     // A token ceiling alone does not prevent this small model ending after its
     // introduction. Develop that same answer once, inside the original deadline.
-    if(current===revision&&!abort.signal.aborted&&minWords&&text.trim()&&wordCount(text)<minWords&&maxTokens-emitted>=100&&performance.now()-started<Math.max(0,(data.replyTimeMs||60000)-10000)){
+    if(current===revision&&!abort.signal.aborted&&minWords&&text.trim()&&wordCount(text)<minWords&&maxTokens-emitted>=100&&performance.now()-started<Math.max(0,(data.replyTimeMs||120000)-10000)){
       const initial=text.trim(),target=Math.max(50,Math.min(150,(Number(data.targetWords)||140)-wordCount(initial)));
       continuations=1;text=initial+'\n\n';
       await complete([...data.messages,{role:'assistant',content:initial},{role:'user',content:`Develop that same answer further in about ${target} additional words. Continue directly with a relevant example and what it means; do not restart, repeat the opening or add another question. Keep the established facts fixed and use conditional language for imagined details. Finish the thought.`}],maxTokens-emitted);
