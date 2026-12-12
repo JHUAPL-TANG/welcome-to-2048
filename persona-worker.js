@@ -6,6 +6,13 @@ self.fetch=(input,options={})=>{
   return nativeFetch(url.href,{...options,credentials:'omit',redirect:'error'});
 };
 let model=null,abort=null,revision=0,queue=Promise.resolve(),booting=false,closing=false,stage='startup';
+let performanceProfile={tier:'unknown',tokensPerSecond:null,firstTokenMs:null,samples:0},targetReplyMs=12000;
+function observeSpeed(tokens,elapsedMs,firstMs){
+  const decodeMs=elapsedMs-(firstMs||0);if(tokens<3||decodeMs<20)return;
+  const measured=(tokens-1)*1000/decodeMs,previous=performanceProfile.tokensPerSecond;
+  const speed=previous===null?measured:previous*.65+measured*.35;
+  performanceProfile={tier:speed<12?'slow':speed<28?'balanced':'fast',tokensPerSecond:Math.round(speed*10)/10,firstTokenMs:firstMs,samples:performanceProfile.samples+1};
+}
 const failure=(message,code)=>Object.assign(new Error(message),{code});
 const progress=(message,next=stage,detail={})=>{stage=next;self.postMessage({type:'progress',message,stage,...detail});};
 async function asset(path){const response=await fetch(new URL(path,siteBase).href,{cache:'no-store'});if(!response.ok)throw failure('Missing website file: '+path+' (HTTP '+response.status+').','asset-missing');return response;}
@@ -20,9 +27,10 @@ function usesCompat(){
   const relaxed=WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,15,1,13,0,65,0,253,15,65,0,253,15,253,128,2,11]));
   return !relaxed||(!/Firefox\//.test(navigator.userAgent||'')&&!WebAssembly.Suspending);
 }
-async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={}){
+async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true,targetMs=12000}={}){
   if(booting||model?.isModelLoaded())return;booting=true;
   try{
+    targetReplyMs=Math.max(5000,Math.min(30000,Number(targetMs)||12000));
     const started=performance.now();progress('Checking the local conversation files…','checking');
     const [{Wllama,CacheManager},manifest]=await Promise.all([import('./runtime/wllama/esm/index.js?v=4.0.0'),assets?Promise.resolve(assets.manifest):asset('runtime/model-manifest.json').then(r=>r.json())]);
     if(!Array.isArray(manifest.model?.parts)||!manifest.model.parts.length)throw failure('The model manifest has no model parts.','manifest-invalid');
@@ -64,18 +72,22 @@ async function load({forceCPU=false,assets=null,maxThreads=4,enableGPU=true}={})
     try{
       await model.loadModel([new Blob(chunks)],{n_ctx:3072,n_threads:threads,n_gpu_layers:gpu?999:0,rpc_workers:0,n_batch:128,n_ubatch:128,n_parallel:1,warmup:false,cache_idle_slots:false,reasoning:false,seed:2048});
       progress('Checking the model with a short local warm-up…','warmup',{backend,threads,compatibility,cacheHits});
-      await model.createChatCompletion({messages:[{role:'user',content:'Hello.'}],max_tokens:1,temperature:0,seed:2048});
+      const warmAt=performance.now();let warmTokens=0,warmFirst=null;
+      await model.createChatCompletion({messages:[{role:'user',content:'Say: Ready for a friendly conversation.'}],max_tokens:8,temperature:0,seed:2048,stream:true,onData:chunk=>{if(chunk.choices?.[0]?.delta?.content){warmTokens++;if(warmFirst===null)warmFirst=performance.now()-warmAt;}}});
+      observeSpeed(warmTokens,performance.now()-warmAt,warmFirst);
     }catch(error){if(gpu){self.postMessage({type:'retry-cpu'});return;}if(threads>1){self.postMessage({type:'retry-single'});return;}throw error;}
     finally{clearInterval(heartbeat);}
-    if(!closing)self.postMessage({type:'ready',backend,threads,compatibility,cacheHits,cache:{...cacheInfo},modelName:manifest.model.name,timings:{downloadMs,initializeMs:Math.round(performance.now()-t)}});
+    if(!closing)self.postMessage({type:'ready',backend,threads:model.isMultithread()?threads:1,compatibility,cacheHits,cache:{...cacheInfo},modelName:manifest.model.name,performance:{...performanceProfile},timings:{downloadMs,initializeMs:Math.round(performance.now()-t)}});
   }finally{booting=false;}
 }
 function completePrefix(text){const ends=[...text.matchAll(/[.!?]["'”’)\]]*(?=\s|$)/g)];const end=ends.at(-1);return end?text.slice(0,end.index+end[0].length).trim():'';}
 async function generate(data,current){
   if(current!==revision)return;
-  const maxTokens=Math.max(40,Math.min(768,Number(data.maxTokens)||540)),limitSentences=Math.max(1,Math.min(14,Number(data.maxSentences)||11)),limitWords=Math.max(20,Math.min(320,Number(data.maxWords)||230));
-  const minWords=Math.max(0,Math.min(limitWords,Number(data.minWords)||0)),wordCount=value=>value.trim().split(/\s+/).filter(Boolean).length;
-  abort=new AbortController();const started=performance.now();let text='',lastPreview='',firstMs=null,budgetStop=false,emitted=0,continuations=0;
+  const detailed=/story|complex|detailed/.test(data.lengthReason||''),slow=performanceProfile.tier==='slow';
+  const ceiling=slow?(detailed?220:145):420;
+  const maxTokens=Math.max(24,Math.min(ceiling,Number(data.maxTokens)||190)),limitSentences=Math.max(1,Math.min(slow&&!detailed?3:8,Number(data.maxSentences)||4)),limitWords=Math.max(12,Math.min(slow&&!detailed?70:180,Number(data.maxWords)||90));
+  const wordCount=value=>value.trim().split(/\s+/).filter(Boolean).length;
+  abort=new AbortController();const started=performance.now();let text='',lastPreview='',firstMs=null,budgetStop=false,emitted=0;
   const receive=chunk=>{
     if(current!==revision){abort.abort();return;}
     const token=chunk.choices?.[0]?.delta?.content||'';text+=token;if(token)emitted++;
@@ -83,23 +95,19 @@ async function generate(data,current){
     const prefix=completePrefix(text);
     if(prefix&&prefix!==lastPreview){lastPreview=prefix;self.postMessage({type:'partial',id:data.id,text:prefix});
       const sentences=(prefix.match(/[.!?]["'”’)\]]*(?=\s|$)/g)||[]).length,words=wordCount(prefix);
-      if((sentences>=limitSentences&&words>=Math.max(3,minWords))||words>=limitWords){budgetStop=true;abort.abort();}
+      const useful=words>=(detailed?55:28)&&sentences>=(detailed?3:2);
+      if(sentences>=limitSentences||words>=limitWords||useful&&performance.now()-started>=targetReplyMs*(detailed?1.6:1)){budgetStop=true;abort.abort();}
     }
   };
   const complete=(messages,tokens)=>model.createChatCompletion({messages,temperature:data.temperature??.5,seed:2048,top_p:.9,top_k:40,penalty_repeat:1.12,penalty_last_n:256,max_tokens:tokens,cache_prompt:true,abortSignal:abort.signal,stream:true,onData:receive});
-  const result=()=>self.postMessage({type:'result',id:data.id,text:budgetStop?completePrefix(text):text,durationMs:Math.round(performance.now()-started),firstMs,wordCount:wordCount(text),continuations});
+  const result=()=>{const durationMs=Math.round(performance.now()-started),answer=completePrefix(text)||text;observeSpeed(emitted,durationMs,firstMs);self.postMessage({type:'result',id:data.id,text:answer,durationMs,firstMs,wordCount:wordCount(answer),continuations:0,performance:{...performanceProfile}});};
   try{
     self.postMessage({type:'query-start',id:data.id});
     await complete(data.messages,maxTokens);
-    // A token ceiling alone does not prevent this small model ending after its
-    // introduction. Develop that same answer once, inside the original deadline.
-    if(current===revision&&!abort.signal.aborted&&minWords&&text.trim()&&wordCount(text)<minWords&&maxTokens-emitted>=100&&performance.now()-started<Math.max(0,(data.replyTimeMs||120000)-10000)){
-      const initial=text.trim(),target=Math.max(50,Math.min(150,(Number(data.targetWords)||140)-wordCount(initial)));
-      continuations=1;text=initial+'\n\n';
-      await complete([...data.messages,{role:'assistant',content:initial},{role:'user',content:`Develop that same answer further in about ${target} additional words. Continue directly with a relevant example and what it means; do not restart, repeat the opening or add another question. Keep the established facts fixed and use conditional language for imagined details. Finish the thought.`}],maxTokens-emitted);
-    }
+    // A complete thought is useful even when short. Never run a second pass just
+    // to reach a word minimum: on tablet CPUs that can double the visitor's wait.
     if(current===revision)result();
-  }catch(error){if(current===revision){if((budgetStop||continuations)&&completePrefix(text))result();else self.postMessage({type:'request-error',id:data.id,message:error.message||'The local reply could not finish.'});}}
+  }catch(error){if(current===revision){if(budgetStop&&completePrefix(text))result();else self.postMessage({type:'request-error',id:data.id,message:error.message||'The local reply could not finish.'});}}
   finally{abort=null;}
 }
 async function dispose(){closing=true;revision++;abort?.abort();const previous=model;model=null;try{await previous?.exit();}catch{}self.postMessage({type:'disposed'});self.close();}
