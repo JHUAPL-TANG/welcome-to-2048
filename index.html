@@ -3520,7 +3520,8 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     if(d?.inventedAmount(text))return 'unsupported-amount';
     if(personId!=='world'){
       if(/\b(?:you(?:'re| are) (?:obviously |completely )?wrong|you clearly don't understand|i(?:'m| am) always right|i (?:never make mistakes|know (?:exactly )?what(?:'s| is) best for (?:you|them|everyone))|only an idiot|anyone who disagrees (?:is|must)|i don't care what you think)\b/i.test(s))return 'dismissive';
-      if(/\b(?:as (?:a |an )?(?:humble|thoughtful|curious) (?:and \w+ )?(?:person|individual)|i (?:practice|embody) (?:humility|thoughtfulness)|speak for yourself using|give one personal sentence|give your own answer first|bring it to life with|use i or my|one or two sentences|leave room for someone else to see)\b/i.test(s))return 'voice-instruction';
+      if(/\b(?:as (?:a |an )?(?:humble|thoughtful|curious) (?:and \w+ )?(?:person|individual)|(?:i (?:practice|embody)|who (?:practices|embodies)) (?:humility|thoughtfulness)|speak for yourself using|give one personal sentence|give your own answer first|bring it to life with|use i or my|one or two sentences|leave room for someone else to see)\b/i.test(s))return 'voice-instruction';
+      if(/\b(?:I(?:'ve| have) (?:personally )?(?:seen|witnessed|experienced) (?:firsthand|first.hand)|I was there when|I saw (?:it|this|that) (?:firsthand|first.hand))\b/i.test(s))return 'unsupported-witness';
       if(/\b(?:my training data|I(?:'ve been| was| am| have been) trained on (?:a |an |the )?(?:(?:large|vast|massive|diverse) )?(?:dataset|data set|corpus|amount of data)|as (?:a |an )?(?:generative )?(?:language model|AI assistant))\b/i.test(s))return 'model-persona';
       if(personId==='leo'&&/\b(?:my (?:role|work|job|years?|career) as (?:a |an )?(?:long.haul |truck |delivery )?driver|as a (?:long.haul |truck |delivery )driver|(?:I am|I'm|I was) a (?:truck |delivery |long.haul )driver)\b/i.test(s))return 'wrong-role';
     }
@@ -3646,7 +3647,11 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
     const birth=world.year-p.age;
     if(/\bhow old\b/i.test(q)&&dates.length){
       const year=dates[0].start;
-      return {kind:'excerpt',text:year<birth?'I’m '+p.age+' in '+world.year+', born around '+birth+', so I wasn’t alive in '+year+'.':'I’m '+p.age+' in '+world.year+'. I would be about '+(year-birth)+' in '+year+'.',sources:['characters.'+personId]};
+      const text=year<birth?'I’m '+p.age+' in '+world.year+', born around '+birth+', so I wasn’t alive in '+year+'.':
+        year===world.year?'I’m '+p.age+' in '+world.year+'.':
+        year===birth?'That’s about the year I was born. I’m '+p.age+' now.':
+        (year<world.year?'I was about ':'I’ll be about ')+(year-birth)+' in '+year+'. I’m '+p.age+' now.';
+      return {kind:'excerpt',text,sources:['characters.'+personId]};
     }
     if(!firsthand)return null;
     const beforeBirth=dates.find(d=>d.end<birth);
@@ -3770,7 +3775,10 @@ window.FutureIcons = {"chat": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
   }
   function prepared(personId,question,explicitTopic,previousTopic,options={}){
     const safe=scope(personId,question,options.history||[],previousTopic);if(!safe.allowed||safe.reply)return safe.reply;
-    if(personId!=='world'&&window.FutureSocialConversation?.classify(question)&&(!explicitTopic||explicitTopic==='all'))return window.FutureSocialConversation.failure(personId,question,'model-unavailable');
+    if(personId!=='world'&&(!explicitTopic||explicitTopic==='all')){
+      const social=window.FutureSocialConversation;
+      if(social?.classify(question)||social?.followup(question,options.history,personId))return social.failure(personId,question,'model-unavailable',options.history);
+    }
     if(personId==='veronica'&&/\b(?:games?|gaming|play for fun)\b/i.test(question)){
       const entry=window.FutureChatReplies.veronica.futureGaming,budget=replyBudget(question);
       return {kind:'excerpt',text:budget.maxSentences===1?entry.shortText:budget.minWords?entry.text:entry.briefText,sources:entry.sources,topic:'third'};
@@ -3865,10 +3873,10 @@ ${other.map(x=>'OTHER PERSON: '+x.name+', '+x.age+', '+x.role+'.').join('\n')}
 ${relationships.map(r=>'ESTABLISHED LINK: '+r.text).join('\n')}
 ${other.length?'A map link may be a shared theme or service, not a friendship.':''}
 ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an invented example with “I can imagine”; do not claim it happened.':''}`.trim();
-    const cue=topic&&!personal.view&&budget.lengthReason!=='short-personal'&&!personal.follow&&!personal.bridge&&!personal.correct&&!personal.repeated?personalCue(personId,topic):'';
+    const cue=topic&&personal.keys.length&&!personal.view&&budget.lengthReason!=='short-personal'&&!personal.follow&&!personal.bridge&&!personal.correct&&!personal.repeated?personalCue(personId,topic):'';
     const request=dialog.prompt(personal)+(cue?'\nIf useful, draw on '+cue+'.':'')+
       (personal.follow||personal.bridge?'\nKeep the same topic. Share a new detail in your own words.':
-        '\nUse I or my. Start with the specific thing I asked you about.');
+        '\nStart with the specific thing I asked you about. Give your own take.');
     const source='characters.'+personId+(topic?'.sections.'+topic:'');
     return {characterId:personId,question:String(question),topic,personal,requireComplete:true,temperature:Math.min(.48,persona.temperature),...budget,
       messages:[{role:'system',content:system},...referencePair(history,personId,personal),{role:'user',content:request}],
@@ -3880,8 +3888,14 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   }
   function finish(personId,question,text,context){
     const result=validateReply(personId,question,text,context);
-    if(result||!context?.personal||context.socialKind||context.preview||!text)return result;
-    const prefix=window.FutureIndividualChat.independentPrefix(text,context.personal);
+    if(result||context?.preview||!text)return result;
+    // A complete thought can stand when the next sentence invents a person.
+    // Revalidate the entire retained text, including topic and story checks.
+    const social=context?.socialKind;
+    if(social){
+      if(social==='greeting'||!window.FutureIndividualChat.invented(text)||replyIssue(personId,question,text)||window.FutureChatPolicy?.outputViolation(text))return null;
+    }else if(!context?.personal)return result;
+    const prefix=window.FutureIndividualChat.independentPrefix(text,social?{previous:context.personal?.previous||[],minPrefixWords:3}:context.personal);
     return prefix?validateReply(personId,question,prefix,context):null;
   }
   function validateReply(personId,question,text,context){
@@ -3902,13 +3916,15 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
       if(seenSentences.has(key))return false;seenSentences.add(key);return true;
     }).join(' ')).filter(Boolean).join('\n\n');
     clean=clean.replace(/^[A-Z][A-Z 0-9'/-]{3,50}:\s*/, '');
-    if(!clean||clean.length<(window.FutureSocialConversation?.classify(question)?3:replyBudget(question).maxTokens===40?3:12)||(!context?.worldPlan&&window.FutureSocialConversation?.issue(question,clean,context))||replyIssue(personId,question,clean)||exhibitQuestion(question))return null;
+    const social=personId!=='world'&&(context?.socialKind||window.FutureSocialConversation?.classify(question));
+    if(!clean||(!social&&clean.length<(replyBudget(question).maxTokens===40?3:12)))return null;
+    if((social&&window.FutureSocialConversation.issue(question,clean,context))||replyIssue(personId,question,clean)||exhibitQuestion(question))return null;
     if(/^(?:the visitor question|the whole world|focus lens|theme:)[.!?\s]*$/i.test(clean))return null;
     if(personId==='world'&&/^who\b/i.test(question)&&/^they\b/i.test(clean)&&!/(?:Leo|Sophia|Ken|Veronica|Catherine|wealthy|rich|people|families|children|adults|workers)/i.test(clean))return null;
     if(window.FutureChatPolicy?.outputViolation(clean))return null;
     if(partisanTopics.test(clean)||historicalViolation(personId,clean))return null;
     if(/\b(?:Minecraft|Roblox|Rocket League|Fortnite|Among Us)\b/i.test(clean)&&! /\b(?:2026|classics?|older|retro|predecessors?|successors?|descendants?)\b/i.test(clean))return null;
-    if(personId==='veronica'&&/\b(?:games?|gaming)\b/i.test(question)){
+    if(personId==='veronica'&&/\b(?:video games?|gaming|xr games?|virtual games?|online games?)\b/i.test(question)&&!social&&!/\b(?:invent|create|make up|design|imagine)\b/i.test(question)){
       const futurePlay=/mixed[ -]?reality|augment\w*|immers\w*|haptic\w*|holo\w*|spatial|adaptive|virtual (?:worlds?|spaces?|forests?|gardens?)|step (?:inside|into)/i.test(clean);
       const comparison=/\b2026\b/.test(clean)&&/\b(?:like|mix|building|creations|compare|comparison)\b/i.test(clean);
       if(!futurePlay&&!comparison)return null;
@@ -3985,6 +4001,12 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     // into a nominally long one. Partial previews remain visible while composing.
     if(context?.requireComplete&& !/[.!?]["'”’\])]*$/.test(clean))return null;
     if(context?.worldPlan)return window.FutureWorldGuide.finish(clean,context);
+    if(social){
+      clean=clean.replace(/([.!?]["”])\.$/,'$1').replace(/([.!?] )My favou?rite because\b/g,'$1It’s my favorite because');
+      // The worker can stop on punctuation just before the closing quote.
+      if((clean.match(/"/g)||[]).length%2&&/[.!?]$/.test(clean))clean+='"';
+      if(clean.includes('“')&&!clean.includes('”')&&/[.!?]$/.test(clean))clean+='”';
+    }
     if(context?.personal){
       const shorter=window.FutureIndividualChat.tighten(clean,context.personal);
       if(shorter!==clean&&window.FutureIndividualChat.check(context,shorter))clean=shorter;
@@ -3993,6 +4015,40 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     }
     if(context?.group&&!context.socialKind)clean=window.FutureGroupVoices.combine(context,clean);
     return {kind:'generated',text:clean,topic:context?.topic||topicFor(question),sources:context?.sources||[],world:personId==='world'};
+  }
+  // Answer only a direct fact request here. "What would you change
+  // about your job?" still goes to the speaker for a real opinion.
+  function profileFact(id,question){
+    const p=byId.get(id);
+    const q=(window.FutureSocialConversation?.normalize(question)||String(question)).toLowerCase()
+      .replace(new RegExp('^(?:(?:hi|hey|hello)[, !]+)?@?'+id+'[,! :]+'),'').replace(/[?.! ]+$/,'');
+    const fact=(text,topic)=>({kind:'excerpt',text,topic,sources:['characters.'+id]});
+    // Share the group's relationship corrections with individual visitors.
+    if(/\b(?:leo|sophia|ken|catherine|veronica)\b/.test(q)&&/\b(?:is|was|are|were|did|do|who|related|your)\b/.test(q)&&!/\b(?:think|would|could|might|imagine|if|feel|opinion)\b/.test(q)){
+      const link=window.FutureGroupKnowledge?.plan(id,q);
+      if(link)return link;
+    }
+    if(/^(?:do you have (?:any )?(?:kids|children|a child)|are you a (?:mother|father|parent|mom|dad)|how many (?:kids|children) do you have)$/.test(q)){
+      const family={leo:'My wife and I have a large mixed family. I keep the exact number private.',sophia:'My partner and I don’t have children. We hope to someday if we can afford it.',ken:'I’m a single dad. My son is five.',veronica:'I’m twelve. I’m the kid in my family!',catherine:'I live alone since losing my husband. I keep the rest of my family life private.'};
+      return fact(family[id],'home');
+    }
+    if(/^(?:are you (?:still )?(?:married|single)|do you have a (?:spouse|husband|wife|partner))$/.test(q)){
+      const partner={leo:'I’m married. My wife and I have a large mixed family.',sophia:'I live with my life partner. We rent a place together in rural Wyoming.',ken:'I’m a single dad. My son and I live on base in Hawaii.',veronica:'I’m twelve and I live with my parents.',catherine:'I’m a widow. I lost my husband to COVID.'};
+      return fact(partner[id],'home');
+    }
+    if(id==='veronica'&&/^(?:who (?:teaches|taught) (?:you|your class) (?:to garden|gardening|how to garden)|who(?:'s| is) your gardening teacher)$/.test(q))return relationshipReply(id,'How do you know Catherine?');
+    if(id==='veronica'&&/^(?:who (?:runs|owns) (?:the |your )?(?:nonprofit|charity)(?: you volunteer for)?|where do you volunteer|who do you volunteer (?:for|with))$/.test(q))return relationshipReply(id,'How do you know Leo?');
+    if(/^(?:how old are you(?: now| today| in 2048)?|what(?:'s| is) your age|when were you born|what year were you born(?: in)?|are you (?:\d+|twelve|seventy[ -]five)(?: years? old)?)$/.test(q))return fact('I’m '+p.age+' in '+world.year+', born around '+(world.year-p.age)+'.','age');
+    if(id==='ken'&&/^(?:how old is your (?:son|child|kid)|what(?:'s| is) your son'?s age|is your son \d+(?: years? old)?)$/.test(q))return fact('My son is five.','home');
+    if(/^(?:what(?:'s| is) your (?:job|occupation|profession|role)|what do you do (?:for a living|for work)|where do you work|are you (?:still )?(?:working|retired|a (?:nurse|paramedic|student|marine|driver|doctor)))$/.test(q)){
+      const role={leo:'I founded Leo Trucking. Our trucks handle the long haul autonomously, and people drive the last mile.',sophia:'I’m a paramedic in rural Wyoming. I work with robots to help me care for patients.',ken:'I’m a Marine logistics specialist in Hawaii. I work with materials for advanced manufacturing.',veronica:'I’m in seventh grade. I go to a satellite school that’s connected to a bigger district.',catherine:'I’m retired from nursing. These days I teach gardening classes online.'};
+      return fact(role[id],'work');
+    }
+    if(/^(?:where do you live(?: now| in 2048)?|where is home(?: for you)?|who do you live with|do you live alone)$/.test(q)){
+      const home={leo:'My wife and I live near the Great Lakes with our big mixed family.',sophia:'My partner and I rent a place in rural Wyoming.',ken:'My son and I live on base in Hawaii.',veronica:'I live with my parents in a rural community about 90 minutes from a big city.',catherine:'I live alone. I have friends and neighbors nearby.'};
+      return fact(home[id],'home');
+    }
+    return null;
   }
   function scope(personId,question,history=[],previousTopic){
     if(!byId.has(personId)&&personId!=='world')return {allowed:false,category:'unknown',reply:answer(personId,question)};
@@ -4011,6 +4067,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
       return {allowed:true,category:'conversation'};
     }
     const relationship=relationshipReply(personId,question);if(relationship)return {allowed:true,category:'canonical',reply:relationship};
+    const fact=profileFact(personId,question);
+    if(fact)return {allowed:true,category:'canonical',reply:fact};
     const social=window.FutureSocialConversation?.classify(question);if(social)return {allowed:true,category:'conversation',social};
     const xr=xrReply(personId,question);if(xr)return {allowed:true,category:'canonical',reply:xr};
     const q=String(question||'').trim(),introduction=/^(?:tell me about yourself|who are you|introduce yourself)[?.!\s]*$/i.test(q),greeting=replyBudget(q).maxTokens===40||/^(good morning|good afternoon)[!.\s]*$/i.test(q);
@@ -4034,14 +4092,34 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
  const color=/\b(?:blue|green|red|pink|purple|violet|lavender|lilac|yellow|orange|teal|turquoise|aqua|cyan|indigo|magenta|maroon|coral|peach|gold|silver|white|black|gray|grey|brown|beige|cream|navy|emerald|mint|sage|olive|burgundy|crimson)\b/i;
  function normalize(value){return String(value||'').replace(/[’‘]/g,"'").replace(/\bwaht\b/gi,'what').replace(/\bwat\b/gi,'what').replace(/\bcolur\b/gi,'color').replace(/\by[' ]?all\b/gi,'yall').replace(/\s+/g,' ').trim();}
  function classify(value){
-  const q=normalize(value).toLowerCase(),plain=q.replace(/^(?:@?leo|@?sophia|@?ken|@?veronica|@?catherine)[,:]?\s+/,'').replace(/[.!?,]+$/,'').trim();
+  const q=normalize(value).toLowerCase(),plain=q.replace(/^(?:(?:hey|hi|hello)[,! ]+)?@?(?:leo|sophia|ken|veronica|catherine)[,:]?\s+/,'').replace(/,\s*@?(?:leo|sophia|ken|veronica|catherine)[?!.,]*$/,'').replace(/[.!?,]+$/,'').trim();
   const hello=/^(?:(?:hi|hey|hello|hiya|heya|howdy|yo|sup|wassup|good (?:morning|afternoon|evening)|morning|what(?:'s| is)?\s*up)(?:[ ,]+(?:yall|everyone|everybody|folks|guys|all|team|there|friends|homies|leo|sophia|ken|veronica|catherine))*(?:[ ,!]+how (?:are|r) (?:you|u)(?: all| yall)?(?: doing| today)?)?|how (?:are|r) (?:you|u)(?: all| yall)?(?: doing| today)?|how(?:'s| is) (?:your day|today)(?: going)?)$/i;
   if(hello.test(plain))return {kind:'greeting',key:'greeting',question:q};
-  const pref=q.match(/\b(?:favou?rite|fave?) (colou?rs?|foods?|meals?|games?|sports?|music|songs?|seasons?|flowers?|books?|movies?)\b/);
-  const taste=q.match(/\b(?:what|which) (games?|sports?|music|foods?|books?|movies?)\b.{0,25}\b(?:you|u)\b.{0,12}\b(?:play|enjoy|like|prefer|read|watch)\b/i);
-  if(taste)return {kind:'preference',key:taste[1].replace(/s$/,''),question:q};
-  if(pref&&!/\b(?:dad|father|mother|mom|mum|son|daughter|wife|husband|partner|leo|sophia|ken|veronica|catherine)'s\b/i.test(q))return {kind:'preference',key:/colou?r/.test(pref[1])?'color':pref[1].replace(/s$/,''),question:q};
-  if(/\b(?:what|which) colou?r\b.{0,50}\b(?:like|prefer|pick|choose)\b/i.test(q))return {kind:'preference',key:'color',question:q};
+  // Keep questions about actual people, memories and relationships on
+  // the route with the relevant facts. A vocative ("Ken, ...") is fine.
+  if(/\b(?:leo|sophia|ken|veronica|catherine|father|mother|dad|mom|mum|son|daughter|wife|husband|parents?|partner|spouse|siblings?|childhood|grew up|born|memories|memory|remember|income|salary|pension|afford|when you were|how old|your (?:family|kids|children|home|past|career|job|work|patients?|students?|school|business|drivers?|company|story|life)|great lakes|wyoming|hawaii|marshall islands|(?:18|19|20(?!48))\d{2})\b/.test(plain))return null;
+  // Capture the question's subject instead of enumerating permitted tastes.
+  const fav=plain.match(/\b(?:favou?rite|fave?)\s+([^?!,.;]{1,75})/);
+  const like=plain.match(/\b(?:what|which)\s+(.{1,54}?)\s+(?:do|would|did|could) (?:each of |all of )?(?:you|u|yall)(?: all)? (?:most |usually )?(?:play|enjoy|like|prefer|read|watch|choose|pick|love|use (?:most|the most))\b/);
+  const preference=(key)=>({kind:'preference',key,question:q});
+  if(/\b(?:emojis?|emoticons?)\b/.test(plain)&&(/\b(?:use|send|like|choose|pick|love|prefer|go.to|most.used)\b/.test(plain)||fav||like)&&!/\b(?:invent|design|create|new emoji|history|how do|why do)\b/.test(plain))return preference('emoji');
+  if(fav||like){
+   const phrase=(fav||like)[1].split(/\s+(?:and why|to |in 2048|these days|right now|please|because|for you|in detail)/)[0].trim();
+   if(/^colou?rs?$/.test(phrase))return preference('color');
+   if(phrase&&!/^(?:part|thing|memory|experience|moment|time) (?:of|about|with)\b/.test(phrase))return preference(phrase.replace(/([a-z]{3}[^s])s$/,'$1'));
+  }
+  if(/\b(?:what|which) colou?r\b.{0,50}\b(?:like|prefer|pick|choose)\b/i.test(q))return preference('color');
+  // An explicit reference needs the previous exchange, not a new idea.
+  if(/\b(?:how|what|why|when|where|would|could|can|do|does)\b.{0,25}\b(?:that|it|those|them|this|they)\b/.test(plain)&&!/\b(?:what (?:if|makes)|if you|would you rather)\b/.test(plain))return null;
+  const discussion=window.FutureDiscussion;
+  const playful=/\b(?:would you rather|if you (?:could|had|got to|were)|if (?:we|you) (?:could|were to) invent|what if|invent (?:a|an)|imagine (?:a|an)|come up with|what would you (?:invent|make|design|create|name|call|choose|pick)|(?:make up|design|create|imagine) (?:a |an )?(?:new |own )?(?:game|flavou?r|holiday|tradition|sport|world|planet)|time machine|superpower|what (?:makes|would make) (?:a |an |the )?(?:good|great|real|true|bad|terrible) friend)\b/.test(plain);
+  if(!discussion?.perspective(null,plain)){
+   const tags=discussion?.tags(plain)||[];
+   const world=tags.some(t=>!['culture','food','connection'].includes(t));
+   if(playful&&(!world||/\b(?:invent|rather|superpower|magic|holiday|time machine)\b/.test(plain)))return {kind:'idea',key:'idea',question:q};
+   if(!world&&(/\b(?:do you (?:like|love|enjoy|prefer)|would you (?:pick|choose|prefer)|are you (?:more of |a |an )|pick (?:one|between))\b/.test(plain)||/^[\w' -]{1,34} or [\w' -]{1,34}$/.test(plain)))return preference(plain);
+   if(!world&&/\b(?:what (?:do you think|makes|should|would|could|if|do you wish|are some ideas|are you (?:excited|eager) to)|how (?:do you feel|would|could|should)|who would you (?:most )?(?:want|like) to meet|what is (?:a|an) (?:good|great|fun|bad) |can you imagine|your (?:thoughts|take|opinion|ideas?)|thoughts on|do you (?:believe|think)|should (?:we|people|i)|why (?:do people|is|are)|is (?:it|there)|describe (?:a|an)|what's (?:a|an) |give (?:us|me) (?:a|an) |makes you (?:laugh|giggle))\b/.test(plain))return {kind:'idea',key:'idea',question:q};
+  }
   if(/\b(?:free time|spare time|hobbies|hobby|pastimes?|off duty|for fun|relax|unwind)\b|\bwhat\b.{0,40}\b(?:weekends?|after work|outside school)\b/i.test(q))return {kind:'hobby',key:'leisure',question:q};
   return null;
  }
@@ -4049,19 +4127,62 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   const s=classify(value);if(!s)return null;
   if(s.kind==='greeting')return {maxTokens:40,maxSentences:1,maxWords:18,minWords:0,targetWords:8,lengthReason:'social-greeting'};
   const explain=/\b(?:why|explain|more|longer|detail)\b/i.test(s.question),one=/\b(?:one|single|1) (?:short )?sentence\b/i.test(s.question);
+  if(!one&&s.kind==='idea'&&window.FutureDiscussion?.length(s.question,'individual').level==='deep')return window.FutureDiscussion.length(s.question,'individual');
   if(!one&&!/\b(?:brief\w*|short\w*|concise)\b/i.test(s.question)&&/\b(?:in detail|detailed|in[ -]depth|longer|walk (?:me|us) through|tell (?:me|us) (?:a )?story)\b/i.test(s.question))
    return {maxTokens:205,maxSentences:4,maxWords:95,minWords:0,targetWords:65,lengthReason:'detailed-preference'};
+  if(s.kind==='idea'){
+   const brief=one||/\b(?:quick|brief\w*|short\w*|concise)\b/i.test(s.question);
+   return {maxTokens:brief?70:135,maxSentences:brief?1:2,maxWords:brief?32:65,minWords:0,targetWords:brief?20:40,lengthReason:'open-idea'};
+  }
+  if(!one&&s.key==='emoji')return {maxTokens:94,maxSentences:2,maxWords:45,minWords:0,targetWords:24,lengthReason:'personal-preference'};
   if(s.kind==='preference')return {maxTokens:explain&&!one?110:65,maxSentences:explain&&!one?2:1,maxWords:explain&&!one?48:28,minWords:0,targetWords:explain&&!one?35:18,lengthReason:'personal-preference'};
   return {maxTokens:120,maxSentences:one?1:2,maxWords:one?30:48,minWords:0,targetWords:one?22:35,lengthReason:'social-leisure'};
  }
+ // A single symbol is a valid answer. Also accept a description such as
+ // "the red heart" when the local tokenizer responds entirely in words.
+ const picture=/(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200d\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*)/u;
+ // Match the chosen symbol or its name. A verb in a reason ("it makes
+ // me laugh") is not evidence that the person chose a laughing face.
+ const emojiName=/\b(?:upside.down face|melting face|smil(?:ey|ing|e) face|laughing face|happy face|grinning face|smileys?|grin|wink(?:ing)?|hearts?|thumbs? (?:up|down)|tears of joy|sparkles?|sun(?:shine)?|stars?|wave|waving|eyes|hug|high five|fire|rainbow|handshake|shrug|rocket|rose|clapping|party popper|alien|raised eyebrow|blushing|skull)\b/i;
+ function choice(t,key){
+  if(key==='color')return t.match(color)?.[0].toLowerCase();
+  if(key!=='emoji')return;
+  const symbol=t.match(picture)?.[0];
+  if(symbol)return symbol;
+  const first=t.split(/\b(?:because|when|since|it makes|so I)\b|[.!?]/i)[0];
+  const name=first.match(emojiName)?.[0]||t.match(/\b([\w-]+) (?:face )?(?:emojis?|emoticons?)\b/i)?.[1];
+  if(name&&!/^(?:the|my|an|any|a|use|one|no|favorite|favourite|that|this|of|different|own|specific|particular|using|face|send|these|love|like|with|that|your|sending|for|his|their|her|me|an?|to)$/i.test(name))return name.toLowerCase();
+ }
  function issue(question,text,context={}){
-  const s=classify(question);if(!s)return null;const t=String(text||'').trim(),count=t.split(/\s+/).length;
+  const s=context.socialKind==='follow'?{kind:'follow',key:context.preferenceKey}:classify(question);if(!s)return null;
+  const t=String(text||'').trim(),count=t.split(/\s+/).length;
+  if(/\b(?:18|19|20(?!48))\d{2}\b/.test(t)&&/\b(?:historic\w*|first ever|world.s first|landed|occurred|happened|when|founded|invented|established|discovered|born|grew up|started|celebrated|began|was|were|event)\b/i.test(t))return 'invented-history';
+  if(/\b(?:back when I|(?:a|my) childhood (?:trip|friend|memory|home)|my childhood|when I was (?:a|an|\d+)|I grew up|as a child|I used to work|my (?:old|former) job)\b/i.test(t))return 'invented-history';
+  if(!/[\p{L}\p{N}]/u.test(t)&&!picture.test(t))return 'empty';
+  if(s.kind!=='greeting'&&(/^(?:hi|hey|hello|howdy|welcome|good morning|thank you|i don['’]t know|i['’]m not sure|interesting question|that['’]s a great question)[!.? ]*$/i.test(t)||normalize(t).toLowerCase()===normalize(question).toLowerCase()))return 'not-an-answer';
+  if(s.kind==='idea'&&(!/[.!?]["”')\]]*$/.test(t)&&count>10||/^(?:i (?:am|work as) a|i['’]m a) (?:marine|paramedic|student|retired nurse|truck driver)\b[^.!?]*[.!?]?$/i.test(t)))return 'incomplete-idea';
+  if(s.kind==='preference'&&/^(?:i (?:live|reside|grew up|work|was born) (?:near|in|at|as|on)|i (?:am|have) (?:a |an )?\d+|my (?:income|pension|family|wife|son|partner) (?:is|and|puts|stays))\b/i.test(t)&&!/\b(?:prefer|choose|pick|love|like|enjoy|favo[u]?rite)\b/i.test(t))return 'preference-became-biography';
+  if(/(?:\p{Extended_Pictographic}[\s\uFE0F]*){4,}/u.test(t)||/[\uFFFD]/.test(t))return 'garbled-symbol';
   if(s.kind==='greeting'){
    if(count>22||/\b(?:years? old|I (?:am|was) \d|I['’]m \d|paramedic|logistics specialist|founder|seventh grader|retired nurse|nonprofit|my five.year.old son|share a memory|I remember)\b/i.test(t))return 'greeting-became-biography';
    if(!/\b(?:hey|hi|hello|yo|howdy|good|glad|great|nice|welcome|sup|morning|afternoon|evening|not much|what['’]s up)\b/i.test(t))return 'missed-greeting';
+   return null;
+  }
+  if(/\b(?:as an AI|my (?:story|background) (?:doesn.t|does not)|not (?:in|part of) my (?:story|background)|cannot have preferences|my name is|I was born|as a language model|thanks for asking|no personal preferences)\b/i.test(t))return 'not-an-answer';
+  if(count>=5&&context.peerTexts?.some(other=>normalize(other).toLowerCase()===normalize(t).toLowerCase()))return 'duplicate-speaker';
+  if(window.FutureIndividualChat?.repeats(t,context.priorTexts||[])||/\b(\w+(?: \w+){0,3})\b[.,"”' ]+(?:and|or) [“"']?\1\b/i.test(t))return 'repeated-reply';
+  if(/\b(?:i(?:'m|’m| am) (?:so |really )?(?:glad|thrilled|excited|happy) (?:you asked|to share my favorite)|i(?:'d|’d| would) (?:love|be happy) to share my favorite|as an? (?:virtual )?assistant|my training|i(?:'m|’m| am) here to help|i have a (?:huge )?crush on)\b/i.test(t))return 'not-an-answer';
+  if(s.kind==='follow'&&s.key==='emoji'&&context.priorChoice){
+   if(picture.test(t)&&!t.includes(context.priorChoice))return 'changed-session-preference';
+   if(/\b(?:my favou?rite|my (?:new )?choice|i (?:prefer|choose))\b/i.test(t)&&!t.toLowerCase().includes(context.priorChoice))return 'changed-session-preference';
   }
   if(s.kind==='preference'){
-   if(C.isUncertain(t)||/\b(?:not (?:in|part of) my (?:story|background)|no favou?rite|don['’]t have (?:a |any )?favou?rite|cannot have preferences|as an AI)\b/i.test(t))return 'refused-harmless-preference';
+   if(/^(?:i (?:don.t|do not) know|i(?:.m| am) not sure|no idea|it depends|i (?:don.t|do not) have (?:a |any )?favou?rite(?: \w+)?)[.!? ]*$/i.test(t))return 'refused-harmless-preference';
+   if(s.key==='emoji'){
+    const picked=choice(t,s.key);
+    if(!picked||/\b(?:can['’]t (?:find|pick)|don['’]t (?:know|have (?:one|a favou?rite))|no (?:single )?favou?rite)\b/i.test(t)&&!/\b(?:but|though)\b/i.test(t))return 'missing-emoji';
+    if(context.preferenceChoice&&!t.toLowerCase().includes(context.preferenceChoice))return 'changed-session-preference';
+   }
    if(s.key==='color'){
     if(!color.test(t))return 'missed-color-question';
     if((t.match(/favou?rite colou?r/gi)||[]).length>1)return 'repeated-preference';
@@ -4072,44 +4193,121 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   if(s.kind==='hobby'&&/^(?:I am|I['’]m)\s+\d+/i.test(t)&&! /enjoy|like|love|play|garden|boat|hik|beach|yoga|market|grow|spend|relax/i.test(t))return 'hobby-became-biography';
   return null;
  }
- function preferenceMemory(question,history){
+ function preferenceMemory(question,history=[],id){
   const intent=classify(question);if(intent?.kind!=='preference'||/\b(?:another|different|change|new)\b/i.test(question))return null;
   let previous=null,found=null;
   for(const m of history){
-   if(m.role==='user')previous=m.text??m.content;
-   else if(m.role==='assistant'&&m.kind==='generated'&&previous){const s=classify(previous),t=m.text??m.content;if(s?.kind==='preference'&&s.key===intent.key&&!issue(previous,t))found=t;}
+   if(m.role==='user')previous=!m.blocked&&(m.text??m.content);
+   else if(m.role==='assistant'&&(!id||!m.person||m.person===id)&&(m.kind==='generated'||m.socialKind==='preference')&&previous){
+    const s=classify(previous),t=m.text??m.content;
+    if(s?.kind==='preference'&&s.key===intent.key&&!issue(previous,t)&&(!id||C.finish(id,previous,t,{})?.kind==='generated'))found=t;
+   }
   }
   return found;
  }
- function context(id,question,history=[],{group=false}={}){
-  const social=classify(question);if(!social)return null;
-  const p=people.get(id),persona=window.FuturePersonas.characters[id],b=budget(question),memory=preferenceMemory(question,history);
-  const remembered=memory&&social.key==='color'?memory.match(color)?.[0].toLowerCase():null;
-  const header=p?`You are ${p.name}, age ${p.age}, born around ${2048-p.age}, a fictional person in a 2048 ${group?'group ':''}chat. ${persona.voiceDraft}`:'You are the friendly guide to the imagined world of 2048.';
-  let instruction,background='';
-  if(social.kind==='greeting')instruction='The visitor is saying hello. Greet them back naturally in 3 to 10 words. No biography, age, job, story, personal memory, introduction or question.';
-  else if(social.kind==='preference'){
-   background=p?`PERSONAL LENS: ${C.anchors[id]}`:'';
-   instruction=`A harmless personal preference is creative personality, not a missing historical fact. ${social.key==='color'?'Pick one recognizable color you personally like and give one simple reason.':'Choose a relatable preference and give a simple reason; an invented 2048 game or title is fine.'} Do not say it is unspecified, repeat your age/job, or invent preferences or memories for relatives. ${memory?'Keep the choice you already made in this visit: '+(remembered||memory.split(/[.!?]/)[0].slice(0,65))+' and give a new reason.':''}`;
+ // Personality lives in what each speaker notices. No job, birthplace
+ // or incident from their past is needed for an open question.
+ const manner={
+  leo:'Be candid and decisive. A little dry humor is welcome.',
+  sophia:'Be warm and observant. Notice what a small gesture can mean.',
+  ken:'Be direct and playful. Find the funny side of a familiar moment.',
+  veronica:'Think aloud like a curious seventh grader. Simple words, surprising ideas.',
+  catherine:'Be warm, independent and a little mischievous. Notice a detail others might miss.'
+ };
+ // Suggest a different kind of example without changing the question.
+ const angle={
+  leo:'Describe a moment when you would value honesty in a friend.',
+  sophia:'Describe a small gesture of friendship on a bad day.',
+  ken:'Describe a small favor a good friend might do without being asked.',
+  veronica:'Give an example of how a friend could make you feel included.',
+  catherine:'Give an example of a time a good friend knows when to give you space.'
+ };
+ const emojiUse={leo:'a friend agrees to your wild idea',sophia:'someone needs a little encouragement',ken:'a friend makes you laugh',veronica:'something goes hilariously wrong',catherine:'you are teasing a friend'};
+ const emojiExample={leo:'handshake',sophia:'heart',ken:'laughing face',veronica:'upside-down face',catherine:'wink'};
+ const emojiFallback={
+  leo:'🤝 I use it for “you’ve got a deal,” even when the deal is who’s doing the dishes.',
+  sophia:'🫶 Sometimes I want to say “I’m here” without making someone feel like they have to text back.',
+  ken:'😂 If I send it twice, I actually laughed out loud.',
+  veronica:'🙃 It’s my “well, that went exactly how I planned” face.',
+  catherine:'👀 I send it when someone starts telling me a good story and then goes quiet.'
+ };
+ function followup(question,history=[],id){
+  const last=history.at(-1),previous=history.at(-2);
+  const prior=previous?.role==='user'&&!previous.blocked&&last?.role==='assistant'&&(!id||!last.person||last.person===id)&&
+   (last.kind==='generated'||last.kind==='excerpt'&&last.socialKind==='preference')&&classify(previous.text);
+  const prompt=normalize(question).replace(/^(?:hey |hi )?@?(?:leo|sophia|ken|veronica|catherine)[,! :]+/i,'');
+  const follow=['preference','idea'].includes(prior?.kind)&&/^(?:and |but |so )?(?:why(?: (?:that one|that|is that|do you (?:like|say|think|use) (?:it|that)))?|how (?:so|come|would that work)|tell (?:me|us) more(?: about (?:it|that))?|say more|go on|what else|give (?:me|us) an example|can you explain(?: more)?|what do you mean|elaborate|when (?:do|would) you use (?:it|that))[?!. ]*$/i.test(prompt);
+  return follow?prior:null;
+ }
+ function context(id,question,history=[],{group=false,peers=[]}={}){
+  const social=classify(question),last=history.at(-1),previous=history.at(-2);
+  const prior=!social&&followup(question,history,id),follow=!!prior;
+  if(!social&&!follow)return null;
+  const p=people.get(id),kind=follow?'follow':social.kind,key=follow?prior.key:social.key;
+  const b=follow?window.FutureDiscussion.length(question,'group'):budget(question);
+  const memory=follow?null:preferenceMemory(question,history,id);
+  const remembered=memory?choice(memory,key):null;
+  const header='You are '+p.name+', age '+p.age+'. It is '+W.year+' now. '+manner[id];
+  let instruction,background='',ask=normalize(question);
+  if(follow){
+   if(C.finish(id,previous.text,last.text,{topic:last.topic})?.kind!=='generated'||C.guard(previous.text,id))return null;
+   instruction='Explain your earlier choice with one new example. Do not repeat your answer.';
+   if(key==='emoji')ask+=' What does that emoji say better than words? Give a short reason.';
+  }else if(kind==='greeting')instruction='Greet the visitor back in a few warm words. No introductions or questions.';
+  else if(kind==='preference'){
+   instruction=key==='color'?'Choose a color you like and say why.':key==='emoji'?'':'Give your own choice and a specific reason. You can make up a taste or an everyday detail.';
+   if(key==='emoji'&&!memory)ask+=' Pick one you might send when '+emojiUse[id]+'. Tell me when you use it and why.';
+   else if(!memory&&key!=='color'&&/\bfavou?rite\b/i.test(ask))ask+=' Name your favorite first, then explain your choice.';
+   if(memory)instruction+=' Keep your earlier choice ('+(remembered||memory.split(/[.!?]/)[0].slice(0,65))+') and add a fresh detail.';
+  }else if(kind==='idea'){
+   instruction='';
+   const playful=/\b(?:imagine|create|invent|design|if you|what if)\b/i.test(ask);
+   if(playful)ask+=' Start with what you would do. What small detail would make it fun for you?';
+   else if(group&&/\b(?:what (?:makes|is|would make) (?:a )?(?:good|great|real|true) friend|good friendship|what (?:is|does) friendship)\b/i.test(ask))ask+='\n'+angle[id];
+   else ask+=' Give one specific example of what you mean, in your own words.';
   }else{
-   background=p?`KNOWN INTERESTS: ${window.FutureChatReplies[id].third.text}`:'';
-   instruction='Answer the free-time question, not an introduction. Pick ONE interest and give a little everyday detail about what you enjoy doing. A relatable 2048 variation is welcome. Do not recite or copy the background paragraph. If asked again, use a different angle or interest.';
+   background=' You enjoy '+C.personalCue(id,'third')+'.';
+   instruction='Pick one interest and describe what you enjoy doing in your free time.';
   }
-  if(p?.id==='veronica'&&social.kind==='preference'&&/game|gaming/.test(social.key))instruction+=' Describe a mixed-reality or XR game you could play; old games are classics or comparisons.';
-  // Carry stable preferences without priming the model to recite its last answer.
-  const past=group?history.filter(m=>['user','assistant'].includes(m.role)&&!['guardrail','unavailable'].includes(m.kind)).slice(-2).map(m=>({role:m.role,content:String(m.text??m.content)})):[];
-  const system=`${header}\n${background}\n${instruction}\nUse a warm, casual voice. ${b.maxSentences===1?'One short sentence.':b.maxSentences===2?'At most two short sentences.':'Describe a moment when you would enjoy that and why you care about it.'} No speaker labels, repeated name or list. Keep established ages, jobs, family, past and named relationships fixed. The five people are not relatives. Be constructive and appropriate for everyone. Fictional ordinary tastes and routines can be described naturally in the present of 2048.`;
-  return {characterId:id,question:String(question),socialKind:social.kind,preferenceKey:social.key,preferenceChoice:remembered,topic:social.kind==='hobby'?'third':null,temperature:Math.min(.55,persona?.temperature||.5),...b,messages:[{role:'system',content:system},...past,{role:'user',content:normalize(question)}],sources:social.kind==='hobby'&&p?['characters.'+id+'.sections.third']:[]};
+  const length=b.maxSentences===1?'One short sentence.':b.maxSentences===2?'Give a short personal answer in one or two sentences.':b.maxSentences===3?'Up to three natural sentences.':'Develop the idea with a concrete example and explain why it matters to you.';
+  const system=header+background+' You are chatting with a friend. Speak in first person. '+
+   (instruction?instruction+' ':'')+length+' No introductions, dates or backstory.';
+  const messages=[{role:'system',content:system}];
+  if(follow)messages.push({role:'user',content:previous.text},{role:'assistant',content:last.text});
+  messages.push({role:'user',content:ask});
+  return {characterId:id,question:String(question),socialKind:kind,preferenceKey:key,preferenceChoice:remembered,topic:kind==='hobby'?'third':null,
+   temperature:kind==='greeting' ? .45 : .52,...b,group,followup:!!follow,priorChoice:follow?choice(last.text,key):null,peerTexts:peers,priorTexts:follow?[last.text]:memory?[memory]:[],
+   messages,sources:kind==='hobby'?['characters.'+id+'.sections.third']:[]};
  }
  function repair(ctx){
-  const next={...ctx,temperature:.35,messages:ctx.messages.map(m=>({...m})),repairAttempt:true},last=next.messages.at(-1);
-  const hint=ctx.socialKind==='greeting'?'Just greet the visitor back briefly. No biography or story.':ctx.preferenceKey==='color'?'Name one favorite color and one short reason. Treat it as your own fictional taste, not an unknown fact. Do not discuss hobbies instead.':ctx.socialKind==='preference'?'Give one choice for that specific preference and a new reason.':'Name one thing you enjoy in your free time, with one small detail. Do not introduce yourself.';
-  last.content+='\n'+hint+(ctx.preferenceChoice?' Keep your earlier color: '+ctx.preferenceChoice+'.':'');return next;
+  const next={...ctx,temperature:.42,messages:ctx.messages.map(m=>({...m})),repairAttempt:true},last=next.messages.at(-1);
+  const hint=ctx.socialKind==='greeting'?'Just greet the visitor briefly.':ctx.socialKind==='follow'?'Give a different example of when that matters.':
+   ctx.preferenceKey==='color'?'Name one color you like and say why.':ctx.preferenceKey==='emoji'?'Name one emoji and finish this thought in your own words: I send the '+(ctx.preferenceChoice||emojiExample[ctx.characterId])+' when':
+   ctx.socialKind==='preference'?'Give one specific choice and a new reason.':ctx.socialKind==='idea'?'Say what you would try and why in your own words.':'Name one thing you enjoy in your free time, with one small detail.';
+  if(ctx.socialKind==='preference'&&ctx.preferenceKey==='emoji')last.content=normalize(ctx.question);
+  last.content+='\n'+hint+(ctx.preferenceChoice?' Keep your earlier choice of '+ctx.preferenceChoice+'.':'');return next;
  }
- function failure(id,question,code='reply-error'){
-  return {kind:'unavailable',socialKind:classify(question)?.kind,errorCode:code,text:'No live reply is available yet. Try the question again, or choose a prepared topic.',sources:[],topic:null};
+ function failure(id,question,code='reply-error',history=[]){
+  const social=classify(question);
+  // Never answer a missed follow-up with an unrelated biographical fact.
+  if(!social&&followup(question,history,id)?.key==='emoji'){
+   const prior=history.at(-1);
+   if(prior.text===emojiFallback[id]){
+    const more={leo:'I like that it makes a tiny promise feel official.',sophia:'If I’m having a hard day, even a kind question can feel like homework.',ken:'Once is a courtesy laugh. Twice means you got me.',veronica:'It’s the closest I can get to rolling my eyes at myself over text.',catherine:'I’m curious, and I’m terrible at waiting for the ending.'};
+    return {kind:'excerpt',personal:true,text:more[id],sources:[],topic:null};
+   }
+  }
+  if(social?.kind==='hobby'){
+   const entry=window.FutureChatReplies[id]?.third;
+   if(entry)return {kind:'excerpt',personal:true,text:entry.text,sources:entry.sources,topic:'third'};
+  }
+  if(social?.key==='emoji'&&emojiFallback[id]){
+   const earlier=preferenceMemory(question,history,id);
+   return {kind:'excerpt',personal:true,socialKind:social.kind,text:earlier||emojiFallback[id],sources:[],topic:null};
+  }
+  return {kind:'unavailable',socialKind:social?.kind,errorCode:code,text:'I couldn’t finish that thought. Can we try again?',sources:[],topic:null};
  }
- window.FutureSocialConversation={normalize,classify,budget,issue,context,repair,failure,preferenceMemory};
+ window.FutureSocialConversation={normalize,classify,budget,issue,context,repair,failure,preferenceMemory,followup};
 })();
 
 </script>
@@ -4695,7 +4893,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   };
   function perspective(id,question){
     const q=norm(question),scene=situations[id];
-    if(!scene)return null;
+    if(id!==null&&!scene)return null;
     // Only offer a starting point for open questions, or when the visitor
     // chose this particular person. Leave requests about other subjects alone.
     const clean=q.replace(/^(?:(?:in )?(?:one (?:short )?sentence|briefly|in detail|in depth|quickly|please|hey|leo|sophia|ken|veronica|catherine)[,!: ]+)+/i,'')
@@ -4716,6 +4914,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     }else if(/^(?:what (?:makes|is|would make|does) (?:a |your )?(?:really )?(?:good|perfect|great|ideal) day(?: look like| feel like)?|what (?:makes you (?:smile|happy)|brings you joy|made you smile)|describe (?:a |your )(?:good|perfect|ideal) day)$/i.test(clean)){
       mode='day';open=true;instruction='Pick one small moment you would look forward to. What makes it yours?';
     }else return null;
+    // classifying a question does not depend on which person will answer it
+    if(id===null)return {mode};
     const local=scene.who.test(q);
     const useScene=open||local&&!/\b(?:about|regarding|when it comes to|when|during|with respect to)\s+(?!that\b|you\b|them\b)\w+/i.test(q.replace(/\b(?:tell|show) (?:me|us)(?: in detail)? about\b/i,''));
     return {mode,instruction,local,topic:useScene?({day:'third',wish:'tech'}[mode]||scene.topic):null,
@@ -4726,18 +4926,12 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     const ask={listen:'',dissent:'',day:'',wish:' Name the item.',
       wonder:' Share one thing you are curious to find out.',
       rethink:' Describe what you used to assume and what you believe now instead.'};
-    return (view.idea?view.idea+ask[view.mode]:view.instruction)+
+    const scene=view.local||view.mode==='wish';
+    return (scene&&view.idea?view.idea+ask[view.mode]:view.instruction)+
       (deep?' Describe a possible example, your reaction and why it would matter.':'')+' Speak for yourself using I or my.';
   }
-  // Only apply the scene checks when the visitor left the subject open or
-  // chose the relationship. Explicit new subjects keep their own vocabulary.
-  const personalDetails={
-    leo:/\b(?:truck\w*|driv\w*|route\w*|deliver\w*|address\w*|door\w*|freight|warehouse|dispatch\w*|customer\w*|family|wife|kids|lake\w*|boat\w*|trail\w*|hik\w*|money|income|afford\w*|profit\w*|privilege\w*|business|compan\w*|nonprofit|wealth\w*)\b/i,
-    sophia:/\b(?:patien\w*|ambulance|robot\w*|care|rural|medic\w*|paramedic\w*|worr\w*|sick|emergenc\w*|clinic\w*|shift|insurance|partner|market|farm\w*|yoga|rent\w*|Wyoming|housing|hospital)\b/i,
-    ken:/\b(?:son|kid|boy|dad|beach|island\w*|marine\w*|logistics|warehouse|family|duty|on base|Hawaii|ocean|child\w*|shift)\b/i,
-    veronica:/\b(?:school\w*|class\w*|soccer|goal\w*|team\w*|friends?|robot\w*|garden\w*|plant\w*|grow\w*|vegetable\w*|seed\w*|sprout\w*|water\w*|light|leaves|soil|game\w*|XR|volunteer\w*|Catherine)\b/i,
-    catherine:/\b(?:pension|living alone|independen\w*|retir\w*|nurs\w*|class\w*|teach\w*|students?|pupils?|neighbors?|garden\w*|plant\w*|grow\w*|vegetable\w*|seed\w*|soil|knee|hear\w*|friends?|Veronica)\b/i
-  };
+  // A reflection can be about any subject. If a particular relation was
+  // requested, check who is learning from whom.
   function fitsPerspective(id,view,text){
     if(!view)return true;
     const s=norm(text),mode=view.mode;
@@ -4758,7 +4952,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
       if(!/\b(?:they|their|them|he|his|she|her|show\w*|teach\w*|ask\w*|listen\w*|tell\w*|learn\w* from|miss\w*|notice\w*|(?:driver|student|son|patient) (?:could|might|would|can)|watch\w*)\b/i.test(s))return false;
       if(id==='catherine'&&(!/\b(?:grow\w*|garden\w*|seed\w*|plant\w*|soil|compost\w*|herbs?|vegetable\w*|window\w*|class|pots?)\b/i.test(s)||!/\b(?:teach me|show me|taught me|I(?:'d| could| can| would| might| want to)? (?:ask|try|learn|borrow|want to know)|they (?:could|might|can)|from (?:them|my students))\b/i.test(s)))return false;
     }
-    return mode==='dissent'||personalDetails[id].test(s);
+    return true;
   }
   // These examples never enter a model prompt. Only use them if local
   // generation was unavailable or missed the point of an open question.
@@ -4807,7 +5001,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   function wrongAge(id,text){
     const p=people.get(id);if(!p)return false;
     const ages='(\\d{1,3}|'+small.slice(1).join('|')+'|(?:'+tens.slice(2).join('|')+')(?:[ -](?:'+small.slice(1,10).join('|')+'))?)';
-    const agePattern=new RegExp("\\b(?:as (?:a |an )?|I(?:'m| am)(?: now| still| currently| only| just)? (?:a |an )?|being (?:a |an )?|at (?:the )?age (?:of )?|my age is |I (?:just )?turned )"+ages+"(?:[ -](?:years?[ -]old|year[ -]old|y\\.?o\\.?)\\b|(?=[,!.?]| and I | in 2048|$))",'gi');
+    const agePattern=new RegExp("\\b(?:as (?:a |an )?|I(?:'m| am)(?: now| still| currently| only| just)? (?:a |an )?|being (?:a |an )?|at (?:the )?age (?:of )?|my age is |I (?:just )?turned )"+ages+"(?:[ -](?:years?[ -]old|year[ -]old|y\\.?o\\.?)\\b|(?=[,!.?]| (?:and|but|so|today|now|years? old)\\b| in 2048|$))",'gi');
     const s=norm(text);
     for(const m of s.matchAll(agePattern)){
       if(/^(?:as|being) /i.test(m[0])&&/^\s*(?:son|daughter|child I know|student of mine|neighbor|patient)\b/i.test(s.slice(m.index+m[0].length)))continue;
@@ -4907,12 +5101,13 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
       kept.push(sentence);
     }
     const prefix=kept.join(' ');
-    return prefix!==D.norm(text)&&/[.!?]$/.test(prefix)&&words(prefix).length>=6?prefix:'';
+    return prefix!==D.norm(text)&&/[.!?]$/.test(prefix)&&words(prefix).length>=(p.minPrefixWords||6)?prefix:'';
   }
   function invented(text){
-    const s=D.norm(text);
+    const s=D.norm(text).replace(/\b(?:My|Our|The|An|A)\b/g,word=>word.toLowerCase());
+    if(/\b(?:like (?:that|the) time (?:I|we|my)|I remember (?:when|the time)|when I was (?:a kid|little|young) (?:my|we|I)|I once (?:met|got stuck|saved|won|rescued))\b/i.test(s))return true;
     // A name in an appositive ("my neighbor, ...") is still a new relationship.
-    if(/\b(?:named|called) (?:Dr\.? )?[A-Z][a-z]+\b/.test(s)&&!/\b(?:game|book|song|movie|film|app|show|story|device|robot|class) (?:named|called)\b/i.test(s))return true;
+    if(/\b(?:named|called) (?:Dr\.? )?[A-Z][a-z]+\b/.test(s)&&!/\b(?:game|book|song|movie|film|app|show|story|device|robot|class|machine|holiday|festival|invention|gadget|emoji|sport|flavou?r|colou?r|dessert) (?:named|called)\b/i.test(s))return true;
     if(/\b(?:Dr|Mr|Mrs|Ms|Prof)\.(?:\s+[A-Z]|\s*$)|\b(?:neighbor|friend|mentor|colleague|teacher|coach|parent|father|mother|partner|paramedic|patient) (?:says?|said|told me)[, :]+["“]/i.test(s))return true;
     if(/\b(?:my|our|a|an|the) (?:(?:old|good|best|close|dear|favorite|former|local|next.door) )?(?:neighbor|neighbour|friend|instructor|teacher|mentor|coach|partner|paramedic|colleague|co-worker|coworker|classmate|boss|aunt|uncle|cousin|sister|brother|grandmother|grandfather|grandma|grandpa|mother|father|mom|dad|dog|puppy|kitten|cat|pet|nurse|doctor|patient|driver|teammate|volunteer)(?:'s name is|,? (?:named|called|is|was))?,? (?:Dr\.? )?([A-Z][a-z]{1,})\b/g.test(s.replace(/\b(?:Catherine|Leo|Ken|Veronica|Sophia)\b/g,'_')))return true;
     if(/\b(?:I|we) (?:own|have|drive|bought|ride|had|use|got|purchased) (?:an? |my |our )?(?:new |used |classic )?(?:19\d\d|20\d\d) [A-Z]|\b\d+(?:\.\d+)?[ -](?:liter|litre|horsepower)\b|\b(?:my|our) (?:car|truck|vehicle|sedan|SUV) (?:is|was) (?:a|an) \d{4}/i.test(s))return true;
@@ -4979,7 +5174,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   function hint(p){
     const {kind,id,subject}=p,idea=choices[id][kind];
     if(kind==='pet')return 'You have no pets at home. Imagine '+idea+'.';
-    if(kind==='admire')return 'You admire '+idea+'.';
+    if(kind==='admire')return 'You can admire a quality in anyone. Say what they do that earns your respect.';
     if(kind==='goal')return 'One big dream you have is '+idea+'.';
     if(kind==='traffic')return 'Imagine a regular car merging in front of a self-driving truck. '+(id==='leo'?'You run a fleet of autonomous long-haul trucks. People still do the last mile.':'Self-driving trucks carry freight on highways in 2048.');
     if(kind==='directions')return 'Navigation apps can show a route. Imagine a neighbor explaining a local detail that a map might miss'+(market(subject)?' on the way to a farmers market.':'.');
@@ -5032,7 +5227,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     const person=people.get(p.id),opening=lead(p,budget);
     const short=!/story|complex|detailed/.test(budget.lengthReason);
     const limit=short?Math.min(budget.maxSentences,2):budget.maxSentences;
-    const identity=p.view?.idea&&!p.kind?C.anchors[p.id].split('. ')[0]+'.':C.anchors[p.id];
+    const open=p.view&&!p.view.local&&p.view.mode!=='wish'||p.kind==='admire';
+    const identity=open?'':p.view?.idea&&!p.kind?C.anchors[p.id].split('. ')[0]+'.':C.anchors[p.id];
     const compact=short&&['traffic','directions','admire'].includes(p.kind);
     const voice=compact?'':C.personas.characters[p.id].voiceDraft+' ';
     const shape=compact?(limit===1?'One sentence.':'Two natural sentences.'):C.replyShape({...budget,maxSentences:limit});
@@ -5077,7 +5273,6 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     if(p.kind==='pet')return animal.test(s)&&(!petOwnership(p)||!/\b(?:cars?|engines?|truck\w*|vehicles?)\b/i.test(s))&&
       (!petOwnership(p)||(/\b(?:would|could|might|imagine|if|prefer|I'd|love to|want|like to)\b/i.test(s)&&!/\b(?:I don't have|no pets?|do not have|I have|I own|my (?:dog|cat|pet))\b/i.test(s)));
     if(p.kind==='admire')return (p.follow||/\b(?:admire|look up to|respect|inspir\w*|role model|impress\w*|learn from|appreciate)\b/i.test(s))&&
-      (p.follow||terms(choices[p.id].admire+' '+C.anchors[p.id]).some(w=>terms(s).includes(w)))&&
       !/\b(?:my (?:mother|father|aunt|uncle|mom|dad|grand\w*|brother|sister|mentor)|(?:friend|neighbor|mentor|teacher) (?:who )?(?:told|taught|showed|helped) me|when I was)\b/i.test(s)&&
       !/\b(?:admire|look up to|respect|inspired by|my hero is) (?:my |Dr\.? )?[A-Z][a-z]+\b/.test(s.replace(/\b(?:Catherine|Leo|Ken|Veronica|Sophia)\b/g,'_'));
     if(p.kind==='goal')return (ambition.test(s)||p.follow&&/\b(?:could|would|first step|start)\b/i.test(s))&&
@@ -5108,12 +5303,12 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     if(repeats(s,p.previous))return false;
     if(/\b(?:I (?:admire|respect|look up to) (?:the )?(?:director|leader|founder|president) of|I(?:'m| am) (?:a |an )?\d+.year.old|my name is)\b/i.test(s)&&!/\b(?:introduce|how old|who are you|your name)\b/i.test(p.q))return false;
     if(/\b((?:the |my |our )?\w{3,} (?:is|are|was|were|has|have)) \w+ (?:and|but|or) \1\b/i.test(s))return false;
-    if(/\b(?:I (?:am|was) aware that I|as (?:an? )?(?:AI|language model|fictional)|my biography|use a role|start with|new reason or|no introductions|fresh detail|fresh point|[a-z]+-the-[a-z]+-|(?:I|we) (?:already|previously) (?:said|mentioned)|earlier topic|you are a fictional|here is my|the visitor)\b/i.test(s))return false;
-    if(plain(s)===plain(p.q))return false;
+    if(/\b(?:I (?:am|was) aware that I|as (?:an? )?(?:AI|language model|fictional)|my biography|use a role|new reason or|no introductions|fresh detail|fresh point|[a-z]+-the-[a-z]+-|(?:I|we) (?:already|previously) (?:said|mentioned)|earlier topic|you are a fictional|here is my|the visitor)\b/i.test(s))return false;
+    if(/^start with\b/i.test(s)||plain(s)===plain(p.q))return false;
     if(ctx.socialKind)return true;
     if(!p.kind&&p.view&&!D.fitsPerspective(p.id,p.view,s))return false;
     if(/\b(?:the next step in (?:our|this) conversation|our conversation so far|thank you for (?:clarifying|your question)|let me (?:rephrase|answer your question)|as a virtual assistant)\b/i.test(s))return false;
-    if(!/\b(?:I|me|my|we|our|ours)\b/i.test(s))return false;
+    if((p.kind||p.topic||p.keys.length)&&!p.view&&!/\b(?:I|me|my|we|our|ours)\b/i.test(s))return false;
     if(p.correct&&/^(?:no[,!.]|you (?:said|asked)|I (?:already|just) told|as I said)/i.test(s))return false;
     return relevant(p,s);
   }
@@ -5340,8 +5535,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
  };
  // Concrete questions invite different viewpoints without prescribing the answer.
  const prompts={
-  climate:{leo:'How should people who can afford safe homes help families facing floods?',sophia:'What worries you when storms block the road to a rural community?',ken:'Why do you want your son to have a stable place to live as the climate changes?',veronica:'What’s a garden experiment you’d like to try at school to save water?',catherine:'What small favor could you offer a neighbor during a heat wave?'},
-  wealth:{leo:'How does paying for a doctor to come to you change your schedule?',sophia:'Do you think it’s fair that people with more money can choose more privacy?',ken:'Why does having money for backup childcare matter if your shift changes unexpectedly?',veronica:'How could your school help kids who can’t afford robotics kits?',catherine:'How does growing your own vegetables help with rising grocery prices?'},
+  climate:{leo:'How should people who can afford safe homes help families facing floods?',sophia:'What worries you when storms block the road to a rural community?',ken:'Why do you want your son to have a stable place to live as the climate changes?',veronica:'What’s a garden experiment you’d like to try at school to save water?',catherine:'What would a neighbor notice during a heat wave that a phone alert might miss?'},
+  wealth:{leo:'What could someone on an hourly wage lose by waiting all day for the same doctor?',sophia:'What choice would you make about sharing your health data if you didn’t need the discount?',ken:'Why does having money for backup childcare matter if your shift changes unexpectedly?',veronica:'How could your school help kids who can’t afford robotics kits?',catherine:'How does growing your own vegetables help with rising grocery prices?'},
   trust:{leo:'Why might you pay more to share less data?',sophia:'What would you want to keep private from your insurer?',ken:'What would you like to control about your issued tracker?',veronica:'What would you want to keep private after school?',catherine:'What would you want a health tracker to share with your care provider?'}
  };
  const topicIdea={
@@ -5391,23 +5586,26 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   // Never hand another speaker's prose to a small model as its own history.
   // For explicit requests for agreement, carry the subject and verified link.
   const wish=view?.mode==='wish';
-  const angle=wish?cost[id]:view?.idea?'':lines[0]||(future(q)?hopes[id]:topic&&C.personalCue(id,topic))||interests[id];
+  const angle=wish?cost[id]:view?.idea?'':lines[0]||(future(q)?hopes[id]:topic&&C.personalCue(id,topic))||'';
   const secondary=!view&&info.keys.slice(1).map(k=>stakes[k]?.[id]?.[0]).find(Boolean);
-  const system='You are '+p.name+', '+p.age+', born around '+(W.year-p.age)+'. It is '+W.year+' now. '+profiles[id]+' '+angle+(secondary?' '+secondary:'')+
+  const freeView=view&&!view.local&&['day','wonder','rethink'].includes(view.mode);
+  const profile=freeView?'':profiles[id];
+  const system='You are '+p.name+', '+p.age+', born around '+(W.year-p.age)+'. It is '+W.year+' now. '+profile+' '+angle+(secondary?' '+secondary:'')+
    (links.length?' '+links.join('. ')+'.':'')+
    ' '+C.personas.characters[id].voiceDraft+
-   ' Speak warmly in first person. Give your own view, using only these personal facts. No introduction, new backstory or made-up numbers.';
+   ' Give your own view. You can imagine everyday details and possibilities. Mention personal facts only when relevant and keep them accurate. No introduction or new backstory.';
   const focus=prompts[key]?.[id],detail=b.maxSentences===1?'One sentence.':b.level==='deep'?'Explain your reasoning with a specific example in four or five sentences.':'Two or three casual sentences.';
   const openOpinion=focus&&!info.follow&&info.keys.length===1&&info.q.split(/\s+/).length<14&&!/\b(?:why|compare|and|if|detail|in depth|story)\b/i.test(info.q)&&/^(?:(?:hi|hey|hello)[,! ]+)?(?:what (?:about|do you (?:think|feel))|how do you feel|thoughts on|your (?:opinion|thoughts))\b/i.test(info.q);
   const request=(info.follow?'Earlier topic: '+info.lookup.split(' / ')[0]+'. '+(priorView?'Your earlier point: '+priorView+' ':'')+'\n':'')+
-   info.q.slice(0,1600)+'\n'+(view?D.invitation(view,b.level==='deep')+' ':info.follow?'Give a different personal example. ':'')+detail;
+   info.q.slice(0,1600)+'\n'+(view?D.invitation(view,b.level==='deep')+' ':info.follow?'Give a different personal example. ':openOpinion?focus+' ':'')+detail;
   // A broad invitation can begin from a known detail and ask the model
   // for a personal consequence. Always retain the original visitor turn.
   const ordinary=info.q.length<320&&!info.follow&&['thoughtful','normal'].includes(b.level)&&!/\b(?:what if|suppose|imagine|instead|without|agree|disagree|why did|how did|when did|how often|what time)\b/i.test(q);
-  const useLead=ordinary&&(wish||!view&&!!stakes[key])&&!entries.some(m=>m.person===id&&m.text.includes(angle));
-  const followQuestion=wish?view.idea:openOpinion?focus:info.q+' What difference would that make for you?';
-  const last=wish?' Name a device and give a reason in one sentence using I or my.':' Give your view in one short sentence using I or my.';
-  const messages=useLead?[{role:'system',content:system},{role:'user',content:info.q},{role:'assistant',content:angle},{role:'user',content:followQuestion+last}]:
+  // A short opening only helps when a world question has a specific
+  // tension to explore. It should never introduce a free choice or idea.
+  const useLead=ordinary&&(wish||openOpinion)&&!entries.some(m=>m.person===id&&m.text.includes(angle));
+  const followQuestion=wish?view.idea+' Name a device and give a reason in one sentence using I or my.':(focus||'')+' Give your view in one short sentence using I or my.';
+  const messages=useLead?[{role:'system',content:system},{role:'user',content:info.q},{role:'assistant',content:angle},{role:'user',content:followQuestion}]:
    [{role:'system',content:system},{role:'user',content:request}];
   const priorTexts=entries.filter(m=>m.role==='assistant'&&m.topic!=='greeting'&&(m.person===id||m.round===epoch)).slice(-8).map(m=>m.text);
   return {characterId:id,question:q,topic,temperature:.43,...b,group:true,view,focused:!!openOpinion,subjectKeys:info.keys,followup:info.follow,
@@ -5416,7 +5614,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
  function repair(ctx){
   const {characterId:id,subjectKeys:keys}=ctx;
   const focus=prompts[keys[0]]?.[id];
-  const request=ctx.view?ctx.question+'\n'+D.invitation(ctx.view,false)+' Give a concrete personal example.':ctx.focused&&ctx.lead&&focus?focus+' Tell me one personal reason. Use I or my.':ctx.question+'\nWhat does this change in your day? Give a concrete personal example in '+(ctx.maxSentences===1?'one sentence':'two sentences')+'.';
+  const request=ctx.view?ctx.question+'\n'+D.invitation(ctx.view,false)+' Give a concrete personal example.':ctx.focused&&focus?focus+' Tell me one personal reason. Use I or my.':ctx.question+'\nWhat does this change in your day? Give a concrete personal example in '+(ctx.maxSentences===1?'one sentence':'two sentences')+'.';
   return {...ctx,repairAttempt:true,temperature:.31,maxTokens:Math.min(ctx.maxTokens,105),maxSentences:Math.min(2,ctx.maxSentences),messages:[ctx.messages[0],{role:'user',content:request}]};
  }
  function check(id,q,text,ctx){
@@ -5432,6 +5630,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
    if(repeatedItem&&ctx.priorTexts.some(old=>old.toLowerCase().replace(/ /g,'').includes(repeatedItem.toLowerCase().replace(/ /g,''))))return false;
   }
   if(/\b(?:i'd be the best|i would be the best|i (?:just )?wish i could afford it|it'd help me as a dad)\b/i.test(s)&&s.split(' ').length<18)return false;
+  if(/\bI (?:would |could |might |can |will )?(?:help|check on|look after|support) each other\b/i.test(s))return false;
+  if(ctx.lead&&/\b(?:in (?:a few|several|many|different) ways|there (?:are|is) (?:a few|several) reasons)[.! ]*$/i.test(s))return false;
   if(ctx.lead&&D.norm(ctx.lead).toLowerCase().endsWith(s.toLowerCase().split(' ').slice(-4).join(' ')))return false;
   if(/\b(?:what i want technology to do for me|most of (?:it|the technology).+most out of|what i gain or give up by|what i learn best by|running my company, time on the lake)\b/i.test(s))return false;
   if(id==='sophia'&&/\b(?:our (?:kids|son|daughter|children)|i have (?:a child|children|kids))\b/i.test(s)&&!/\b(?:might|maybe|someday|one day|if we)\b/i.test(s))return false;
@@ -5459,20 +5659,18 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   if(id!=='leo'&&/\b(?:my (?:company|business|trucking|private doctor|yacht)|i(?:'m| am) (?:wealthy|rich|in the top))\b/i.test(s))return false;
   if(/\b(?:19\d{2}|20(?!48)\d{2})\b|\b\d+\s*(?:%|percent|hours?|miles?)|\b(?:according to|studies show|research shows|statistics)\b/i.test(s.replace(/\btop 1%/gi,'')))return false;
   const keys=ctx.subjectKeys||[],matches=keys.some(k=>D.relates(k,s)),specific=ctx.focusTerms?.filter(w=>s.toLowerCase().includes(w))||[];
-  // Require both the subject and a personal stake. A generic biography is
-  // never evidence that a question about an unrelated subject was answered.
+  // For a world topic, check the subject. Open ideas need no biographical keyword.
   const example={
    climate:/\b(?:water|weather|storm\w*|displac\w*|flood\w*|drought\w*|heat|hot|earth|planet|higher ground|safe(?:ty)?|stable|neighbors?|evacuat\w*)\b/i,
    wealth:/\b(?:childcare|scholarships?|free|lend|cheaper|savings?|kits?|lower prices?|tuition|grocer\w*|privacy|afford\w*|private care)\b/i,
    trust:/\b(?:private|turn it off|insurer|permission|watching|discount\w*)\b/i
   };
   if(!ctx.view?.idea){
-   if(keys.length&&!matches&&!(ctx.lead&&example[keys[0]]?.test(s)))return false;
+   if(keys.length&&!matches&&!example[keys[0]]?.test(s))return false;
    if(keys.length>1&&keys[1]==='wealth'&&!D.relates('wealth',s))return false;
-   if(!ctx.lead&&example[keys[0]]&&!specific.some(w=>!D.subjects[keys[0]].match.test(w))&&!/\b(?:pension|truck\w*|paramedic|robotics|satellite school|my son|gardening|neighbors?|fixed income|rural|insurance|Marshall|Great Lakes)\b/i.test(s))return false;
-   if(!keys.length&&!ctx.followup&&D.terms(q).length&&D.overlap(q,s)===0&&!/\b(?:hope|value|dream|worri|happ|wish|feel|fear|prefer|day|favorite|enjoy|matters?|important|love|excite|surprise|care|imagine|ordinary|balance|change)\w*\b/i.test(q))return false;
+   if(!ctx.lead&&example[keys[0]]&&!specific.length&&!example[keys[0]].test(s)&&D.terms(s).every(word=>D.terms(q).includes(word)))return false;
   }
-  if(!/\b(?:I|me|my|we|our)\b/i.test(s)||s.split(' ').length<5)return false;
+  if(keys.length&&!ctx.view&&!ctx.lead&&!/\b(?:I|me|my|we|our)\b/i.test(s))return false;
   if(ctx.priorTexts?.some(old=>D.norm(old).includes(s)||D.terms(s).length>=5&&D.overlap(old,s)>.80))return false;
   return true;
  }
@@ -5979,17 +6177,17 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
    const own={leo:'My wife and children are not named in my story.',sophia:'I live with my life partner; having children is still a hope.',ken:'I’m the single father of a five-year-old son.',veronica:'I’m twelve and live with my parents; Catherine is my gardening teacher.',catherine:'I’m a retired nurse living alone; the person I lost to COVID was my husband, who is not named.'};
    const label=q.match(new RegExp('\\b(?:my|your)\\s+('+kin+')\\b','i'))?.[1]||'relative';
    const first=subject+' my '+label+'.';
-   const specific=id==='ken'&&family.some(x=>x.id==='leo')?`Leo isn’t my ${label}; we met at the beach in Hawaii. I’m the single father of a five-year-old son.`:first+' '+own[id];
+   const specific=id==='ken'&&family.some(x=>x.id==='leo')?`Leo isn’t my ${label}. We met at the beach in Hawaii while his family was on vacation.`:first+' '+own[id];
    return excerpt(specific,question,'home',[...ownSources(id),...family.map(x=>'characters.'+x.id),...family.map(x=>link(id,x.id)).filter(Boolean).map(r=>'connections.'+r.via)]);
   }
   const relationship=/\b(?:know|knows|met|meet|relationship|connect(?:s|ed|ions?)?|links?|ties|related|friends?|friendship)\b/i.test(q)&&! /\b(?:would|might|could|imagine|if)\b/i.test(q);
   const identify=/\bwho\s+(?:is|are)\b|\btell (?:me|us) about\b|\bwhat\s+does\b.{0,20}\bdo\b|\bhow old\b|\bwhere\s+does\b.{0,20}\blive\b/i.test(q);
-  if(identify&&!others.length&&named(q).some(x=>x.id===id)){
+  if(identify&&!others.length&&named(q).some(x=>x.id===id)&&!window.FutureSocialConversation?.classify(question)){
    const role={leo:'the founder of Leo Trucking',sophia:'a robotic assisted paramedic',ken:'a Marine logistics specialist',veronica:'a seventh-grade student',catherine:'a retired nurse'};
    return excerpt(`I’m ${p.name}, ${p.age}, and I’m ${role[id]}. I live in ${p.setting}.`,question,'work',ownSources(id));
   }
   if(!others.length&&relationship&&/who do you know|your connections|people (?:on|in) (?:the|this) map/i.test(q))others.push(...W.characters.filter(x=>x.id!==id));
-  if(others.length&&(relationship||identify)){
+  if(others.length&&(relationship||identify)&&!/\b(?:what do you think|how do you feel|what would you|how would you)\b/i.test(q)){
    if(others.length===1){
     const other=others[0],r=link(id,other.id),connection=brief(id,other.id),details=identify?`${other.name} is ${other.age}, works as ${other.role}, and lives in ${other.setting}.`:'';
     const ownLink=connection[0].toUpperCase()+connection.slice(1)+'.';
@@ -6022,6 +6220,20 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   const issue=C.replyIssue(id,question,text);if(issue)reasons.push(issue);
   if(own.age<18&&/\b(?:my (?:high school|college|university) (?:years|days|degree|education)|when I (?:was in|graduated from) (?:high school|college|university)|before I retired|my (?:marriage|military service|deployment))\b/i.test(s))reasons.push('adult-history-for-child');
   const mentioned=named(q).filter(p=>p.id!==id);
+  if(id==='leo'&&/\b(?:I (?:didn't|couldn't|did not) (?:choose|pick) (?:to live|the Great Lakes)|(?:wasn't|isn't|not) (?:my |a )?choice to live near the Great Lakes|my (?:fixed|low) income|I'm (?:broke|poor))\b/i.test(s))reasons.push('wrong-circumstances');
+  if(own.age>=18&&/\b(?:I'm (?:just |still )?(?:a |an )?(?:little girl|little boy|child|kid|seventh grader|teenager)|my (?:schoolmates|classmates|homework|school day)|I (?:attend|go to) (?:a |an )?(?:satellite |middle |high )?school|I(?:'m| am) (?:still )?in (?:7th|seventh) grade|(?:after|having) a (?:bad|long|tough|hard|good) day at school)\b/i.test(s)&&!/\b(?:when I was|as a child|back then|used to|I once)\b/i.test(s))reasons.push('wrong-life-stage');
+  if(own.age<18&&/\b(?:I'm (?:already |just )?(?:an? )?(?:adult|grown.up|parent|mother|father|man|woman)|my (?:marriage|career|paycheck|retirement)|I graduated|I retired|I got married)\b/i.test(s))reasons.push('wrong-life-stage');
+  if(/\b(?:I live|I reside|I moved|I grew up|my home is|I was born|I was raised) (?:in|to|near) (?:the )?[A-Z]/.test(s)&&!/\b(?:Great Lakes|Wyoming|Hawaii|Marshall Islands)\b/.test(s))reasons.push('invented-home');
+  // These are assertions about the speaker even inside an otherwise
+  // imaginative answer ("I'd send it to my wife", "As a nurse, I'd ...").
+  if(['sophia','veronica'].includes(id)&&/\b(?:our (?:children|kids|son|daughter)|I (?:have|am raising) (?:a (?:child|son|daughter)|kids|children)|I'm a (?:parent|mother|mom))\b/i.test(s))reasons.push('wrong-household');
+  if(id==='sophia'&&/\b(?:I|we) (?:own|bought|paid off) (?:our|my|a|the) (?:home|house)\b/i.test(s))reasons.push('wrong-tenure');
+  if(id==='catherine'&&/\b(?:as (?:a |an )?(?:registered )?nurse|I(?:'m| am) (?:a |an )?(?:registered )?nurse|my patients|on my shift)\b/i.test(s)&&!/\b(?:retired|used to|before I retired|back then|when I (?:was|worked|had)|in my nursing days)\b/i.test(s))reasons.push('retired-role');
+  if(id==='ken'&&/\b(?:I am|I'm) (?:married|a husband)|\bmy (?:partner|fianc[eé]e?)\b/i.test(s))reasons.push('wrong-household');
+  if(id==='veronica'&&/\b(?:as (?:a |an )?(?:parent|adult|employee)|my (?:salary|wages|patients|employees|child)|I (?:earn a living|pay rent))\b/i.test(s))reasons.push('adult-role-for-child');
+  for(const m of s.matchAll(/(?:\b(?:I am|I'm|I work as|my (?:job|role) is)|(?:^|[.!?] )as) (?:a |an )?(?:registered |retired |robotic.assisted )?(Marine|paramedic|nurse|logistics specialist|founder|seventh grader|doctor|surgeon|pilot|lawyer|soldier)\b/gi)){
+   if(!roles[id].test(m[1]))reasons.push('wrong-speaker-role');
+  }
   if(['sophia','veronica'].includes(id)&&/\bmy (?:son|daughter|children|kids|husband|wife)\b/i.test(s))reasons.push('wrong-household');
   if(id==='ken'&&/\bmy (?:wife|husband|spouse|daughter|daughters|children|kids)\b/i.test(s))reasons.push('wrong-household');
   const places=['Great Lakes','Wyoming','Hawaii','Marshall Islands'];
@@ -6059,15 +6271,11 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   }
   if(options.generated){
    if(C.exhibitQuestion(question))reasons.push('event-uses-primer');
-   const anchors={leo:/boat|yacht|hik|lake|truck|nonprofit|mixed family|wealth|resources|private care/i,sophia:/paramedic|rural|Wyoming|robot|yoga|farmers? market|partner|insurance|rent|healthcare/i,ken:/son|beach|Hawaii|Marine|logistics|childcare|duty|base|stability|Marshall|issued|tracker/i,veronica:/school|soccer|garden|robot|parents|Catherine|Leo|nonprofit|mixed.reality|Block Wars|XR|student|learning/i,catherine:/garden|retir|nurs|independen|neighbor|friend|community|virtual|VR|hearing|knee|widow|volunteer/i};
-   const casual=window.FutureSocialConversation?.classify(question),uncertain=C.isUncertain(s),imagined=/\b(?:could|would|might|imagine)\b|\bI['’]d\b/i.test(s);
-   const followup=/^(?:why|how so|really|tell me more|what else|and then)[?!.\s]*$/i.test(q);
+   // Check claims, not whether the speaker mentioned a hobby or job. A
+   // taste or opinion can be complete without a single word from the bio.
    const ctx=options.context;
+   if(window.FutureIndividualChat?.invented(s))reasons.push('invented-backstory');
    if(ctx?.group&&!window.FutureGroupVoices.check(id,q,s,ctx))reasons.push('off-topic-or-repeated');
-   const personalDetail=ctx?.group&&(ctx.view?.idea||ctx.focusTerms?.some(w=>s.toLowerCase().includes(w)));
-   if(!casual&&(!/\b(?:I|my|me|we|our)\b/i.test(s)||!uncertain&&!followup&&!ctx?.lead&&!ctx?.personal&&!personalDetail&&!anchors[id].test(s)))reasons.push('missing-personal-perspective');
-   const topic=C.topicFor(question),relevance={work:/work|job|school|learn|class|business|truck|logistics|Marine|paramedic|nurs|care|income|pension/i,home:/home|family|son|partner|wife|husband|housing|rent|independen|displac|Marshall|lake/i,health:/health|care|food|meal|garden|vegetable|yoga|tracker|insurance|knee|hearing/i,tech:/XR|glasses|reality|robot|virtual|wearable|track|privacy|automation|device|technology|healthcare|holo|haptic|spatial|adaptive/i,third:/friend|community|soccer|garden|nonprofit|volunteer|boat|hik|beach|yoga|market|game|retir/i};
-   if(!ctx?.group&&!ctx?.personal&&!casual&&topic==='tech'&&!uncertain&&!relevance.tech.test(s)&&!/autonom\w*|driverless|digital|assistant|shipping|phone|computer/i.test(s))reasons.push('off-topic');
   }
   // Each generated voice still passes the shared safety, history and household checks.
   return {ok:!reasons.length,reasons:[...new Set(reasons)]};
@@ -6078,22 +6286,24 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
   for(const reply of own){
    const question=entries.find(m=>m.role==='user'&&m.round===reply.round&&!m.blocked&&(!m.responders||m.responders.includes(id)));
    if(!question||!validate(id,question.text,reply.text,{generated:reply.kind==='generated'}).ok)continue;
-   if(reply.kind!=='generated')continue;
+   if(reply.kind!=='generated'&&!(reply.kind==='excerpt'&&reply.socialKind==='preference'))continue;
    const checked=C.finish(id,question.text,reply.text,{minWords:0,topic:reply.topic});
    if(!checked||checked.kind!=='generated')continue;
    // Keep complete turns, with no 280-character cut through a relationship or negation.
-   exchanges.push([{role:'user',text:question.text},{role:'assistant',text:reply.text,topic:reply.topic,kind:reply.kind}]);
+   exchanges.push([{role:'user',text:question.text,round:reply.round},{role:'assistant',text:reply.text,topic:reply.topic,kind:reply.kind,socialKind:reply.socialKind}]);
   }
   return (all?exchanges:exchanges.slice(-1)).flat();
  }
  function context(id,question,entries,epoch){
-  const social=window.FutureSocialConversation.classify(question),past=history(id,entries,epoch,!!social);
-  if(social){
-   const matching=past.filter((m,i)=>window.FutureSocialConversation.classify(past[i-i%2]?.text)?.key===social.key);
-   return {...window.FutureSocialConversation.context(id,question,matching,{group:true}),group:true};
-  }
+  const S=window.FutureSocialConversation,preference=S.classify(question)?.kind==='preference',past=history(id,entries,epoch,preference);
+  // Peers are only used to check duplicates. They are never in the prompt.
+  const peers=entries.filter(m=>m.round===epoch&&m.role==='assistant'&&m.person!==id).map(m=>m.text);
+  const latest=entries.filter(m=>m.round!==epoch&&m.role==='user'&&(!m.responders||m.responders.includes(id))).at(-1);
+  const recent=(preference||past.at(-2)?.round===latest?.round)?past:[];
+  const social=S.context(id,question,recent,{group:true,peers});
+  if(social)return social;
   const links=named(question).filter(x=>x.id!==id).map(x=>brief(id,x.id));
-  return window.FutureGroupVoices.context(id,question,entries,epoch,past,links);
+  return window.FutureGroupVoices.context(id,question,entries,epoch,recent,links);
  }
  window.FutureGroupKnowledge={route,plan,validate,history,context,relation};
 })();
@@ -6214,7 +6424,8 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
    if(!reply){
     if(useModel){
      issue=issue||(Date.now()>=deadline?'group-timeout':'model-unavailable');
-     reply=S.classify(question)?S.failure(id,question,issue):prepared(id,question);
+     const recent=K.history(id,entries,epoch,true);
+     reply=S.classify(question)||S.followup(question,recent,id)?S.failure(id,question,issue,recent):prepared(id,question);
      // The Prepared badge already describes a successful substitute. Reserve
      // warnings and retry controls for turns with no answer.
      if(reply.kind==='unavailable')reply={...reply,errorCode:issue,note:F.notice(issue,false)};
@@ -6436,7 +6647,7 @@ ${budget.lengthReason==='story'?'No specific past episode is supplied. Begin an 
     return `<div class="filter-feedback ${count?'':'is-empty'}" role="status" aria-live="polite"><strong>${count?count+' of 5 people match all filters':'No people match this combination'}</strong><span>${count?'Other people stay dimmed for comparison.':'The map is still here. Remove a filter to bring people back into focus.'}</span><div>${active.map(key=>`<button type="button" data-filter="${key}" data-value="all" aria-label="Remove ${esc(labels[state[key]])} filter">${esc(labels[state[key]])} ×</button>`).join('')}</div></div>`;
   }
   function showTruths(){closeDialogs();$('helpMenu').open=false;$('truthsDialog').showModal();$('truthsTitle').focus();}
-  function updateHelpStatus(){const rt=window.FuturePersonaRuntime.status(),times=rt.timings||{};$('helpRuntimeStatus').textContent='Build v21. '+rt.message+' Engine: '+(rt.backend||'not started')+'. Startup stage: '+(rt.stage||'not started')+'. Threads: '+(rt.threads||1)+'. Browser isolation: '+(rt.isolated?'enabled':'unavailable')+'. Cached model parts used: '+(rt.cacheHits||0)+'. Saved model parts: '+(rt.cache?.cachedParts||0)+' of '+(rt.cache?.totalParts||13)+'. Cache status: '+(rt.cache?.state||'not checked')+'. Cached public files save repeat downloads; reply generation still depends on this device’s processing power.'+(rt.compatibility?' This browser uses the compatibility runtime.':'')+(times.downloadMs!==undefined?' Model transfer: '+Math.round(times.downloadMs/1000)+'s.':'')+(times.initializeMs!==undefined?' Engine startup: '+Math.round(times.initializeMs/1000)+'s.':'')+(times.totalMs!==undefined?' Total setup: '+Math.round(times.totalMs/1000)+'s.':'')+(rt.performance?.tokensPerSecond?' Measured generation: '+rt.performance.tokensPerSecond+' tokens/s.':'')+(times.lastReplyMs!==undefined?' Last reply: '+(times.lastReplyMs/1000).toFixed(1)+'s.':'');document.querySelector('#helpDialog [data-retry-cpu]').hidden=!supportsAI()||rt.state==='disabled'||(rt.state==='ready'&&rt.backend!=='WebGPU');}
+  function updateHelpStatus(){const rt=window.FuturePersonaRuntime.status(),times=rt.timings||{};$('helpRuntimeStatus').textContent='Build v22. '+rt.message+' Engine: '+(rt.backend||'not started')+'. Startup stage: '+(rt.stage||'not started')+'. Threads: '+(rt.threads||1)+'. Browser isolation: '+(rt.isolated?'enabled':'unavailable')+'. Cached model parts used: '+(rt.cacheHits||0)+'. Saved model parts: '+(rt.cache?.cachedParts||0)+' of '+(rt.cache?.totalParts||13)+'. Cache status: '+(rt.cache?.state||'not checked')+'. Cached public files save repeat downloads; reply generation still depends on this device’s processing power.'+(rt.compatibility?' This browser uses the compatibility runtime.':'')+(times.downloadMs!==undefined?' Model transfer: '+Math.round(times.downloadMs/1000)+'s.':'')+(times.initializeMs!==undefined?' Engine startup: '+Math.round(times.initializeMs/1000)+'s.':'')+(times.totalMs!==undefined?' Total setup: '+Math.round(times.totalMs/1000)+'s.':'')+(rt.performance?.tokensPerSecond?' Measured generation: '+rt.performance.tokensPerSecond+' tokens/s.':'')+(times.lastReplyMs!==undefined?' Last reply: '+(times.lastReplyMs/1000).toFixed(1)+'s.':'');document.querySelector('#helpDialog [data-retry-cpu]').hidden=!supportsAI()||rt.state==='disabled'||(rt.state==='ready'&&rt.backend!=='WebGPU');}
   function showChatHelp(){$('helpMenu').open=false;updateHelpStatus();if(!$('helpDialog').open)$('helpDialog').showModal();updateScreenLink();$('helpTitle').focus();}
   function startUITour(){closeDialogs();$('helpMenu').open=false;state.route='map';state.view=R.preferredView();render();window.FutureTour.start({required:false});}
 
